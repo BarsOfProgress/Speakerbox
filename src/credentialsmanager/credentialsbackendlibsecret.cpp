@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -39,8 +39,8 @@ using namespace Qt::Literals::StringLiterals;
 namespace {
 
 // Same schema name and attributes as the GNOME Keyring backend.
-constexpr char kSchemaName[] = "org.strawberrymusicplayer.Password";
-constexpr char kApplication[] = "strawberry";
+constexpr char kSchemaName[] = "io.github.speakerboxplayer.Password";
+constexpr char kApplication[] = "speakerbox";
 
 const SecretSchema *Schema() {
 
@@ -226,7 +226,7 @@ void CredentialsBackendLibSecret::ReadPassword(const QString &service, const Res
 void CredentialsBackendLibSecret::SavePassword(const QString &service, const QString &password, const ResultCallback &callback) {
 
   const QByteArray service_utf8 = service.toUtf8();
-  const QByteArray label = QStringLiteral("Strawberry %1 password").arg(service).toUtf8();
+  const QByteArray label = QStringLiteral("Speakerbox %1 password").arg(service).toUtf8();
   const QByteArray password_utf8 = password.toUtf8();
 
   secret_password_store(Schema(), SECRET_COLLECTION_DEFAULT, label.constData(), password_utf8.constData(), cancellable_, StoreFinished, new ResultCallData{ guard_, callback }, "application", kApplication, "service", service_utf8.constData(), nullptr);

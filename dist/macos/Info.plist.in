@@ -7,25 +7,25 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>English</string>
   <key>CFBundleExecutable</key>
-  <string>strawberry</string>
+  <string>speakerbox</string>
   <key>CFBundleGetInfoString</key>
-  <string>Strawberry ${STRAWBERRY_VERSION_DISPLAY}</string>
+  <string>Speakerbox ${SPEAKERBOX_VERSION_DISPLAY}</string>
   <key>CFBundleIconFile</key>
-  <string>strawberry.icns</string>
+  <string>speakerbox.icns</string>
   <key>CFBundleIdentifier</key>
-  <string>org.strawberrymusicplayer.strawberry</string>
+  <string>io.github.speakerboxplayer.speakerbox</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleLongVersionString</key>
-  <string>${STRAWBERRY_VERSION_DISPLAY}</string>
+  <string>${SPEAKERBOX_VERSION_DISPLAY}</string>
   <key>CFBundleName</key>
-  <string>Strawberry</string>
+  <string>Speakerbox</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>${STRAWBERRY_VERSION_DISPLAY}</string>
+  <string>${SPEAKERBOX_VERSION_DISPLAY}</string>
   <key>CFBundleVersion</key>
-  <string>${STRAWBERRY_VERSION_PACKAGE}</string>
+  <string>${SPEAKERBOX_VERSION_PACKAGE}</string>
   <key>CSResourcesFileMapped</key>
   <true/>
   <key>LSRequiresCarbon</key>
@@ -35,16 +35,14 @@
   <key>LSMinimumSystemVersion</key>
   <string>@LSMinimumSystemVersion@</string>
   <key>SUFeedURL</key>
-  <string>https://www.strawberrymusicplayer.org/sparkle-macos-@TARGET_ARCH@</string>
-  <key>SUPublicEDKey</key>
-  <string>/OydhYVfypuO2Mf7G6DUqVZWW9G19eFV74qaDCBTOUk=</string>
+  <string>@SPEAKERBOX_UPDATE_FEED@</string>
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
       <key>CFBundleTypeRole</key>
       <string>Viewer</string>
       <key>CFBundleURLName</key>
-      <string>org.strawberrymusicplayer.strawberry</string>
+      <string>io.github.speakerboxplayer.speakerbox</string>
       <key>CFBundleURLSchemes</key>
       <array>
         <string>tidal</string>

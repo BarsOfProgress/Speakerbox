@@ -1,20 +1,20 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -69,7 +69,7 @@ namespace {
 // qFatal() is used instead of Q_ASSERT(), so a file that can't be written also stops the tests in release builds.
 QString WriteTemporaryFile(const QString &extension, const QByteArray &data, const QString &description) {
 
-  QTemporaryFile temporary_file(QDir::tempPath() + u"/strawberry_test-XXXXXX."_s + extension);
+  QTemporaryFile temporary_file(QDir::tempPath() + u"/speakerbox_test-XXXXXX."_s + extension);
   temporary_file.setAutoRemove(false);
   if (!temporary_file.open()) {
     qFatal("Could not create a temporary file for %s: %s", qUtf8Printable(description), qUtf8Printable(temporary_file.errorString()));

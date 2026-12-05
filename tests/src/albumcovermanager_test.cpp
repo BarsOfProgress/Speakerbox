@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -551,7 +551,7 @@ TEST_F(AlbumCoverManagerTest, EmbeddedCoverNotSavedToAnyFileDoesNotUpdateCollect
 // Regression test: covers were embedded in all the selected albums, also in file types which can't have embedded covers, so the cover was not saved for those albums.
 TEST_F(AlbumCoverManagerTest, CoverIsSavedToFileForAlbumsWhichCantEmbedCovers) {
 
-  TemporaryResource flac_file(u":/audio/strawberry.flac"_s);
+  TemporaryResource flac_file(u":/audio/speakerbox.flac"_s);
   AlbumItem *flac_album_item = AddAlbum();
   SetAlbum(flac_album_item, u"FLAC Album"_s, Song::FileType::FLAC, QUrl::fromLocalFile(flac_file.fileName()));
   AlbumItem *ape_album_item = AddAlbum();
@@ -618,7 +618,7 @@ TEST_F(AlbumCoverManagerTest, CoverIsSavedToFileForAlbumsWhichCantEmbedCovers) {
 TEST_F(AlbumCoverManagerTest, CoverFileForAlbumOnlyChangesTheFilesOfTheAlbum) {
 
   // A CUE sheet album and an MP3 copy of it, with the same tags, both files have embedded covers.
-  TemporaryResource mp3_file(u":/audio/strawberry.mp3"_s);
+  TemporaryResource mp3_file(u":/audio/speakerbox.mp3"_s);
   collection_backend_->AddDirectory(u"/music"_s);
   Song cue_song(Song::Source::Collection);
   cue_song.set_directory_id(1);

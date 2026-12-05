@@ -32,7 +32,7 @@
 
 #include "gstfastspectrum.h"
 
-GST_DEBUG_CATEGORY_STATIC(gst_strawberry_fastspectrum_debug);
+GST_DEBUG_CATEGORY_STATIC(gst_speakerbox_fastspectrum_debug);
 
 namespace {
 
@@ -56,7 +56,7 @@ enum {
 #  pragma warning(push)
 #  pragma warning(disable : 4514)
 #endif
-G_DEFINE_TYPE(GstStrawberryFastSpectrum, gst_strawberry_fastspectrum, GST_TYPE_AUDIO_FILTER)
+G_DEFINE_TYPE(GstSpeakerboxFastSpectrum, gst_speakerbox_fastspectrum, GST_TYPE_AUDIO_FILTER)
 #ifdef __GNUC__
 #  pragma GCC diagnostic pop
 #endif
@@ -64,37 +64,37 @@ G_DEFINE_TYPE(GstStrawberryFastSpectrum, gst_strawberry_fastspectrum, GST_TYPE_A
 #  pragma warning(pop)
 #endif
 
-static void gst_strawberry_fastspectrum_finalize(GObject *object);
-static void gst_strawberry_fastspectrum_set_property(GObject *object, const guint prop_id, const GValue *value, GParamSpec *pspec);
-static void gst_strawberry_fastspectrum_get_property(GObject *object, const guint prop_id, GValue *value, GParamSpec *pspec);
-static gboolean gst_strawberry_fastspectrum_start(GstBaseTransform *transform);
-static gboolean gst_strawberry_fastspectrum_stop(GstBaseTransform *transform);
-static GstFlowReturn gst_strawberry_fastspectrum_transform_ip(GstBaseTransform *transform, GstBuffer *buffer);
-static gboolean gst_strawberry_fastspectrum_setup(GstAudioFilter *audio_filter, const GstAudioInfo *audio_info);
+static void gst_speakerbox_fastspectrum_finalize(GObject *object);
+static void gst_speakerbox_fastspectrum_set_property(GObject *object, const guint prop_id, const GValue *value, GParamSpec *pspec);
+static void gst_speakerbox_fastspectrum_get_property(GObject *object, const guint prop_id, GValue *value, GParamSpec *pspec);
+static gboolean gst_speakerbox_fastspectrum_start(GstBaseTransform *transform);
+static gboolean gst_speakerbox_fastspectrum_stop(GstBaseTransform *transform);
+static GstFlowReturn gst_speakerbox_fastspectrum_transform_ip(GstBaseTransform *transform, GstBuffer *buffer);
+static gboolean gst_speakerbox_fastspectrum_setup(GstAudioFilter *audio_filter, const GstAudioInfo *audio_info);
 
-static void gst_strawberry_fastspectrum_class_init(GstStrawberryFastSpectrumClass *klass) {
+static void gst_speakerbox_fastspectrum_class_init(GstSpeakerboxFastSpectrumClass *klass) {
 
   GObjectClass *gobject_class = G_OBJECT_CLASS(klass);
   GstElementClass *element_class = GST_ELEMENT_CLASS(klass);
   GstBaseTransformClass *transform_class = GST_BASE_TRANSFORM_CLASS(klass);
   GstAudioFilterClass *filter_class = GST_AUDIO_FILTER_CLASS(klass);
 
-  gobject_class->set_property = gst_strawberry_fastspectrum_set_property;
-  gobject_class->get_property = gst_strawberry_fastspectrum_get_property;
-  gobject_class->finalize = gst_strawberry_fastspectrum_finalize;
+  gobject_class->set_property = gst_speakerbox_fastspectrum_set_property;
+  gobject_class->get_property = gst_speakerbox_fastspectrum_get_property;
+  gobject_class->finalize = gst_speakerbox_fastspectrum_finalize;
 
-  transform_class->start = GST_DEBUG_FUNCPTR(gst_strawberry_fastspectrum_start);
-  transform_class->stop = GST_DEBUG_FUNCPTR(gst_strawberry_fastspectrum_stop);
-  transform_class->transform_ip = GST_DEBUG_FUNCPTR(gst_strawberry_fastspectrum_transform_ip);
+  transform_class->start = GST_DEBUG_FUNCPTR(gst_speakerbox_fastspectrum_start);
+  transform_class->stop = GST_DEBUG_FUNCPTR(gst_speakerbox_fastspectrum_stop);
+  transform_class->transform_ip = GST_DEBUG_FUNCPTR(gst_speakerbox_fastspectrum_transform_ip);
   transform_class->passthrough_on_same_caps = TRUE;
 
-  filter_class->setup = GST_DEBUG_FUNCPTR(gst_strawberry_fastspectrum_setup);
+  filter_class->setup = GST_DEBUG_FUNCPTR(gst_speakerbox_fastspectrum_setup);
 
   g_object_class_install_property(gobject_class, PROP_INTERVAL, g_param_spec_uint64("interval", "Interval", "Interval of time between message posts (in nanoseconds)", 1, G_MAXUINT64, DEFAULT_INTERVAL, static_cast<GParamFlags>(G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS)));
 
   g_object_class_install_property(gobject_class, PROP_BANDS, g_param_spec_uint("bands", "Bands", "Number of frequency bands", 0, G_MAXUINT, DEFAULT_BANDS, static_cast<GParamFlags>(G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS)));
 
-  GST_DEBUG_CATEGORY_INIT(gst_strawberry_fastspectrum_debug, "spectrum", 0, "audio spectrum analyser element");
+  GST_DEBUG_CATEGORY_INIT(gst_speakerbox_fastspectrum_debug, "spectrum", 0, "audio spectrum analyser element");
 
   gst_element_class_set_static_metadata(element_class,
                                         "Fast spectrum analyzer using FFTW",
@@ -118,7 +118,7 @@ static void gst_strawberry_fastspectrum_class_init(GstStrawberryFastSpectrumClas
 
 }
 
-static void gst_strawberry_fastspectrum_init(GstStrawberryFastSpectrum *fastspectrum) {
+static void gst_speakerbox_fastspectrum_init(GstSpeakerboxFastSpectrum *fastspectrum) {
 
   fastspectrum->interval = DEFAULT_INTERVAL;
   fastspectrum->bands = DEFAULT_BANDS;
@@ -129,7 +129,7 @@ static void gst_strawberry_fastspectrum_init(GstStrawberryFastSpectrum *fastspec
 
 }
 
-static void gst_strawberry_fastspectrum_alloc_channel_data(GstStrawberryFastSpectrum *fastspectrum) {
+static void gst_speakerbox_fastspectrum_alloc_channel_data(GstSpeakerboxFastSpectrum *fastspectrum) {
 
   const guint bands = fastspectrum->bands;
   const guint nfft = 2 * bands - 2;
@@ -140,7 +140,7 @@ static void gst_strawberry_fastspectrum_alloc_channel_data(GstStrawberryFastSpec
 
   fastspectrum->spect_magnitude = new double[bands]{};
 
-  GstStrawberryFastSpectrumClass *klass = reinterpret_cast<GstStrawberryFastSpectrumClass*>(G_OBJECT_GET_CLASS(fastspectrum));
+  GstSpeakerboxFastSpectrumClass *klass = reinterpret_cast<GstSpeakerboxFastSpectrumClass*>(G_OBJECT_GET_CLASS(fastspectrum));
   {
     g_mutex_lock(&klass->fftw_lock);
     fastspectrum->plan = fftw_plan_dft_r2c_1d(static_cast<int>(nfft), fastspectrum->fft_input, fastspectrum->fft_output, FFTW_ESTIMATE);
@@ -150,9 +150,9 @@ static void gst_strawberry_fastspectrum_alloc_channel_data(GstStrawberryFastSpec
 
 }
 
-static void gst_strawberry_fastspectrum_free_channel_data(GstStrawberryFastSpectrum *fastspectrum) {
+static void gst_speakerbox_fastspectrum_free_channel_data(GstSpeakerboxFastSpectrum *fastspectrum) {
 
-  GstStrawberryFastSpectrumClass *klass = reinterpret_cast<GstStrawberryFastSpectrumClass*>(G_OBJECT_GET_CLASS(fastspectrum));
+  GstSpeakerboxFastSpectrumClass *klass = reinterpret_cast<GstSpeakerboxFastSpectrumClass*>(G_OBJECT_GET_CLASS(fastspectrum));
 
   if (fastspectrum->channel_data_initialized) {
     {
@@ -170,7 +170,7 @@ static void gst_strawberry_fastspectrum_free_channel_data(GstStrawberryFastSpect
 
 }
 
-static void gst_strawberry_fastspectrum_flush(GstStrawberryFastSpectrum *fastspectrum) {
+static void gst_speakerbox_fastspectrum_flush(GstSpeakerboxFastSpectrum *fastspectrum) {
 
   fastspectrum->num_frames = 0;
   fastspectrum->num_fft = 0;
@@ -178,29 +178,29 @@ static void gst_strawberry_fastspectrum_flush(GstStrawberryFastSpectrum *fastspe
 
 }
 
-static void gst_strawberry_fastspectrum_reset_state(GstStrawberryFastSpectrum *fastspectrum) {
+static void gst_speakerbox_fastspectrum_reset_state(GstSpeakerboxFastSpectrum *fastspectrum) {
 
   GST_DEBUG_OBJECT(fastspectrum, "resetting state");
 
-  gst_strawberry_fastspectrum_free_channel_data(fastspectrum);
-  gst_strawberry_fastspectrum_flush(fastspectrum);
+  gst_speakerbox_fastspectrum_free_channel_data(fastspectrum);
+  gst_speakerbox_fastspectrum_flush(fastspectrum);
 
 }
 
-static void gst_strawberry_fastspectrum_finalize(GObject *object) {
+static void gst_speakerbox_fastspectrum_finalize(GObject *object) {
 
-  GstStrawberryFastSpectrum *fastspectrum = reinterpret_cast<GstStrawberryFastSpectrum*>(object);
+  GstSpeakerboxFastSpectrum *fastspectrum = reinterpret_cast<GstSpeakerboxFastSpectrum*>(object);
 
-  gst_strawberry_fastspectrum_reset_state(fastspectrum);
+  gst_speakerbox_fastspectrum_reset_state(fastspectrum);
   g_mutex_clear(&fastspectrum->lock);
 
-  G_OBJECT_CLASS(gst_strawberry_fastspectrum_parent_class)->finalize(object);
+  G_OBJECT_CLASS(gst_speakerbox_fastspectrum_parent_class)->finalize(object);
 
 }
 
-static void gst_strawberry_fastspectrum_set_property(GObject *object, const guint prop_id, const GValue *value, GParamSpec *pspec) {
+static void gst_speakerbox_fastspectrum_set_property(GObject *object, const guint prop_id, const GValue *value, GParamSpec *pspec) {
 
-  GstStrawberryFastSpectrum *filter = reinterpret_cast<GstStrawberryFastSpectrum*>(object);
+  GstSpeakerboxFastSpectrum *filter = reinterpret_cast<GstSpeakerboxFastSpectrum*>(object);
 
   switch (prop_id) {
     case PROP_INTERVAL: {
@@ -208,7 +208,7 @@ static void gst_strawberry_fastspectrum_set_property(GObject *object, const guin
       g_mutex_lock(&filter->lock);
       if (filter->interval != interval) {
         filter->interval = interval;
-        gst_strawberry_fastspectrum_reset_state(filter);
+        gst_speakerbox_fastspectrum_reset_state(filter);
       }
       g_mutex_unlock(&filter->lock);
       break;
@@ -218,7 +218,7 @@ static void gst_strawberry_fastspectrum_set_property(GObject *object, const guin
       g_mutex_lock(&filter->lock);
       if (filter->bands != bands) {
         filter->bands = bands;
-        gst_strawberry_fastspectrum_reset_state(filter);
+        gst_speakerbox_fastspectrum_reset_state(filter);
       }
       g_mutex_unlock(&filter->lock);
       break;
@@ -230,9 +230,9 @@ static void gst_strawberry_fastspectrum_set_property(GObject *object, const guin
 
 }
 
-static void gst_strawberry_fastspectrum_get_property(GObject *object, const guint prop_id, GValue *value, GParamSpec *pspec) {
+static void gst_speakerbox_fastspectrum_get_property(GObject *object, const guint prop_id, GValue *value, GParamSpec *pspec) {
 
-  GstStrawberryFastSpectrum *fastspectrum = reinterpret_cast<GstStrawberryFastSpectrum*>(object);
+  GstSpeakerboxFastSpectrum *fastspectrum = reinterpret_cast<GstSpeakerboxFastSpectrum*>(object);
 
   switch (prop_id) {
     case PROP_INTERVAL:
@@ -248,21 +248,21 @@ static void gst_strawberry_fastspectrum_get_property(GObject *object, const guin
 
 }
 
-static gboolean gst_strawberry_fastspectrum_start(GstBaseTransform *transform) {
+static gboolean gst_speakerbox_fastspectrum_start(GstBaseTransform *transform) {
 
-  GstStrawberryFastSpectrum *fastspectrum = reinterpret_cast<GstStrawberryFastSpectrum*>(transform);
+  GstSpeakerboxFastSpectrum *fastspectrum = reinterpret_cast<GstSpeakerboxFastSpectrum*>(transform);
 
-  gst_strawberry_fastspectrum_reset_state(fastspectrum);
+  gst_speakerbox_fastspectrum_reset_state(fastspectrum);
 
   return TRUE;
 
 }
 
-static gboolean gst_strawberry_fastspectrum_stop(GstBaseTransform *transform) {
+static gboolean gst_speakerbox_fastspectrum_stop(GstBaseTransform *transform) {
 
-  GstStrawberryFastSpectrum *fastspectrum = reinterpret_cast<GstStrawberryFastSpectrum*>(transform);
+  GstSpeakerboxFastSpectrum *fastspectrum = reinterpret_cast<GstSpeakerboxFastSpectrum*>(transform);
 
-  gst_strawberry_fastspectrum_reset_state(fastspectrum);
+  gst_speakerbox_fastspectrum_reset_state(fastspectrum);
 
   return TRUE;
 
@@ -270,7 +270,7 @@ static gboolean gst_strawberry_fastspectrum_stop(GstBaseTransform *transform) {
 
 // Mixing data readers
 
-static void gst_strawberry_fastspectrum_input_data_mixed_float(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
+static void gst_speakerbox_fastspectrum_input_data_mixed_float(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
 
   (void)max_value;
 
@@ -284,7 +284,7 @@ static void gst_strawberry_fastspectrum_input_data_mixed_float(const guint8 *_in
 
 }
 
-static void gst_strawberry_fastspectrum_input_data_mixed_double(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
+static void gst_speakerbox_fastspectrum_input_data_mixed_double(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
 
   (void)max_value;
 
@@ -298,7 +298,7 @@ static void gst_strawberry_fastspectrum_input_data_mixed_double(const guint8 *_i
 
 }
 
-static void gst_strawberry_fastspectrum_input_data_mixed_int32_max(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
+static void gst_speakerbox_fastspectrum_input_data_mixed_int32_max(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
 
   const gint32 *in = reinterpret_cast<const gint32*>(_in);
   guint ip = 0;
@@ -310,7 +310,7 @@ static void gst_strawberry_fastspectrum_input_data_mixed_int32_max(const guint8 
 
 }
 
-static void gst_strawberry_fastspectrum_input_data_mixed_int24_max(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
+static void gst_speakerbox_fastspectrum_input_data_mixed_int24_max(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
 
   for (guint64 j = 0; j < len; j++) {
 #if G_BYTE_ORDER == G_BIG_ENDIAN
@@ -330,7 +330,7 @@ static void gst_strawberry_fastspectrum_input_data_mixed_int24_max(const guint8 
 
 }
 
-static void gst_strawberry_fastspectrum_input_data_mixed_int16_max(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
+static void gst_speakerbox_fastspectrum_input_data_mixed_int16_max(const guint8 *_in, double *out, const guint64 len, const double max_value, guint op, const guint nfft) {
 
   const gint16 *in = reinterpret_cast<const gint16*>(_in);
   guint ip = 0;
@@ -342,27 +342,27 @@ static void gst_strawberry_fastspectrum_input_data_mixed_int16_max(const guint8 
 
 }
 
-static gboolean gst_strawberry_fastspectrum_setup(GstAudioFilter *audio_filter, const GstAudioInfo *audio_info) {
+static gboolean gst_speakerbox_fastspectrum_setup(GstAudioFilter *audio_filter, const GstAudioInfo *audio_info) {
 
-  GstStrawberryFastSpectrum *fastspectrum = reinterpret_cast<GstStrawberryFastSpectrum*>(audio_filter);
-  GstStrawberryFastSpectrumInputData input_data = nullptr;
+  GstSpeakerboxFastSpectrum *fastspectrum = reinterpret_cast<GstSpeakerboxFastSpectrum*>(audio_filter);
+  GstSpeakerboxFastSpectrumInputData input_data = nullptr;
 
   g_mutex_lock(&fastspectrum->lock);
   switch (GST_AUDIO_INFO_FORMAT(audio_info)) {
     case GST_AUDIO_FORMAT_S16:
-      input_data = gst_strawberry_fastspectrum_input_data_mixed_int16_max;
+      input_data = gst_speakerbox_fastspectrum_input_data_mixed_int16_max;
       break;
     case GST_AUDIO_FORMAT_S24:
-      input_data = gst_strawberry_fastspectrum_input_data_mixed_int24_max;
+      input_data = gst_speakerbox_fastspectrum_input_data_mixed_int24_max;
       break;
     case GST_AUDIO_FORMAT_S32:
-      input_data = gst_strawberry_fastspectrum_input_data_mixed_int32_max;
+      input_data = gst_speakerbox_fastspectrum_input_data_mixed_int32_max;
       break;
     case GST_AUDIO_FORMAT_F32:
-      input_data = gst_strawberry_fastspectrum_input_data_mixed_float;
+      input_data = gst_speakerbox_fastspectrum_input_data_mixed_float;
       break;
     case GST_AUDIO_FORMAT_F64:
-      input_data = gst_strawberry_fastspectrum_input_data_mixed_double;
+      input_data = gst_speakerbox_fastspectrum_input_data_mixed_double;
       break;
     default:
       g_assert_not_reached();
@@ -370,14 +370,14 @@ static gboolean gst_strawberry_fastspectrum_setup(GstAudioFilter *audio_filter, 
   }
   fastspectrum->input_data = input_data;
 
-  gst_strawberry_fastspectrum_reset_state(fastspectrum);
+  gst_speakerbox_fastspectrum_reset_state(fastspectrum);
   g_mutex_unlock(&fastspectrum->lock);
 
   return TRUE;
 
 }
 
-static void gst_strawberry_fastspectrum_run_fft(GstStrawberryFastSpectrum *fastspectrum, const guint input_pos) {
+static void gst_speakerbox_fastspectrum_run_fft(GstSpeakerboxFastSpectrum *fastspectrum, const guint input_pos) {
 
   const guint bands = fastspectrum->bands;
   const guint nfft = 2 * bands - 2;
@@ -399,9 +399,9 @@ static void gst_strawberry_fastspectrum_run_fft(GstStrawberryFastSpectrum *fasts
 
 }
 
-static GstFlowReturn gst_strawberry_fastspectrum_transform_ip(GstBaseTransform *transform, GstBuffer *buffer) {
+static GstFlowReturn gst_speakerbox_fastspectrum_transform_ip(GstBaseTransform *transform, GstBuffer *buffer) {
 
-  GstStrawberryFastSpectrum *fastspectrum = reinterpret_cast<GstStrawberryFastSpectrum*>(transform);
+  GstSpeakerboxFastSpectrum *fastspectrum = reinterpret_cast<GstSpeakerboxFastSpectrum*>(transform);
 
   const guint rate = static_cast<guint>(GST_AUDIO_FILTER_RATE(fastspectrum));
   const guint bps = static_cast<guint>(GST_AUDIO_FILTER_BPS(fastspectrum));
@@ -424,14 +424,14 @@ static GstFlowReturn gst_strawberry_fastspectrum_transform_ip(GstBaseTransform *
 
   if (GST_BUFFER_IS_DISCONT(buffer)) {
     GST_DEBUG_OBJECT(fastspectrum, "Discontinuity detected -- flushing");
-    gst_strawberry_fastspectrum_flush(fastspectrum);
+    gst_speakerbox_fastspectrum_flush(fastspectrum);
   }
 
   // If we don't have a FFT context yet (or it was reset due to parameter changes) get one and allocate memory for everything
   if (!fastspectrum->channel_data_initialized) {
     GST_DEBUG_OBJECT(fastspectrum, "allocating for bands %u", bands);
 
-    gst_strawberry_fastspectrum_alloc_channel_data(fastspectrum);
+    gst_speakerbox_fastspectrum_alloc_channel_data(fastspectrum);
 
     // Number of sample frames we process before posting a message interval is in ns
     fastspectrum->frames_per_interval = gst_util_uint64_scale(fastspectrum->interval, rate, GST_SECOND);
@@ -446,7 +446,7 @@ static GstFlowReturn gst_strawberry_fastspectrum_transform_ip(GstBaseTransform *
 
     fastspectrum->input_pos = 0;
 
-    gst_strawberry_fastspectrum_flush(fastspectrum);
+    gst_speakerbox_fastspectrum_flush(fastspectrum);
   }
 
   if (fastspectrum->num_frames == 0) {
@@ -454,7 +454,7 @@ static GstFlowReturn gst_strawberry_fastspectrum_transform_ip(GstBaseTransform *
   }
 
   guint input_pos = fastspectrum->input_pos;
-  GstStrawberryFastSpectrumInputData input_data = fastspectrum->input_data;
+  GstSpeakerboxFastSpectrumInputData input_data = fastspectrum->input_data;
 
   while (size >= bpf) {
     // Run input_data for a chunk of data
@@ -483,7 +483,7 @@ static GstFlowReturn gst_strawberry_fastspectrum_transform_ip(GstBaseTransform *
 
     // If we have enough frames for an FFT or we have all frames required for the interval and we haven't run a FFT, then run an FFT
     if ((fastspectrum->num_frames % nfft == 0) || (have_full_interval && !fastspectrum->num_fft)) {
-      gst_strawberry_fastspectrum_run_fft(fastspectrum, input_pos);
+      gst_speakerbox_fastspectrum_run_fft(fastspectrum, input_pos);
       fastspectrum->num_fft++;
     }
 

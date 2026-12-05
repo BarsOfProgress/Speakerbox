@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2019-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -1254,7 +1254,7 @@ TEST_F(PlaylistTest, FailedSaveAndFailedReloadFallsBackToPreEditMetadata) {
 // Regression test: for consecutive edits to the same item, the metadata restored after a failed write must reflect the actual on-disk state, not just whatever the previous (possibly also-unwritten) optimistic edit happened to leave in place.
 TEST_F(PlaylistTest, FailedSaveReloadsActualDiskStateRatherThanStalePreEditChain) {
 
-  TemporaryResource resource(u":/audio/strawberry.mp3"_s);
+  TemporaryResource resource(u":/audio/speakerbox.mp3"_s);
 
   // Establish a known baseline actually on disk.
   Song baseline;
@@ -2183,7 +2183,7 @@ TEST_F(PlaylistTest, RestoreClearsUndoStack) {
   ASSERT_TRUE(temp_dir.isValid());
 
   // A file database rather than a MemoryDatabase, since the playlist is restored from another thread, and each thread gets its own connection.
-  SharedPtr<Database> database = std::make_shared<Database>(nullptr, nullptr, temp_dir.filePath(u"strawberry.db"_s));
+  SharedPtr<Database> database = std::make_shared<Database>(nullptr, nullptr, temp_dir.filePath(u"speakerbox.db"_s));
   SharedPtr<PlaylistBackend> playlist_backend = std::make_shared<PlaylistBackend>(database, tagger_client_, nullptr);
 
   const int playlist_id = playlist_backend->CreatePlaylist(u"Restored"_s, QString());
@@ -2225,7 +2225,7 @@ TEST_F(PlaylistTest, SavePendingSavesScheduledChanges) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
 
-  SharedPtr<Database> database = std::make_shared<Database>(nullptr, nullptr, temp_dir.filePath(u"strawberry.db"_s));
+  SharedPtr<Database> database = std::make_shared<Database>(nullptr, nullptr, temp_dir.filePath(u"speakerbox.db"_s));
   SharedPtr<PlaylistBackend> playlist_backend = std::make_shared<PlaylistBackend>(database, tagger_client_, nullptr);
 
   const int playlist_id = playlist_backend->CreatePlaylist(u"Pending"_s, QString());
@@ -2258,7 +2258,7 @@ TEST_F(PlaylistTest, SavePendingWhileRestoringKeepsRestoredItems) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
 
-  SharedPtr<Database> database = std::make_shared<Database>(nullptr, nullptr, temp_dir.filePath(u"strawberry.db"_s));
+  SharedPtr<Database> database = std::make_shared<Database>(nullptr, nullptr, temp_dir.filePath(u"speakerbox.db"_s));
   SharedPtr<PlaylistBackend> playlist_backend = std::make_shared<PlaylistBackend>(database, tagger_client_, nullptr);
 
   const int playlist_id = playlist_backend->CreatePlaylist(u"Restored"_s, QString());
@@ -3010,7 +3010,7 @@ Song WriteAndReadFile(const SharedPtr<TaggerClient> &tagger_client, const QStrin
 // The file is read first now, and only the edited value is written.
 TEST_F(PlaylistTest, EditWritesOnlyEditedValue) {
 
-  TemporaryResource resource(u":/audio/strawberry.mp3"_s);
+  TemporaryResource resource(u":/audio/speakerbox.mp3"_s);
   Song song;
   song.Init(u"Title"_s, u"Artist"_s, u"Album"_s, 123);
   song.set_url(QUrl::fromLocalFile(resource.fileName()));
@@ -3050,7 +3050,7 @@ TEST_F(PlaylistTest, EditWritesOnlyEditedValue) {
 // The same when setting a value from elsewhere, like when renumbering the tracks, without finishing an edit in the playlist.
 TEST_F(PlaylistTest, SaveColumnValueWritesOnlyValue) {
 
-  TemporaryResource resource(u":/audio/strawberry.mp3"_s);
+  TemporaryResource resource(u":/audio/speakerbox.mp3"_s);
   Song song;
   song.Init(u"Title"_s, u"Artist"_s, u"Album"_s, 123);
   song.set_url(QUrl::fromLocalFile(resource.fileName()));
@@ -3082,7 +3082,7 @@ TEST_F(PlaylistTest, SaveColumnValueWritesOnlyValue) {
 // Two edits right after each other, the file is read for the second edit before the first edit is written, the second write includes the first edit too.
 TEST_F(PlaylistTest, EditsRightAfterEachOtherAreBothWritten) {
 
-  TemporaryResource resource(u":/audio/strawberry.mp3"_s);
+  TemporaryResource resource(u":/audio/speakerbox.mp3"_s);
   Song song;
   song.Init(u"Title"_s, u"Artist"_s, u"Album"_s, 123);
   song.set_url(QUrl::fromLocalFile(resource.fileName()));
@@ -3114,7 +3114,7 @@ TEST_F(PlaylistTest, EditsRightAfterEachOtherAreBothWritten) {
 // Regression test: the file was read with the song of the playlist as the starting point, and the tag reader only sets the optional values which have a tag, so a tag removed from the file since was written back.
 TEST_F(PlaylistTest, EditKeepsTagRemovedFromFile) {
 
-  TemporaryResource resource(u":/audio/strawberry.mp3"_s);
+  TemporaryResource resource(u":/audio/speakerbox.mp3"_s);
   Song song;
   song.Init(u"Title"_s, u"Artist"_s, u"Album"_s, 123);
   song.set_url(QUrl::fromLocalFile(resource.fileName()));
@@ -3146,7 +3146,7 @@ TEST_F(PlaylistTest, EditKeepsTagRemovedFromFile) {
 // Regression test: when exiting, the tag reader stops reading files, and the file was read before the edited value was written, so an edit made then was not written.
 TEST_F(PlaylistTest, EditWrittenWhenExiting) {
 
-  TemporaryResource resource(u":/audio/strawberry.mp3"_s);
+  TemporaryResource resource(u":/audio/speakerbox.mp3"_s);
   Song song;
   song.Init(u"Title"_s, u"Artist"_s, u"Album"_s, 123);
   song.set_url(QUrl::fromLocalFile(resource.fileName()));

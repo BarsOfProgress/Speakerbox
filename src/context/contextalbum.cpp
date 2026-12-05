@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2020-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -63,8 +63,8 @@ ContextAlbum::ContextAlbum(QWidget *parent)
       downloading_covers_(false),
       timeline_fade_(new QTimeLine(kFadeTimeLineMs, this)),
       timer_scale_(new QTimer(this)),
-      image_strawberry_(u":/pictures/strawberry.png"_s),
-      image_original_(image_strawberry_),
+      image_speakerbox_(u":/pictures/speakerbox.png"_s),
+      image_original_(image_speakerbox_),
       pixmap_current_opacity_(1.0),
       desired_height_(width()) {
 
@@ -75,7 +75,7 @@ ContextAlbum::ContextAlbum(QWidget *parent)
   size_policy.setHeightForWidth(true);
   setSizePolicy(size_policy);
 
-  QImage image = ImageUtils::ScaleImage(image_strawberry_, QSize(desired_height_, desired_height_), devicePixelRatioF(), true);
+  QImage image = ImageUtils::ScaleImage(image_speakerbox_, QSize(desired_height_, desired_height_), devicePixelRatioF(), true);
   if (!image.isNull()) {
     pixmap_current_ = QPixmap::fromImage(image);
   }
@@ -126,7 +126,7 @@ void ContextAlbum::paintEvent(QPaintEvent *paint_event) {
 void ContextAlbum::mouseDoubleClickEvent(QMouseEvent *e) {
 
   // Same behaviour as right-click > Show Fullsize
-  if (image_original_ != image_strawberry_ && e->button() == Qt::LeftButton && song_playing_.is_valid()) {
+  if (image_original_ != image_speakerbox_ && e->button() == Qt::LeftButton && song_playing_.is_valid()) {
     album_cover_choice_controller_->ShowCover(song_playing_, image_original_);
   }
 
@@ -134,7 +134,7 @@ void ContextAlbum::mouseDoubleClickEvent(QMouseEvent *e) {
 
 void ContextAlbum::contextMenuEvent(QContextMenuEvent *e) {
 
-  if (menu_ && image_original_ != image_strawberry_) {
+  if (menu_ && image_original_ != image_speakerbox_) {
     menu_->popup(mapToGlobal(e->pos()));
   }
   else {
@@ -176,10 +176,10 @@ void ContextAlbum::SetImage(const QImage &image) {
   }
 
   // Setting the same image again, for example when stopping is signalled twice, would restart the fade.
-  const QImage &image_new = image.isNull() ? image_strawberry_ : image;
+  const QImage &image_new = image.isNull() ? image_speakerbox_ : image;
   if (image_new == image_original_) {
-    // The stopped view is still shown once the strawberry is shown, like when the fade to it finishes.
-    if (image_original_ == image_strawberry_ && timeline_fade_->state() == QTimeLine::State::NotRunning) {
+    // The stopped view is still shown once the speakerbox is shown, like when the fade to it finishes.
+    if (image_original_ == image_speakerbox_ && timeline_fade_->state() == QTimeLine::State::NotRunning) {
       Q_EMIT FadeStopFinished();
     }
     return;
@@ -263,7 +263,7 @@ void ContextAlbum::FadeCurrentCover(const qreal value) {
 
 void ContextAlbum::FadeCurrentCoverFinished() {
 
-  if (image_original_ == image_strawberry_) {
+  if (image_original_ == image_speakerbox_) {
     Q_EMIT FadeStopFinished();
   }
 

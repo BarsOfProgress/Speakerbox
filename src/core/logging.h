@@ -1,4 +1,4 @@
-/* This file is part of Strawberry.
+/* This file is part of Speakerbox.
    Copyright 2011, David Sansome <me@davidsansome.com>
    Copyright 2018-2021, Jonas Kvinge <jonas@jkvinge.net>
 

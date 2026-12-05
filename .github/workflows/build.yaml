@@ -142,12 +142,12 @@ jobs:
         run: mkdir -p ~/rpmbuild/SOURCES /usr/src/packages/SOURCES
       - name: Copy source tarball
         working-directory: build
-        run: cp strawberry-*.tar.xz /usr/src/packages/SOURCES/
+        run: cp speakerbox-*.tar.xz /usr/src/packages/SOURCES/
       - name: Build RPM
         env:
           RPM_BUILD_NCPUS: 4
         working-directory: build
-        run: rpmbuild -ba strawberry.spec
+        run: rpmbuild -ba speakerbox.spec
       - name: Show ccache statistics
         if: github.event_name != 'release'
         run: ccache --show-stats
@@ -295,12 +295,12 @@ jobs:
         run: mkdir -p ~/rpmbuild/SOURCES /usr/src/packages/SOURCES
       - name: Copy source tarball
         working-directory: build
-        run: cp strawberry-*.tar.xz ~/rpmbuild/SOURCES/
+        run: cp speakerbox-*.tar.xz ~/rpmbuild/SOURCES/
       - name: Build RPM
         env:
           RPM_BUILD_NCPUS: 4
         working-directory: build
-        run: rpmbuild -ba strawberry.spec
+        run: rpmbuild -ba speakerbox.spec
       - name: Show ccache statistics
         if: github.event_name != 'release'
         run: ccache --show-stats
@@ -442,13 +442,13 @@ jobs:
         run: mkdir -p ~/rpmbuild/SOURCES /usr/src/packages/SOURCES
       - name: Copy source tarball
         working-directory: build
-        run: cp strawberry-*.tar.xz ~/rpmbuild/SOURCES/
+        run: cp speakerbox-*.tar.xz ~/rpmbuild/SOURCES/
       - name: Build RPM
         env:
           RPM_BUILD_NCPUS: 4
           CXXFLAGS: "-Wno-error=c2y-extensions"
         working-directory: build
-        run: rpmbuild -ba strawberry.spec
+        run: rpmbuild -ba speakerbox.spec
       - name: Show ccache statistics
         if: github.event_name != 'release'
         run: ccache --show-stats
@@ -593,12 +593,12 @@ jobs:
         run: mkdir -p ~/rpmbuild/SOURCES /usr/src/packages/SOURCES
       - name: Copy source tarball
         working-directory: build
-        run: cp strawberry-*.tar.xz ~/rpmbuild/SOURCES/
+        run: cp speakerbox-*.tar.xz ~/rpmbuild/SOURCES/
       - name: Build RPM
         env:
           RPM_BUILD_NCPUS: 4
         working-directory: build
-        run: rpmbuild -ba strawberry.spec
+        run: rpmbuild -ba speakerbox.spec
       - name: Show ccache statistics
         if: github.event_name != 'release'
         run: ccache --show-stats
@@ -1203,7 +1203,7 @@ jobs:
           APPIMAGE_EXTRACT_AND_RUN: '1'
         run: >
             ./appimagedeploy.AppImage
-            AppDir/usr/share/applications/org.strawberrymusicplayer.strawberry.desktop
+            AppDir/usr/share/applications/io.github.speakerboxplayer.speakerbox.desktop
             --qt-sql-plugins=sqlite
             --gstreamer-plugins=list
             --gstreamer-plugin-list=adaptivedemux2,aiff,alsa,apetag,app,asf,asfmux,audioconvert,audiofx,audioparsers,audioresample,autodetect,bs2b,cdio,coreelements,dash,dsd,equalizer,faac,faad,fdkaac,flac,gme,hls,icydemux,id3demux,isomp4,lame,libav,matroska,mpegtsdemux,mpg123,musepack,ogg,openmpt,opus,pbtypes,playback,pulseaudio,replaygain,rtp,rtpmanager,rtsp,soup,spectrum,speex,spotify,taglib,typefindfunctions,udp,volume,vorbis,wavenc,wavpack,wavparse,xingmux
@@ -1236,11 +1236,11 @@ jobs:
 
       - name: Create checksum
         if: steps.set-upload-path.outputs.upload_path != ''
-        run: for i in Strawberry-*.AppImage; do sha256sum "${i}" > "${i}.sha256sum"; done
+        run: for i in Speakerbox-*.AppImage; do sha256sum "${i}" > "${i}.sha256sum"; done
 
       - name: rsync
         if: steps.set-upload-path.outputs.upload_path != ''
-        run: rsync -e "ssh -i $HOME/.ssh/id_rsa -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var Strawberry-*.AppImage Strawberry-*.AppImage.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
+        run: rsync -e "ssh -i $HOME/.ssh/id_rsa -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var Speakerbox-*.AppImage Speakerbox-*.AppImage.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
 
 
   build-freebsd:
@@ -1372,7 +1372,7 @@ jobs:
         run: sudo tar -C / -xf strawberry-macos-${{env.arch}}-${{env.buildtype}}.tar.xz
 
       - name: Set prefix path
-        run: echo "prefix_path=/opt/strawberry_macos_${{env.arch}}_${{env.buildtype}}" >> $GITHUB_ENV
+        run: echo "prefix_path=/opt/speakerbox_macos_${{env.arch}}_${{env.buildtype}}" >> $GITHUB_ENV
 
       - name: Update PATH
         run: echo "${{env.prefix_path}}/bin" >> $GITHUB_PATH
@@ -1418,7 +1418,7 @@ jobs:
           -DENABLE_SPOTIFY=$(test -f "${{env.prefix_path}}/lib/gstreamer-1.0/libgstspotify.dylib" && echo "ON" || echo "OFF")
           -DENABLE_SPARKLE=ON
           -DENABLE_QTSPARKLE=OFF
-          -DDMG_NAME=$(test '${{matrix.runner}}' = 'macos-intel' && echo "strawberry-compat" || echo "strawberry")
+          -DDMG_NAME=$(test '${{matrix.runner}}' = 'macos-intel' && echo "speakerbox-compat" || echo "speakerbox")
           -DCREATE_SOURCE_API_CREDENTIALS=OFF
           -DAPI_CREDENTIALS_ENCRYPTION_KEY="$(openssl rand -hex 32)"
           -DACOUSTID_API_KEY="${{secrets.ACOUSTID_API_KEY}}"
@@ -1458,7 +1458,7 @@ jobs:
       - name: Verify code-signing
         if: env.is_private == 'true' || (github.repository == 'strawberrymusicplayer/strawberry' && github.event.pull_request.head.repo.fork == false)
         working-directory: build
-        run: codesign --deep -v strawberry.app
+        run: codesign --deep -v speakerbox.app
 
       - name: Create DMG
         working-directory: build
@@ -1466,12 +1466,12 @@ jobs:
 
       - name: Store notarization credentials
         if: env.is_public_release == 'true'
-        run: xcrun notarytool store-credentials "strawberry-notarization" --apple-id "${{secrets.APPLE_NOTARIZATION_APPLE_ID}}" --team-id "383J84DVB6" --password "${{secrets.APPLE_NOTARIZATION_PASSWORD}}"
+        run: xcrun notarytool store-credentials "speakerbox-notarization" --apple-id "${{secrets.APPLE_NOTARIZATION_APPLE_ID}}" --team-id "383J84DVB6" --password "${{secrets.APPLE_NOTARIZATION_PASSWORD}}"
 
       - name: Notarize DMG
         if: env.is_private == 'true' || env.is_public_release == 'true'
         working-directory: build
-        run: xcrun notarytool submit *.dmg --keychain-profile "strawberry-notarization" --wait
+        run: xcrun notarytool submit *.dmg --keychain-profile "speakerbox-notarization" --wait
 
       - name: Staple notarization ticket
         if: env.is_private == 'true' || env.is_public_release == 'true'
@@ -1482,9 +1482,9 @@ jobs:
         if: env.is_upload == 'true'
         run: |
           install -d -m 700 ~/.ssh
-          install -m 600 /dev/null ~/.ssh/strawberry_upload
-          printf '%s\n' "${{secrets.SSH_KEY}}" > ~/.ssh/strawberry_upload
-          printf '%s\n' "${{secrets.SSH_KNOWN_HOSTS}}" > ~/.ssh/strawberry_upload_known_hosts
+          install -m 600 /dev/null ~/.ssh/speakerbox_upload
+          printf '%s\n' "${{secrets.SSH_KEY}}" > ~/.ssh/speakerbox_upload
+          printf '%s\n' "${{secrets.SSH_KNOWN_HOSTS}}" > ~/.ssh/speakerbox_upload_known_hosts
 
       - name: Set Upload path
         id: set-upload-path
@@ -1498,7 +1498,7 @@ jobs:
 
       - name: Create server path
         if: steps.set-upload-path.outputs.upload_path != ''
-        run: ssh -i ~/.ssh/strawberry_upload -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/strawberry_upload_known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}} mkdir -p ${{steps.set-upload-path.outputs.upload_path}}
+        run: ssh -i ~/.ssh/speakerbox_upload -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/speakerbox_upload_known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}} mkdir -p ${{steps.set-upload-path.outputs.upload_path}}
 
       - name: Create checksum
         if: steps.set-upload-path.outputs.upload_path != ''
@@ -1507,11 +1507,11 @@ jobs:
 
       - name: rsync
         if: steps.set-upload-path.outputs.upload_path != ''
-        run: rsync -e "ssh -i ~/.ssh/strawberry_upload -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/strawberry_upload_known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var build/*.dmg build/*.dmg.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
+        run: rsync -e "ssh -i ~/.ssh/speakerbox_upload -o IdentitiesOnly=yes -o UserKnownHostsFile=~/.ssh/speakerbox_upload_known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var build/*.dmg build/*.dmg.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
 
       - name: SSH Cleanup
         if: always() && env.is_upload == 'true'
-        run: rm -f ~/.ssh/strawberry_upload ~/.ssh/strawberry_upload_known_hosts
+        run: rm -f ~/.ssh/speakerbox_upload ~/.ssh/speakerbox_upload_known_hosts
 
 
   build-windows-mingw:
@@ -1701,11 +1701,11 @@ jobs:
         run: |
           files_missing=
           for i in $(ls -1 *.dll *.exe); do
-            nsi_file_entry=$(grep -i "^\s\+File\s\+\(/nonfatal\s\+\)\?\"$i\"$" strawberry.nsi || true)
+            nsi_file_entry=$(grep -i "^\s\+File\s\+\(/nonfatal\s\+\)\?\"$i\"$" speakerbox.nsi || true)
             if [ "${nsi_file_entry}" = "" ]; then
               echo "File ${i} is missing File entry."
             fi
-            nsi_file_delete_entry=$(grep -i "^\s\+Delete\s\+\"\$INSTDIR\\\\$i\"$" strawberry.nsi || true)
+            nsi_file_delete_entry=$(grep -i "^\s\+Delete\s\+\"\$INSTDIR\\\\$i\"$" speakerbox.nsi || true)
             if [ "${nsi_file_delete_entry}" = "" ] ; then
               echo "File ${i} is missing Delete entry."
             fi
@@ -1724,7 +1724,7 @@ jobs:
 
       - name: Build Windows installer
         working-directory: build
-        run: makensis strawberry.nsi
+        run: makensis speakerbox.nsi
 
       - name: Set Upload path
         id: set-upload-path
@@ -1752,11 +1752,11 @@ jobs:
         if: steps.set-upload-path.outputs.upload_path != ''
         shell: bash
         working-directory: build
-        run: for i in StrawberrySetup*.exe; do sha256sum "${i}" > "${i}.sha256sum"; done
+        run: for i in SpeakerboxSetup*.exe; do sha256sum "${i}" > "${i}.sha256sum"; done
 
       - name: rsync
         if: steps.set-upload-path.outputs.upload_path != ''
-        run: rsync -e "ssh -i $HOME/.ssh/id_rsa -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var build/StrawberrySetup*.exe build/StrawberrySetup*.exe.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
+        run: rsync -e "ssh -i $HOME/.ssh/id_rsa -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var build/SpeakerboxSetup*.exe build/SpeakerboxSetup*.exe.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
 
 
   build-windows-msvc:
@@ -1795,9 +1795,9 @@ jobs:
       - name: Set prefix path
         shell: bash
         run: |
-          echo "prefix_path_backslash=c:\strawberry_msvc_${{matrix.arch}}_${{matrix.buildtype}}" >> $GITHUB_ENV
-          echo "prefix_path_forwardslash=c:/strawberry_msvc_${{matrix.arch}}_${{matrix.buildtype}}" >> $GITHUB_ENV
-          echo "prefix_path_unix=/c/strawberry_msvc_${{matrix.arch}}_${{matrix.buildtype}}" >> $GITHUB_ENV
+          echo "prefix_path_backslash=c:\speakerbox_msvc_${{matrix.arch}}_${{matrix.buildtype}}" >> $GITHUB_ENV
+          echo "prefix_path_forwardslash=c:/speakerbox_msvc_${{matrix.arch}}_${{matrix.buildtype}}" >> $GITHUB_ENV
+          echo "prefix_path_unix=/c/speakerbox_msvc_${{matrix.arch}}_${{matrix.buildtype}}" >> $GITHUB_ENV
 
       - name: Set cmake buildtype
         shell: bash
@@ -2100,11 +2100,11 @@ jobs:
         run: |
           files_missing=
           for i in $(ls -1 *.dll *.exe); do
-            nsi_file_entry=$(grep -i "^\s\+File\s\+\(/nonfatal\s\+\)\?\"$i\"$" strawberry.nsi || true)
+            nsi_file_entry=$(grep -i "^\s\+File\s\+\(/nonfatal\s\+\)\?\"$i\"$" speakerbox.nsi || true)
             if [ "${nsi_file_entry}" = "" ]; then
               echo "File ${i} is missing File entry."
             fi
-            nsi_file_delete_entry=$(grep -i "^\s\+Delete\s\+\"\$INSTDIR\\\\$i\"$" strawberry.nsi || true)
+            nsi_file_delete_entry=$(grep -i "^\s\+Delete\s\+\"\$INSTDIR\\\\$i\"$" speakerbox.nsi || true)
             if [ "${nsi_file_delete_entry}" = "" ] ; then
               echo "File ${i} is missing Delete entry."
             fi
@@ -2129,7 +2129,7 @@ jobs:
       - name: Create nsis installer
         shell: cmd
         working-directory: build
-        run: makensis strawberry.nsi
+        run: makensis speakerbox.nsi
 
       - name: Set Upload path
         id: set-upload-path
@@ -2159,14 +2159,14 @@ jobs:
         if: steps.set-upload-path.outputs.upload_path != ''
         shell: bash
         working-directory: build
-        run: for i in StrawberrySetup*.exe; do sha256sum "${i}" > "${i}.sha256sum"; done
+        run: for i in SpeakerboxSetup*.exe; do sha256sum "${i}" > "${i}.sha256sum"; done
 
       - name: rsync
         if: steps.set-upload-path.outputs.upload_path != ''
         shell: bash
         env:
           MSYS_NO_PATHCONV: 1
-        run: rsync -e "C:/ProgramData/chocolatey/lib/rsync/tools/bin/ssh.exe -i $(cygpath -m ~/.ssh/id_rsa) -o IdentitiesOnly=yes -o UserKnownHostsFile=$(cygpath -m ~/.ssh/known_hosts) -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var build/StrawberrySetup*.exe build/StrawberrySetup*.exe.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
+        run: rsync -e "C:/ProgramData/chocolatey/lib/rsync/tools/bin/ssh.exe -i $(cygpath -m ~/.ssh/id_rsa) -o IdentitiesOnly=yes -o UserKnownHostsFile=$(cygpath -m ~/.ssh/known_hosts) -p ${{secrets.SSH_PORT}} -o StrictHostKeyChecking=yes" -var build/SpeakerboxSetup*.exe build/SpeakerboxSetup*.exe.sha256sum ${{secrets.SSH_USER}}@${{secrets.SSH_HOST}}:${{steps.set-upload-path.outputs.upload_path}}/
 
 
   upload:

@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -43,7 +43,7 @@ class DeviceDatabaseBackendTest : public ::testing::Test {
   void SetUp() override {
 
     ASSERT_TRUE(database_dir_.isValid());
-    database_ = make_shared<Database>(nullptr, nullptr, database_dir_.filePath(u"strawberry.db"_s));
+    database_ = make_shared<Database>(nullptr, nullptr, database_dir_.filePath(u"speakerbox.db"_s));
     ASSERT_TRUE(database_->startup_error().isEmpty()) << database_->startup_error().toStdString();
     backend_ = make_shared<DeviceDatabaseBackend>();
     backend_->Init(database_);

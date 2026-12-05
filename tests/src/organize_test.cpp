@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -329,7 +329,7 @@ class OrganizeAlbumCoverTest : public ::testing::Test {
     ASSERT_TRUE(destination_dir_.isValid());
     tagger_client_ = make_shared<TaggerClient>();
     song_filename_ = source_dir_.filePath(u"song.flac"_s);
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, song_filename_));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, song_filename_));
     ASSERT_TRUE(QFile::setPermissions(song_filename_, QFile::permissions(song_filename_) | QFileDevice::WriteOwner));
     song_.Init(u"Title"_s, u"Artist"_s, u"Album"_s, 123);
     song_.set_filetype(Song::FileType::FLAC);
@@ -524,10 +524,10 @@ TEST_F(OrganizeAlbumCoverTest, SongCopiedToItselfIsNotChanged) {
 
 // The tests of case-insensitive filesystems run in a case-insensitive directory given by this environment variable.
 // OrganizeAlbumCoverTest.CaseInsensitiveFilesystem runs them on a case-insensitive tmpfs, mounted in a user and mount namespace, so it doesn't need root.
-constexpr char kCaseInsensitiveDirEnv[] = "STRAWBERRY_TEST_CASE_INSENSITIVE_DIR";
+constexpr char kCaseInsensitiveDirEnv[] = "SPEAKERBOX_TEST_CASE_INSENSITIVE_DIR";
 #ifdef Q_OS_LINUX
 // Printed by the script which sets up the case-insensitive filesystem, before it runs the tests.
-constexpr char kCaseInsensitiveSetupMarker[] = "STRAWBERRY_TEST_CASE_INSENSITIVE_SETUP_COMPLETE";
+constexpr char kCaseInsensitiveSetupMarker[] = "SPEAKERBOX_TEST_CASE_INSENSITIVE_SETUP_COMPLETE";
 #endif
 
 class OrganizeAlbumCoverCaseInsensitiveTest : public OrganizeAlbumCoverTest {
@@ -539,7 +539,7 @@ class OrganizeAlbumCoverCaseInsensitiveTest : public OrganizeAlbumCoverTest {
     }
     OrganizeAlbumCoverTest::SetUp();
     // The files are created in a directory of their own, which is removed afterwards, so nothing else in the directory is changed.
-    case_insensitive_temp_dir_ = std::make_unique<QTemporaryDir>(case_insensitive_path + u"/strawberry_test-XXXXXX"_s);
+    case_insensitive_temp_dir_ = std::make_unique<QTemporaryDir>(case_insensitive_path + u"/speakerbox_test-XXXXXX"_s);
     ASSERT_TRUE(case_insensitive_temp_dir_->isValid());
     const QString filename = case_insensitive_temp_dir_->filePath(u"song.flac"_s);
     ASSERT_TRUE(QFile::copy(song_filename_, filename));
@@ -1371,7 +1371,7 @@ TEST_F(OrganizeAlbumCoverTest, EmbeddingFailureIsReportedAndSongIsNotCopied) {
 TEST_F(OrganizeAlbumCoverTest, EmbeddedCopiesCoverFileWhenFormatDoesNotSupportEmbeddedCovers) {
 
   song_filename_ = source_dir_.filePath(u"song.wv"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.wv"_s, song_filename_));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.wv"_s, song_filename_));
   song_.set_filetype(Song::FileType::WavPack);
   song_.set_url(QUrl::fromLocalFile(song_filename_));
   song_.set_basefilename(u"song.wv"_s);
@@ -1394,7 +1394,7 @@ TEST_F(OrganizeAlbumCoverTest, EmbeddedCopiesCoverFileWhenFormatDoesNotSupportEm
 TEST_F(OrganizeAlbumCoverTest, EmbeddedCopiesSongWithoutCoverWhenCoverFileCanNotBeEmbeddedOnStorageWithoutDirectory) {
 
   song_filename_ = source_dir_.filePath(u"song.wv"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.wv"_s, song_filename_));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.wv"_s, song_filename_));
   song_.set_filetype(Song::FileType::WavPack);
   song_.set_url(QUrl::fromLocalFile(song_filename_));
   song_.set_basefilename(u"song.wv"_s);

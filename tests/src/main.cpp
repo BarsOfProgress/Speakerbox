@@ -1,20 +1,20 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -51,8 +51,8 @@ int main(int argc, char **argv) {
 #endif
 
   // Use the same application name and version as the application, the version is part of the user agent sent by the network tests.
-  QCoreApplication::setApplicationName(u"Strawberry"_s);
-  QCoreApplication::setApplicationVersion(QStringLiteral(STRAWBERRY_VERSION_DISPLAY));
+  QCoreApplication::setApplicationName(u"Speakerbox"_s);
+  QCoreApplication::setApplicationVersion(QStringLiteral(SPEAKERBOX_VERSION_DISPLAY));
 
   // Keep settings written by the tests out of the users own configuration.
   // Every test binary shares the application name set above, so give each process its own directory to keep them from writing to the same settings when run in parallel.

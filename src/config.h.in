@@ -24,6 +24,8 @@
 #cmakedefine HAVE_AUDIOCD
 #cmakedefine HAVE_MTP
 #cmakedefine HAVE_GPOD
+#define SPEAKERBOX_UPDATE_FEED "@SPEAKERBOX_UPDATE_FEED@"
+
 #cmakedefine HAVE_SPARKLE
 #cmakedefine HAVE_QTSPARKLE
 #cmakedefine HAVE_CHROMAPRINT
@@ -53,7 +55,7 @@
 
 #cmakedefine HAVE_TRANSLATIONS
 #cmakedefine INSTALL_TRANSLATIONS
-#define TRANSLATIONS_DIR "${CMAKE_INSTALL_PREFIX}/share/strawberry/translations"
+#define TRANSLATIONS_DIR "${CMAKE_INSTALL_PREFIX}/share/speakerbox/translations"
 
 #cmakedefine HAVE_QPA_QPLATFORMNATIVEINTERFACE
 #cmakedefine HAVE_QX11APPLICATION

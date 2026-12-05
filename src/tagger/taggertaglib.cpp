@@ -1,20 +1,20 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2013, David Sansome <me@davidsansome.com>
  * Copyright 2018-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -1825,7 +1825,7 @@ void TaggerTagLib::SetUnsyncLyricsFrame(const QString &value, TagLib::ID3v2::Tag
   // If no frames stored create empty frame
   if (frames_buffer.isEmpty()) {
     TagLib::ID3v2::UnsynchronizedLyricsFrame frame(TagLib::String::UTF8);
-    frame.setDescription("Strawberry editor");
+    frame.setDescription("Speakerbox editor");
     frames_buffer.push_back(frame.render());
   }
 
@@ -1874,7 +1874,7 @@ bool TaggerTagLib::SetSyncLyricsFrame(const QString &value, TagLib::ID3v2::Tag *
 
   if (!frame) {
     frame = new TagLib::ID3v2::SynchronizedLyricsFrame(TagLib::String::UTF8);
-    frame->setDescription("Strawberry editor");
+    frame->setDescription("Speakerbox editor");
     frame->setType(TagLib::ID3v2::SynchronizedLyricsFrame::Lyrics);
     frame->setTimestampFormat(TagLib::ID3v2::SynchronizedLyricsFrame::AbsoluteMilliseconds);
     // Add frame takes ownership and clears the memory

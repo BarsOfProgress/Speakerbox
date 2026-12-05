@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -832,7 +832,7 @@ TEST(GstEnginePipelineTest, InitFromUrlResetsRetainedMetadata) {
   pipeline.set_output_device(u"fakesink"_s, QVariant());
   GstEnginePipelineTest::DispatchTags(pipeline, {{GST_TAG_TITLE, uR"({"title":"Old title","artist":"JSON old artist","album":"JSON old album"})"_s}, {GST_TAG_ARTIST, u"Explicit old artist"_s}, {GST_TAG_ALBUM, u"Explicit old album"_s}, {GST_TAG_COMMENT, u"Old comment"_s}, {GST_TAG_LYRICS, u"Old lyrics"_s}}, 256000);
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
   QString error;
@@ -885,7 +885,7 @@ TEST(GstEnginePipelineTest, PauseDuringDeviceWarmupHoldsPlayback) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -920,7 +920,7 @@ TEST(GstEnginePipelineTest, PauseDuringDirectStartHoldsPlayback) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -950,7 +950,7 @@ TEST(GstEnginePipelineTest, PlayPendingUntilPlaying) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -979,7 +979,7 @@ TEST(GstEnginePipelineTest, UnpauseBeforePauseIsAppliedResumesPlayback) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -1042,7 +1042,7 @@ TEST(GstEnginePipelineTest, SupersededPlayingRequestIsNotPending) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -1067,7 +1067,7 @@ TEST(GstEnginePipelineTest, StaleStateMessagesKeepPlaybackPending) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -1118,7 +1118,7 @@ TEST(GstEnginePipelineTest, CancelledWarmupIsNotPending) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -1155,7 +1155,7 @@ TEST(GstEnginePipelineTest, WarmupIsPendingWhileBuffering) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -1185,7 +1185,7 @@ TEST(GstEnginePipelineTest, WarmupAfterQuickUnpauseResumesPlayback) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -1246,7 +1246,7 @@ TEST(GstEnginePipelineTest, FailedStartupSeekStartsPlayback) {
 
   GstStartup::Initialize();
 
-  QFile wav_file(u":/audio/strawberry.wav"_s);
+  QFile wav_file(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(wav_file.open(QIODevice::ReadOnly));
   const QByteArray wav_data = wav_file.readAll();
   ASSERT_FALSE(wav_data.isEmpty());
@@ -1301,7 +1301,7 @@ TEST(GstEnginePipelineTest, FaderContinuesFromFaderNotRunningYet) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -1381,7 +1381,7 @@ TEST(GstEnginePipelineTest, NextUrlIsSetWithoutHoldingNextUrlLock) {
 
   GstStartup::Initialize();
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 

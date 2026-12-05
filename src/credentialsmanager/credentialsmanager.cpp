@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -576,7 +576,7 @@ void CredentialsManager::SettingsPasswordSaved(const Request &request, const Cre
     return;
   }
 
-  // The backend is remembered before the password is deleted from the settings file, so the password is found on the next start, also when Strawberry exits before the request is finished.
+  // The backend is remembered before the password is deleted from the settings file, so the password is found on the next start, also when Speakerbox exits before the request is finished.
   // The password is kept in the settings file when the backend can't be remembered.
   if (!RememberCurrentBackend()) {
     other_backend_.reset();
@@ -683,7 +683,7 @@ void CredentialsManager::OldSettingsPasswordRead(const Request &request, const C
     return;
   }
 
-  // The backend which stores the saved password is remembered before the old password is deleted from the settings file, so the password is found on the next start, also when Strawberry exits before the request is finished.
+  // The backend which stores the saved password is remembered before the old password is deleted from the settings file, so the password is found on the next start, also when Speakerbox exits before the request is finished.
   // The old password is kept in the settings file when the backend can't be remembered.
   if (request.type == RequestType::Save && !auto_backend_unavailable_ && !RememberCurrentBackend()) {
     other_backend_.reset();
@@ -763,7 +763,7 @@ void CredentialsManager::CheckNextBackend() {
     if (!candidate_backend_) {
       if (candidate_backend_is_selected_) {
         if (backend_type_ == BackendType::Auto) {
-          // The remembered backend is kept like when it's not available, since the passwords are stored there, for example when Strawberry was built without it.
+          // The remembered backend is kept like when it's not available, since the passwords are stored there, for example when Speakerbox was built without it.
           auto_backend_unavailable_ = true;
           qLog(Warning) << "Credentials backend" << BackendToString(backend_type) << "which stored passwords before is not supported, trying to detect a backend automatically, passwords stored in it are not available, and passwords can't be saved or deleted until another backend is selected.";
         }

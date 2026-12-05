@@ -1,58 +1,14 @@
-# :strawberry: Strawberry Music Player [![Build Status](https://github.com/strawberrymusicplayer/strawberry/actions/workflows/build.yaml/badge.svg?branch=master)](https://github.com/strawberrymusicplayer/strawberry/actions)
-[![Sponsor](https://img.shields.io/badge/-Sponsor-green?logo=github)](https://github.com/sponsors/jonaski)
-[![Patreon](https://img.shields.io/badge/patreon-donate-green.svg)](https://patreon.com/jonaskvinge)
-[![PayPal](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://paypal.me/jonaskvinge)
+# Speakerbox
 
-Strawberry is a music player and music collection organizer.
-It’s written in C++ using the Qt framework and GStreamer, designed for audiophiles and music collectors.
+Speakerbox is a desktop music player and library organizer built with Qt and GStreamer. It is based on [Strawberry Music Player](https://github.com/strawberrymusicplayer/strawberry) and is distributed under the GPL. See [COPYING](COPYING).
 
-![Screenshot of Strawberry Music Player](https://strawberrymusicplayer.org/pictures/screenshot-011-large.png)
+## UI mockups
 
----
+[Interactive preview](mockups/index.html) · [Dark mockup](mockups/dark.png) · [Light mockup](mockups/light.png)
 
-## :globe_with_meridians: Resources
+The concepts show a playlist overview and a full-width playback bar. The native app uses a smaller refresh with new artwork, palette-aware surfaces, and updated playback controls.
 
-- **Website:** https://www.strawberrymusicplayer.org
-- **Wiki:** https://wiki.strawberrymusicplayer.org
-- **Forum:** https://forum.strawberrymusicplayer.org
-- **GitHub:** https://github.com/strawberrymusicplayer/strawberry
-- **Latest builds:** https://builds.strawberrymusicplayer.org
-- **openSUSE Build Service:**
-  - Stable: https://build.opensuse.org/package/show/home:jonaski:strawberry/strawberry
-  - Unstable: https://build.opensuse.org/package/show/home:jonaski:strawberry-dev/strawberry
-- **Ubuntu PPAs:**
-  - Stable: https://launchpad.net/~jonaski/+archive/ubuntu/strawberry
-  - Unstable: https://launchpad.net/~jonaski/+archive/ubuntu/strawberry-unstable
-- **Translations:** https://crowdin.com/project/strawberrymusicplayer
-
----
-
-## :warning: Opening an Issue
-
-Before creating a new GitHub issue:
-
-1. **Read the [FAQ](https://wiki.strawberrymusicplayer.org/wiki/FAQ)**.
-2. **Search existing issues** to avoid duplicates. If one already exists, comment there with any additional information.
-3. **Use the [forum](https://forum.strawberrymusicplayer.org/)** for technical problems, discussions or feature suggestions — it’s better suited for back-and-forth conversation.
-4. **Feature requests are not accepted on GitHub.** Issues created for feature requests will be closed. You can still discuss ideas on the forum.
-5. **Flatpak users:** We do **not** maintain the Flatpak package. Report Flatpak-specific issues via [Flatpak support](https://flatpak.org/about/).
-
----
-
-## :moneybag: Sponsoring
-
-Strawberry is **free software released under the GPL**.
-If you enjoy using it, please consider **supporting development** through sponsorship or donation.
-
-**Sponsorship options:**
-1. [Patreon](https://www.patreon.com/jonaskvinge)
-2. [GitHub](https://github.com/sponsors/jonaski)
-3. [Ko-fi](https://ko-fi.com/jonaskvinge)
-4. [PayPal](https://paypal.me/jonaskvinge)
-
-Supporting open-source developers helps ensure continued maintenance and improvements.
-
----
+Speakerbox starts with its own settings and collection. To import an existing music library, add its folders in **Settings → Collection**.
 
 ## :white_check_mark: Features
 
@@ -80,16 +36,9 @@ Supporting open-source developers helps ensure continued maintenance and improve
 
 ---
 
-:white_check_mark: Tested on **Linux**, **OpenBSD**, **FreeBSD**, **macOS**, and **Windows**.
-
-> **Note:** macOS and Windows releases are currently **available to sponsors only**.
-> A monthly sponsorship via [Patreon](https://www.patreon.com/jonaskvinge) grants direct access to new releases.
-
----
-
 ## :gear: Requirements
 
-To build Strawberry from source, you’ll need:
+To build Speakerbox from source, you’ll need:
 
 **Dependencies:**
 - C++20 compatible compiler
@@ -121,23 +70,12 @@ Also install GStreamer plugins **base**, **good**, and optionally **bad**, **ugl
 
 ---
 
-## :wrench: Build from Source
+## Build from source
 
-**Get the code:**
+From the Speakerbox checkout, configure, build, and run the Linux app:
 
-    git clone --recursive https://github.com/strawberrymusicplayer/strawberry
-
-**Build and install:**
-
-    cd strawberry
     cmake -S . -B build
-    cmake --build build --parallel $(nproc)
-    sudo cmake --install build
+    cmake --build build --parallel
+    ./build/speakerbox
 
-For building on Windows with Visual Studio 2022/2026, see: :point_right: https://github.com/strawberrymusicplayer/strawberry-msvc-build-tools
-
----
-
-## :package: Packaging status
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/strawberry.svg?columns=3&header=Strawberry&exclude_unsupported=1)](https://repology.org/metapackage/strawberry/versions)
+The Windows build uses the [upstream Visual Studio build tools](https://github.com/strawberrymusicplayer/strawberry-msvc-build-tools).

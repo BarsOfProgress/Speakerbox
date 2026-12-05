@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -240,7 +240,7 @@ TEST_F(AlbumCoverChoiceControllerTest, AutomaticSearchForSameAlbumEmbedsCoverInE
   SongList songs;
   for (int track = 1; track <= 2; ++track) {
     const QString filename = temp_dir.filePath(u"%1.mp3"_s.arg(track));
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
     ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
     Song song(Song::Source::LocalFile);
     ASSERT_TRUE(tagger_client_->ReadFileBlocking(filename, &song).success());
@@ -326,7 +326,7 @@ TEST_F(AlbumCoverChoiceControllerTest, EmbeddingImageOnlyResultReplacesCover) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -358,7 +358,7 @@ TEST_F(AlbumCoverChoiceControllerTest, EmbeddingCoverSavesToCompilationSongs) {
   // The in-memory database is deleted first, it reports all open connections when it's deleted.
   collection_backend_.reset();
   database_.reset();
-  database_ = make_shared<Database>(task_manager_, nullptr, temp_dir.filePath(u"strawberry.db"_s));
+  database_ = make_shared<Database>(task_manager_, nullptr, temp_dir.filePath(u"speakerbox.db"_s));
   // Unlike the in-memory database, the connection isn't closed when the database is deleted, it's closed before the directory with the database file is removed, also when the test returns early.
   const QScopeGuard close_database([this]() { database_->Close(); });
   collection_backend_ = make_shared<CollectionBackend>();
@@ -368,7 +368,7 @@ TEST_F(AlbumCoverChoiceControllerTest, EmbeddingCoverSavesToCompilationSongs) {
   SongList songs;
   for (int i = 1; i <= 2; ++i) {
     const QString filename = temp_dir.filePath(u"song%1.mp3"_s.arg(i));
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
     ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
     Song song(Song::Source::LocalFile);
     ASSERT_TRUE(tagger_client_->ReadFileBlocking(filename, &song).success());
@@ -419,7 +419,7 @@ TEST_F(AlbumCoverChoiceControllerTest, EmbeddingCoverFromFileSetsArtEmbedded) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   const QString cover_filename = temp_dir.filePath(u"cover.jpg"_s);
   ASSERT_TRUE(CreateImage(Qt::green).save(cover_filename, "JPG"));
@@ -452,7 +452,7 @@ TEST_F(AlbumCoverChoiceControllerTest, EmbeddingCoverOnlyUpdatesSongsInTheFile) 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -508,7 +508,7 @@ TEST_F(AlbumCoverChoiceControllerTest, OverlappingSavesKeepResultOfLastSave) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -554,7 +554,7 @@ TEST_F(AlbumCoverChoiceControllerTest, OverlappingSavesKeepLastSuccessfulResult)
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -593,7 +593,7 @@ TEST_F(AlbumCoverChoiceControllerTest, DeletingEmbeddedCoverKeepsCurrentCoverUns
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -638,7 +638,7 @@ TEST_F(AlbumCoverChoiceControllerTest, DeletingAlbumCoverUnsetsCurrentAlbumSong)
   // The album songs are read from the collection in another thread, so use a database file, a memory database is empty in other threads.
   collection_backend_.reset();
   database_.reset();
-  database_ = make_shared<Database>(task_manager_, nullptr, temp_dir.filePath(u"strawberry.db"_s));
+  database_ = make_shared<Database>(task_manager_, nullptr, temp_dir.filePath(u"speakerbox.db"_s));
   collection_backend_ = make_shared<CollectionBackend>();
   collection_backend_->Init(database_, task_manager_, Song::Source::Collection, QLatin1String(CollectionManager::kSongsTable), QLatin1String(CollectionManager::kDirsTable), QLatin1String(CollectionManager::kSubdirsTable));
   collection_backend_->AddDirectory(temp_dir.path());
@@ -654,7 +654,7 @@ TEST_F(AlbumCoverChoiceControllerTest, DeletingAlbumCoverUnsetsCurrentAlbumSong)
   SongList songs;
   for (const QString &name : {u"first.mp3"_s, u"second.mp3"_s}) {
     const QString filename = temp_dir.filePath(name);
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
     ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
     Song song(Song::Source::LocalFile);
     ASSERT_TRUE(tagger_client_->ReadFileBlocking(filename, &song).success());
@@ -704,7 +704,7 @@ bool SaveImageFile(const QString &filename) {
 }
 
 // Regression test: deleting the cover deleted the user's own image used as cover, like an image in the album directory or another directory, without asking.
-// Only the cover files outside the album cover cache directory are listed for asking, the files in the cache are Strawberry's own copies.
+// Only the cover files outside the album cover cache directory are listed for asking, the files in the cache are Speakerbox's own copies.
 TEST_F(AlbumCoverChoiceControllerTest, CoverFilesOutsideCacheSkipsCacheFiles) {
 
   // The cache is only redirected for the tests on Linux and BSD, keep the files out of the users own cache on Windows and macOS.

@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2020-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -146,7 +146,7 @@ void PlaylistTabBar::mouseReleaseEvent(QMouseEvent *e) {
 
   // Handle middle click ourselves and don't pass it on to QTabBar.
   // Since Qt 6.11, QTabBar also emits tabCloseRequested on middle click, and if both handle it, the tab that moved under the cursor is closed as well.
-  // This can't be a compile-time check because Strawberry might be built against an older Qt than the one used at runtime.
+  // This can't be a compile-time check because Speakerbox might be built against an older Qt than the one used at runtime.
   if (e->button() == Qt::MiddleButton) {
     const int index = tabAt(e->pos());
     if (index != -1) {
@@ -245,7 +245,7 @@ void PlaylistTabBar::CloseSlot() {
 
   if (ask_for_delete && !manager_->IsPlaylistFavorite(playlist_id) && !manager_->playlist(playlist_id)->GetAllSongs().empty()) {
     QMessageBox confirmation_box;
-    confirmation_box.setWindowIcon(QIcon(u":/icons/64x64/strawberry.png"_s));
+    confirmation_box.setWindowIcon(QIcon(u":/icons/64x64/speakerbox.png"_s));
     confirmation_box.setWindowTitle(tr("Remove playlist"));
     confirmation_box.setIcon(QMessageBox::Question);
     confirmation_box.setText(tr("You are about to remove a playlist which is not part of your "

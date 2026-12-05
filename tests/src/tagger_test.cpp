@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2020-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -149,22 +149,22 @@ class TaggerTest : public ::testing::Test {
 
     {
       Song song;
-      song.set_title(u"strawberry title"_s);
-      song.set_titlesort(u"strawberry title sort"_s);
-      song.set_artist(u"strawberry artist"_s);
-      song.set_artistsort(u"strawberry artist sort"_s);
-      song.set_album(u"strawberry album"_s);
-      song.set_albumsort(u"strawberry album sort"_s);
-      song.set_albumartist(u"strawberry album artist"_s);
-      song.set_albumartistsort(u"strawberry album artist sort"_s);
-      song.set_composer(u"strawberry composer"_s);
-      song.set_composersort(u"strawberry composer sort"_s);
-      song.set_performer(u"strawberry performer"_s);
-      song.set_performersort(u"strawberry performer sort"_s);
-      song.set_grouping(u"strawberry grouping"_s);
-      song.set_genre(u"strawberry genre"_s);
-      song.set_comment(u"strawberry comment"_s);
-      song.set_lyrics(u"strawberry lyrics"_s);
+      song.set_title(u"speakerbox title"_s);
+      song.set_titlesort(u"speakerbox title sort"_s);
+      song.set_artist(u"speakerbox artist"_s);
+      song.set_artistsort(u"speakerbox artist sort"_s);
+      song.set_album(u"speakerbox album"_s);
+      song.set_albumsort(u"speakerbox album sort"_s);
+      song.set_albumartist(u"speakerbox album artist"_s);
+      song.set_albumartistsort(u"speakerbox album artist sort"_s);
+      song.set_composer(u"speakerbox composer"_s);
+      song.set_composersort(u"speakerbox composer sort"_s);
+      song.set_performer(u"speakerbox performer"_s);
+      song.set_performersort(u"speakerbox performer sort"_s);
+      song.set_grouping(u"speakerbox grouping"_s);
+      song.set_genre(u"speakerbox genre"_s);
+      song.set_comment(u"speakerbox comment"_s);
+      song.set_lyrics(u"speakerbox lyrics"_s);
       song.set_lyrics_storage_type(Song::StorageType::Tag);
       song.set_track(12);
       song.set_disc(3);
@@ -174,8 +174,8 @@ class TaggerTest : public ::testing::Test {
     }
 
     const Song song = ReadSongFromFile(r.fileName());
-    ASSERT_EQ(u"strawberry album artist"_s, song.albumartist());
-    ASSERT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    ASSERT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    ASSERT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     ASSERT_TRUE(song.compilation());
 
     {
@@ -271,33 +271,33 @@ class TaggerTest : public ::testing::Test {
 
     {
       Song song;
-      song.set_title(u"strawberry title"_s);
-      song.set_artist(u"strawberry artist"_s);
+      song.set_title(u"speakerbox title"_s);
+      song.set_artist(u"speakerbox artist"_s);
       EXPECT_TRUE(WriteSongToFile(song, filename).success());
     }
 
-    EXPECT_TRUE(SaveLyricsToFile(u"strawberry lyrics"_s, filename).success());
+    EXPECT_TRUE(SaveLyricsToFile(u"speakerbox lyrics"_s, filename).success());
     {
       const Song song = ReadSongFromFile(filename);
-      EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+      EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
       EXPECT_EQ(Song::StorageType::Tag, song.lyrics_storage_type());
-      EXPECT_EQ(u"strawberry title"_s, song.title());
-      EXPECT_EQ(u"strawberry artist"_s, song.artist());
+      EXPECT_EQ(u"speakerbox title"_s, song.title());
+      EXPECT_EQ(u"speakerbox artist"_s, song.artist());
     }
 
     EXPECT_TRUE(SaveLyricsToFile(u"new lyrics"_s, filename).success());
     {
       const Song song = ReadSongFromFile(filename);
       EXPECT_EQ(u"new lyrics"_s, song.lyrics());
-      EXPECT_EQ(u"strawberry title"_s, song.title());
-      EXPECT_EQ(u"strawberry artist"_s, song.artist());
+      EXPECT_EQ(u"speakerbox title"_s, song.title());
+      EXPECT_EQ(u"speakerbox artist"_s, song.artist());
     }
 
     EXPECT_TRUE(SaveLyricsToFile(QString(), filename).success());
     {
       const Song song = ReadSongFromFile(filename);
       EXPECT_TRUE(song.lyrics().isEmpty());
-      EXPECT_EQ(u"strawberry title"_s, song.title());
+      EXPECT_EQ(u"speakerbox title"_s, song.title());
     }
 
   }
@@ -305,28 +305,28 @@ class TaggerTest : public ::testing::Test {
   // Saves, overwrites and clears the synchronized lyrics, and checks that the plain lyrics are not changed.
   void TestSaveSyncedLyrics(const QString &filename) const {
 
-    EXPECT_TRUE(SaveLyricsToFile(u"strawberry lyrics"_s, filename).success());
+    EXPECT_TRUE(SaveLyricsToFile(u"speakerbox lyrics"_s, filename).success());
 
     EXPECT_TRUE(SaveSyncedLyricsToFile(u"[00:01.00]Line one\n[00:02.50]Line two"_s, filename).success());
     {
       const Song song = ReadSongFromFile(filename);
       EXPECT_EQ(u"[00:01.00]Line one\n[00:02.50]Line two"_s, song.synced_lyrics());
       EXPECT_EQ(Song::StorageType::Tag, song.synced_lyrics_storage_type());
-      EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+      EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     }
 
     EXPECT_TRUE(SaveSyncedLyricsToFile(u"[00:03.00]New line"_s, filename).success());
     {
       const Song song = ReadSongFromFile(filename);
       EXPECT_EQ(u"[00:03.00]New line"_s, song.synced_lyrics());
-      EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+      EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     }
 
     EXPECT_TRUE(SaveSyncedLyricsToFile(QString(), filename).success());
     {
       const Song song = ReadSongFromFile(filename);
       EXPECT_TRUE(song.synced_lyrics().isEmpty());
-      EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+      EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     }
 
   }
@@ -369,7 +369,7 @@ class TaggerTest : public ::testing::Test {
 
 TEST_F(TaggerTest, TestFLACAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -378,7 +378,7 @@ TEST_F(TaggerTest, TestFLACAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.flac"_s);
+      QFile orig_file(u":/audio/speakerbox.flac"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -403,22 +403,22 @@ TEST_F(TaggerTest, TestFLACAudioFileTagging) {
 
   {  // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_titlesort(u"strawberry title sort"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_artistsort(u"strawberry artist sort"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumsort(u"strawberry album sort"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_albumartistsort(u"strawberry album artist sort"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_composersort(u"strawberry composer sort"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_performersort(u"strawberry performer sort"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_titlesort(u"speakerbox title sort"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_artistsort(u"speakerbox artist sort"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumsort(u"speakerbox album sort"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_albumartistsort(u"speakerbox album artist sort"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_composersort(u"speakerbox composer sort"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_performersort(u"speakerbox performer sort"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -433,22 +433,22 @@ TEST_F(TaggerTest, TestFLACAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry title sort"_s, song.titlesort());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry artist sort"_s, song.artistsort());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album sort"_s, song.albumsort());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry album artist sort"_s, song.albumartistsort());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry composer sort"_s, song.composersort());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry performer sort"_s, song.performersort());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox title sort"_s, song.titlesort());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox artist sort"_s, song.artistsort());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album sort"_s, song.albumsort());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox album artist sort"_s, song.albumartistsort());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox composer sort"_s, song.composersort());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox performer sort"_s, song.performersort());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -507,22 +507,22 @@ TEST_F(TaggerTest, TestFLACAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_titlesort(u"strawberry title sort"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_artistsort(u"strawberry artist sort"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumsort(u"strawberry album sort"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_albumartistsort(u"strawberry album artist sort"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_composersort(u"strawberry composer sort"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_performersort(u"strawberry performer sort"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_titlesort(u"speakerbox title sort"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_artistsort(u"speakerbox artist sort"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumsort(u"speakerbox album sort"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_albumartistsort(u"speakerbox album artist sort"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_composersort(u"speakerbox composer sort"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_performersort(u"speakerbox performer sort"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -533,22 +533,22 @@ TEST_F(TaggerTest, TestFLACAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry title sort"_s, song.titlesort());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry artist sort"_s, song.artistsort());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album sort"_s, song.albumsort());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry album artist sort"_s, song.albumartistsort());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry composer sort"_s, song.composersort());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry performer sort"_s, song.performersort());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox title sort"_s, song.titlesort());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox artist sort"_s, song.artistsort());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album sort"_s, song.albumsort());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox album artist sort"_s, song.albumartistsort());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox composer sort"_s, song.composersort());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox performer sort"_s, song.performersort());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -573,7 +573,7 @@ TEST_F(TaggerTest, TestFLACAudioFileTagging) {
 
 TEST_F(TaggerTest, TestWavPackAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -582,7 +582,7 @@ TEST_F(TaggerTest, TestWavPackAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.wv"_s);
+      QFile orig_file(u":/audio/speakerbox.wv"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -607,16 +607,16 @@ TEST_F(TaggerTest, TestWavPackAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -631,16 +631,16 @@ TEST_F(TaggerTest, TestWavPackAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -687,16 +687,16 @@ TEST_F(TaggerTest, TestWavPackAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -707,16 +707,16 @@ TEST_F(TaggerTest, TestWavPackAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -741,7 +741,7 @@ TEST_F(TaggerTest, TestWavPackAudioFileTagging) {
 
 TEST_F(TaggerTest, TestOggFLACAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.oga"_s);
+  TemporaryResource r(u":/audio/speakerbox.oga"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -750,7 +750,7 @@ TEST_F(TaggerTest, TestOggFLACAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.oga"_s);
+      QFile orig_file(u":/audio/speakerbox.oga"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -775,16 +775,16 @@ TEST_F(TaggerTest, TestOggFLACAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -799,16 +799,16 @@ TEST_F(TaggerTest, TestOggFLACAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -855,16 +855,16 @@ TEST_F(TaggerTest, TestOggFLACAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -875,16 +875,16 @@ TEST_F(TaggerTest, TestOggFLACAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -909,7 +909,7 @@ TEST_F(TaggerTest, TestOggFLACAudioFileTagging) {
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -918,7 +918,7 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.ogg"_s);
+      QFile orig_file(u":/audio/speakerbox.ogg"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -943,16 +943,16 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -967,16 +967,16 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1022,16 +1022,16 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1042,16 +1042,16 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1076,7 +1076,7 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileTagging) {
 
 TEST_F(TaggerTest, TestOggOpusAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.opus"_s);
+  TemporaryResource r(u":/audio/speakerbox.opus"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -1085,7 +1085,7 @@ TEST_F(TaggerTest, TestOggOpusAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.opus"_s);
+      QFile orig_file(u":/audio/speakerbox.opus"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -1110,16 +1110,16 @@ TEST_F(TaggerTest, TestOggOpusAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1134,16 +1134,16 @@ TEST_F(TaggerTest, TestOggOpusAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1190,16 +1190,16 @@ TEST_F(TaggerTest, TestOggOpusAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1210,16 +1210,16 @@ TEST_F(TaggerTest, TestOggOpusAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1244,7 +1244,7 @@ TEST_F(TaggerTest, TestOggOpusAudioFileTagging) {
 
 TEST_F(TaggerTest, TestOggSpeexAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.spx"_s);
+  TemporaryResource r(u":/audio/speakerbox.spx"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -1253,7 +1253,7 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.spx"_s);
+      QFile orig_file(u":/audio/speakerbox.spx"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -1278,16 +1278,16 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1302,16 +1302,16 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1358,16 +1358,16 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1378,16 +1378,16 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1412,7 +1412,7 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileTagging) {
 
 TEST_F(TaggerTest, TestAIFFAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.aif"_s);
+  TemporaryResource r(u":/audio/speakerbox.aif"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -1421,7 +1421,7 @@ TEST_F(TaggerTest, TestAIFFAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.aif"_s);
+      QFile orig_file(u":/audio/speakerbox.aif"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -1446,16 +1446,16 @@ TEST_F(TaggerTest, TestAIFFAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1470,16 +1470,16 @@ TEST_F(TaggerTest, TestAIFFAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    // EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    // EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    // EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    // EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    // EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    // EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    // EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    // EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    // EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    // EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     // EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1526,16 +1526,16 @@ TEST_F(TaggerTest, TestAIFFAudioFileTagging) {
 
   {  // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1546,16 +1546,16 @@ TEST_F(TaggerTest, TestAIFFAudioFileTagging) {
 
   {  // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    // EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    // EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    // EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    // EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    // EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    // EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    // EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    // EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    // EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    // EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     // EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1580,7 +1580,7 @@ TEST_F(TaggerTest, TestAIFFAudioFileTagging) {
 
 TEST_F(TaggerTest, TestASFAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -1589,7 +1589,7 @@ TEST_F(TaggerTest, TestASFAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.asf"_s);
+      QFile orig_file(u":/audio/speakerbox.asf"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -1614,16 +1614,16 @@ TEST_F(TaggerTest, TestASFAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1638,16 +1638,16 @@ TEST_F(TaggerTest, TestASFAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    // EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    // EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    // EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    // EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1695,16 +1695,16 @@ TEST_F(TaggerTest, TestASFAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1715,16 +1715,16 @@ TEST_F(TaggerTest, TestASFAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    // EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    // EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    // EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    // EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1749,7 +1749,7 @@ TEST_F(TaggerTest, TestASFAudioFileTagging) {
 
 TEST_F(TaggerTest, TestMP3AudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -1758,7 +1758,7 @@ TEST_F(TaggerTest, TestMP3AudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.mp3"_s);
+      QFile orig_file(u":/audio/speakerbox.mp3"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -1783,21 +1783,21 @@ TEST_F(TaggerTest, TestMP3AudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_titlesort(u"strawberry title sort"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_artistsort(u"strawberry artist sort"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumsort(u"strawberry album sort"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_albumartistsort(u"strawberry album artist sort"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_composersort(u"strawberry composer sort"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_titlesort(u"speakerbox title sort"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_artistsort(u"speakerbox artist sort"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumsort(u"speakerbox album sort"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_albumartistsort(u"speakerbox album artist sort"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_composersort(u"speakerbox composer sort"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1812,21 +1812,21 @@ TEST_F(TaggerTest, TestMP3AudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry title sort"_s, song.titlesort());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry artist sort"_s, song.artistsort());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album sort"_s, song.albumsort());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry album artist sort"_s, song.albumartistsort());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry composer sort"_s, song.composersort());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox title sort"_s, song.titlesort());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox artist sort"_s, song.artistsort());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album sort"_s, song.albumsort());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox album artist sort"_s, song.albumartistsort());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox composer sort"_s, song.composersort());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1883,21 +1883,21 @@ TEST_F(TaggerTest, TestMP3AudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_titlesort(u"strawberry title sort"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_artistsort(u"strawberry artist sort"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumsort(u"strawberry album sort"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_albumartistsort(u"strawberry album artist sort"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_composersort(u"strawberry composer sort"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_titlesort(u"speakerbox title sort"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_artistsort(u"speakerbox artist sort"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumsort(u"speakerbox album sort"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_albumartistsort(u"speakerbox album artist sort"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_composersort(u"speakerbox composer sort"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -1908,21 +1908,21 @@ TEST_F(TaggerTest, TestMP3AudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry title sort"_s, song.titlesort());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry artist sort"_s, song.artistsort());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album sort"_s, song.albumsort());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry album artist sort"_s, song.albumartistsort());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    EXPECT_EQ(u"strawberry composer sort"_s, song.composersort());
-    EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox title sort"_s, song.titlesort());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox artist sort"_s, song.artistsort());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album sort"_s, song.albumsort());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox album artist sort"_s, song.albumartistsort());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox composer sort"_s, song.composersort());
+    EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -1947,7 +1947,7 @@ TEST_F(TaggerTest, TestMP3AudioFileTagging) {
 
 TEST_F(TaggerTest, TestM4AAudioFileTagging) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
 
   QString sha256sum_notags = SHA256SUM(r.fileName());
   EXPECT_FALSE(sha256sum_notags.isEmpty());
@@ -1956,7 +1956,7 @@ TEST_F(TaggerTest, TestM4AAudioFileTagging) {
     QByteArray orig_file_data;
     QByteArray temp_file_data;
     {
-      QFile orig_file(u":/audio/strawberry.m4a"_s);
+      QFile orig_file(u":/audio/speakerbox.m4a"_s);
       EXPECT_TRUE(orig_file.open(QIODevice::ReadOnly));
       EXPECT_TRUE(orig_file.isOpen());
       orig_file_data = orig_file.readAll();
@@ -1981,16 +1981,16 @@ TEST_F(TaggerTest, TestM4AAudioFileTagging) {
 
   { // Write tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -2005,16 +2005,16 @@ TEST_F(TaggerTest, TestM4AAudioFileTagging) {
 
   { // Read tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    // EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    // EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -2061,16 +2061,16 @@ TEST_F(TaggerTest, TestM4AAudioFileTagging) {
 
   { // Write original tags
     Song song;
-    song.set_title(u"strawberry title"_s);
-    song.set_artist(u"strawberry artist"_s);
-    song.set_album(u"strawberry album"_s);
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
-    song.set_performer(u"strawberry performer"_s);
-    song.set_grouping(u"strawberry grouping"_s);
-    song.set_genre(u"strawberry genre"_s);
-    song.set_comment(u"strawberry comment"_s);
-    song.set_lyrics(u"strawberry lyrics"_s);
+    song.set_title(u"speakerbox title"_s);
+    song.set_artist(u"speakerbox artist"_s);
+    song.set_album(u"speakerbox album"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
+    song.set_performer(u"speakerbox performer"_s);
+    song.set_grouping(u"speakerbox grouping"_s);
+    song.set_genre(u"speakerbox genre"_s);
+    song.set_comment(u"speakerbox comment"_s);
+    song.set_lyrics(u"speakerbox lyrics"_s);
     song.set_lyrics_storage_type(Song::StorageType::Tag);
     song.set_track(12);
     song.set_disc(1234);
@@ -2081,16 +2081,16 @@ TEST_F(TaggerTest, TestM4AAudioFileTagging) {
 
   { // Read original tags
     Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry title"_s, song.title());
-    EXPECT_EQ(u"strawberry artist"_s, song.artist());
-    EXPECT_EQ(u"strawberry album"_s, song.album());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
-    // EXPECT_EQ(u"strawberry performer"_s, song.performer());
-    EXPECT_EQ(u"strawberry grouping"_s, song.grouping());
-    EXPECT_EQ(u"strawberry genre"_s, song.genre());
-    EXPECT_EQ(u"strawberry comment"_s, song.comment());
-    EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+    EXPECT_EQ(u"speakerbox title"_s, song.title());
+    EXPECT_EQ(u"speakerbox artist"_s, song.artist());
+    EXPECT_EQ(u"speakerbox album"_s, song.album());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
+    // EXPECT_EQ(u"speakerbox performer"_s, song.performer());
+    EXPECT_EQ(u"speakerbox grouping"_s, song.grouping());
+    EXPECT_EQ(u"speakerbox genre"_s, song.genre());
+    EXPECT_EQ(u"speakerbox comment"_s, song.comment());
+    EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
     EXPECT_EQ(12, song.track());
     EXPECT_EQ(1234, song.disc());
     EXPECT_EQ(2019, song.year());
@@ -2115,7 +2115,7 @@ TEST_F(TaggerTest, TestM4AAudioFileTagging) {
 
 TEST_F(TaggerTest, TestFLACAudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   {
     Song song;
@@ -2143,7 +2143,7 @@ TEST_F(TaggerTest, TestFLACAudioFileCompilation) {
 
 TEST_F(TaggerTest, TestWavPackAudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
 
   {
     Song song;
@@ -2171,7 +2171,7 @@ TEST_F(TaggerTest, TestWavPackAudioFileCompilation) {
 
 TEST_F(TaggerTest, TestOggFLACAudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.oga"_s);
+  TemporaryResource r(u":/audio/speakerbox.oga"_s);
 
   {
     Song song;
@@ -2199,7 +2199,7 @@ TEST_F(TaggerTest, TestOggFLACAudioFileCompilation) {
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
 
   {
     Song song;
@@ -2227,7 +2227,7 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileCompilation) {
 
 TEST_F(TaggerTest, TestOggOpusAudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.opus"_s);
+  TemporaryResource r(u":/audio/speakerbox.opus"_s);
 
   {
     Song song;
@@ -2255,7 +2255,7 @@ TEST_F(TaggerTest, TestOggOpusAudioFileCompilation) {
 
 TEST_F(TaggerTest, TestOggSpeexAudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.spx"_s);
+  TemporaryResource r(u":/audio/speakerbox.spx"_s);
 
   {
     Song song;
@@ -2283,7 +2283,7 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileCompilation) {
 
 TEST_F(TaggerTest, TestMP3AudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     Song song;
@@ -2311,7 +2311,7 @@ TEST_F(TaggerTest, TestMP3AudioFileCompilation) {
 
 TEST_F(TaggerTest, TestMP4AudioFileReadBPM) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
 
   // The BPM is an integer item.
   {
@@ -2326,7 +2326,7 @@ TEST_F(TaggerTest, TestMP4AudioFileReadBPM) {
 
 TEST_F(TaggerTest, TestMP4AudioFileCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
 
   {
     Song song;
@@ -2355,11 +2355,11 @@ TEST_F(TaggerTest, TestMP4AudioFileCompilation) {
 // A song without a compilation tag with the album artist or the artist Various Artists, in any case, is a compilation.
 TEST_F(TaggerTest, TestFLACAudioFileVariousArtistsIsCompilation) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   {
     Song song;
-    song.set_artist(u"strawberry artist"_s);
+    song.set_artist(u"speakerbox artist"_s);
     song.set_albumartist(u"Various Artists"_s);
     WriteSongToFile(song, r.fileName());
   }
@@ -2386,7 +2386,7 @@ TEST_F(TaggerTest, TestFLACAudioFileVariousArtistsIsCompilation) {
 
 TEST_F(TaggerTest, TestFLACAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   {
     Song song;
@@ -2403,7 +2403,7 @@ TEST_F(TaggerTest, TestFLACAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestWavPackAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
 
   {
     Song song;
@@ -2420,7 +2420,7 @@ TEST_F(TaggerTest, TestWavPackAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestOggFLACAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.oga"_s);
+  TemporaryResource r(u":/audio/speakerbox.oga"_s);
 
   {
     Song song;
@@ -2437,7 +2437,7 @@ TEST_F(TaggerTest, TestOggFLACAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestOggVorbisAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
 
   {
     Song song;
@@ -2454,7 +2454,7 @@ TEST_F(TaggerTest, TestOggVorbisAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestOggOpusAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.opus"_s);
+  TemporaryResource r(u":/audio/speakerbox.opus"_s);
 
   {
     Song song;
@@ -2471,7 +2471,7 @@ TEST_F(TaggerTest, TestOggOpusAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestOggSpeexAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.spx"_s);
+  TemporaryResource r(u":/audio/speakerbox.spx"_s);
 
   {
     Song song;
@@ -2488,7 +2488,7 @@ TEST_F(TaggerTest, TestOggSpeexAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestOggASFAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   {
     Song song;
@@ -2505,7 +2505,7 @@ TEST_F(TaggerTest, TestOggASFAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestMP3AudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     Song song;
@@ -2522,7 +2522,7 @@ TEST_F(TaggerTest, TestMP3AudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestMP4AudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
 
   {
     Song song;
@@ -2539,7 +2539,7 @@ TEST_F(TaggerTest, TestMP4AudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestWAVAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.wav"_s);
+  TemporaryResource r(u":/audio/speakerbox.wav"_s);
 
   {
     Song song;
@@ -2556,7 +2556,7 @@ TEST_F(TaggerTest, TestWAVAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestAIFFAudioFilePlaycount) {
 
-  TemporaryResource r(u":/audio/strawberry.aif"_s);
+  TemporaryResource r(u":/audio/speakerbox.aif"_s);
 
   {
     Song song;
@@ -2573,10 +2573,10 @@ TEST_F(TaggerTest, TestAIFFAudioFilePlaycount) {
 
 TEST_F(TaggerTest, TestMP3AudioFileSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   { // Multiple timestamps per line, fraction widths and sorting
-    EXPECT_TRUE(WriteSyncedLyricsToFile(u"[ar:strawberry artist]\n[00:01.00]Line one\n[00:02.50][00:10.25]Chorus\n\n[00:03.123]Precise\n[00:04.5]Tenths"_s, r.fileName()).success());
+    EXPECT_TRUE(WriteSyncedLyricsToFile(u"[ar:speakerbox artist]\n[00:01.00]Line one\n[00:02.50][00:10.25]Chorus\n\n[00:03.123]Precise\n[00:04.5]Tenths"_s, r.fileName()).success());
     const Song song = ReadSongFromFile(r.fileName());
     EXPECT_EQ(u"[00:01.00]Line one\n[00:02.50]Chorus\n[00:03.123]Precise\n[00:04.50]Tenths\n[00:10.25]Chorus"_s, song.synced_lyrics());
   }
@@ -2596,7 +2596,7 @@ TEST_F(TaggerTest, TestMP3AudioFileSyncedLyrics) {
   { // Invalid LRC fails the write and leaves the existing lyrics alone
     EXPECT_FALSE(WriteSyncedLyricsToFile(u"[00:01.00]Line one\nLine without timestamp"_s, r.fileName()).success());
     EXPECT_FALSE(WriteSyncedLyricsToFile(u"Just plain lyrics"_s, r.fileName()).success());
-    EXPECT_FALSE(WriteSyncedLyricsToFile(u"[ar:strawberry artist]"_s, r.fileName()).success());
+    EXPECT_FALSE(WriteSyncedLyricsToFile(u"[ar:speakerbox artist]"_s, r.fileName()).success());
     EXPECT_FALSE(WriteSyncedLyricsToFile(u"[00:75.00]Invalid seconds"_s, r.fileName()).success());
     EXPECT_FALSE(WriteSyncedLyricsToFile(u"[99999999:00.00]Too large"_s, r.fileName()).success());
     EXPECT_FALSE(WriteSyncedLyricsToFile(u"[offset:abc]\n[00:01.00]Invalid offset"_s, r.fileName()).success());
@@ -2614,10 +2614,10 @@ TEST_F(TaggerTest, TestMP3AudioFileSyncedLyrics) {
 
 TEST_F(TaggerTest, TestFLACAudioFileSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   { // Stored as is
-    const QString synced_lyrics = u"[ar:strawberry artist]\n[00:01.00]Line one\n[00:02.50][00:10.25]Chorus"_s;
+    const QString synced_lyrics = u"[ar:speakerbox artist]\n[00:01.00]Line one\n[00:02.50][00:10.25]Chorus"_s;
     EXPECT_TRUE(WriteSyncedLyricsToFile(synced_lyrics, r.fileName()).success());
     const Song song = ReadSongFromFile(r.fileName());
     EXPECT_EQ(synced_lyrics, song.synced_lyrics());
@@ -2653,11 +2653,11 @@ TagLib::Ogg::FieldListMap FLACVorbisCommentFields(const QString &filename) {
 
 TEST_F(TaggerTest, TestFLACAudioFileLyricsFieldWithSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[ar:strawberry artist]\n[00:01.00]Line one\n[00:02.50]Line two");
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[ar:speakerbox artist]\n[00:01.00]Line one\n[00:02.50]Line two");
 
   const Song song = ReadSongFromFile(r.fileName());
-  EXPECT_EQ(u"[ar:strawberry artist]\n[00:01.00]Line one\n[00:02.50]Line two"_s, song.synced_lyrics());
+  EXPECT_EQ(u"[ar:speakerbox artist]\n[00:01.00]Line one\n[00:02.50]Line two"_s, song.synced_lyrics());
   EXPECT_EQ(Song::StorageType::Tag, song.synced_lyrics_storage_type());
   EXPECT_TRUE(song.lyrics().isEmpty());
 
@@ -2665,7 +2665,7 @@ TEST_F(TaggerTest, TestFLACAudioFileLyricsFieldWithSyncedLyrics) {
 
 TEST_F(TaggerTest, TestFLACAudioFileLyricsFieldWithPlainLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   // Section headers in brackets are not LRC tags or timestamps.
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[Chorus]\nLine one\nLine two");
 
@@ -2679,19 +2679,19 @@ TEST_F(TaggerTest, TestFLACAudioFileLyricsFieldWithPlainLyrics) {
 TEST_F(TaggerTest, TestFLACAudioFilePlainLyricsFieldWithSyncedLyricsField) {
 
   // Older versions saved plain lyrics in LYRICS and synchronized lyrics in SYNCEDLYRICS.
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "strawberry lyrics");
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "speakerbox lyrics");
   SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "[00:01.00]Line one");
 
   const Song song = ReadSongFromFile(r.fileName());
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
   EXPECT_EQ(u"[00:01.00]Line one"_s, song.synced_lyrics());
 
 }
 
 TEST_F(TaggerTest, TestFLACAudioFileSyncedLyricsFieldTakesPrecedenceOverSyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[00:02.00]New line");
   SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "[00:01.00]Old line");
 
@@ -2702,7 +2702,7 @@ TEST_F(TaggerTest, TestFLACAudioFileSyncedLyricsFieldTakesPrecedenceOverSyncedLy
 
 TEST_F(TaggerTest, TestFLACAudioFileUnsyncedLyricsFieldTakesPrecedenceOverPlainLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "old lyrics");
   SetFLACVorbisCommentField(r.fileName(), "UNSYNCEDLYRICS", "new lyrics");
 
@@ -2714,24 +2714,24 @@ TEST_F(TaggerTest, TestFLACAudioFileUnsyncedLyricsFieldTakesPrecedenceOverPlainL
 
 TEST_F(TaggerTest, TestFLACAudioFileSavingSyncedLyricsKeepsPlainLyricsFromLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "strawberry lyrics");
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "speakerbox lyrics");
 
   EXPECT_TRUE(SaveSyncedLyricsToFile(u"[00:01.00]Line one"_s, r.fileName()).success());
 
   const Song song = ReadSongFromFile(r.fileName());
   EXPECT_EQ(u"[00:01.00]Line one"_s, song.synced_lyrics());
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
 
   const TagLib::Ogg::FieldListMap fields = FLACVorbisCommentFields(r.fileName());
   EXPECT_EQ(TagLib::StringList("[00:01.00]Line one"), fields["LYRICS"]);
-  EXPECT_EQ(TagLib::StringList("strawberry lyrics"), fields["UNSYNCEDLYRICS"]);
+  EXPECT_EQ(TagLib::StringList("speakerbox lyrics"), fields["UNSYNCEDLYRICS"]);
 
 }
 
 TEST_F(TaggerTest, TestFLACAudioFileSavingSyncedLyricsKeepsUnsyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "old lyrics");
   SetFLACVorbisCommentField(r.fileName(), "UNSYNCEDLYRICS", "new lyrics");
 
@@ -2745,7 +2745,7 @@ TEST_F(TaggerTest, TestFLACAudioFileSavingSyncedLyricsKeepsUnsyncedLyricsField) 
 
 TEST_F(TaggerTest, TestFLACAudioFileClearingSyncedLyricsRemovesSyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "[00:01.00]Line one");
 
   EXPECT_TRUE(SaveSyncedLyricsToFile(QString(), r.fileName()).success());
@@ -2757,8 +2757,8 @@ TEST_F(TaggerTest, TestFLACAudioFileClearingSyncedLyricsRemovesSyncedLyricsField
 
 TEST_F(TaggerTest, TestFLACAudioFileClearingLyricsRemovesPlainLyricsFromLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "strawberry lyrics");
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "speakerbox lyrics");
 
   EXPECT_TRUE(SaveLyricsToFile(QString(), r.fileName()).success());
 
@@ -2770,23 +2770,23 @@ TEST_F(TaggerTest, TestFLACAudioFileClearingLyricsRemovesPlainLyricsFromLyricsFi
 
 TEST_F(TaggerTest, TestFLACAudioFileSavingLyricsKeepsSyncedLyricsInLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[00:01.00]Line one");
 
-  EXPECT_TRUE(SaveLyricsToFile(u"strawberry lyrics"_s, r.fileName()).success());
+  EXPECT_TRUE(SaveLyricsToFile(u"speakerbox lyrics"_s, r.fileName()).success());
 
   const Song song = ReadSongFromFile(r.fileName());
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
   EXPECT_EQ(u"[00:01.00]Line one"_s, song.synced_lyrics());
 
 }
 
 TEST_F(TaggerTest, TestFLACAudioFileRereadingLyricsFieldChangedToSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "strawberry lyrics");
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "speakerbox lyrics");
   const Song song = ReadSongFromFile(r.fileName());
-  ASSERT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  ASSERT_EQ(u"speakerbox lyrics"_s, song.lyrics());
 
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[00:01.00]Line one");
   const Song song_reread = ReadSongFromFile(r.fileName(), song);
@@ -2799,14 +2799,14 @@ TEST_F(TaggerTest, TestFLACAudioFileRereadingLyricsFieldChangedToSyncedLyrics) {
 
 TEST_F(TaggerTest, TestFLACAudioFileRereadingLyricsFieldChangedToPlainLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[00:01.00]Line one");
   const Song song = ReadSongFromFile(r.fileName());
   ASSERT_EQ(u"[00:01.00]Line one"_s, song.synced_lyrics());
 
-  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "strawberry lyrics");
+  SetFLACVorbisCommentField(r.fileName(), "LYRICS", "speakerbox lyrics");
   const Song song_reread = ReadSongFromFile(r.fileName(), song);
-  EXPECT_EQ(u"strawberry lyrics"_s, song_reread.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song_reread.lyrics());
   EXPECT_TRUE(song_reread.synced_lyrics().isEmpty());
   EXPECT_EQ(Song::StorageType::None, song_reread.synced_lyrics_storage_type());
 
@@ -2814,7 +2814,7 @@ TEST_F(TaggerTest, TestFLACAudioFileRereadingLyricsFieldChangedToPlainLyrics) {
 
 TEST_F(TaggerTest, TestFLACAudioFileRereadingKeepsLyricsStoredInDatabase) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[00:01.00]Line one");
 
   Song song;
@@ -2832,20 +2832,20 @@ TEST_F(TaggerTest, TestFLACAudioFileRereadingKeepsLyricsStoredInDatabase) {
 
 TEST_F(TaggerTest, TestFLACAudioFileRereadingClearsRemovedTags) {
 
-  TestRereadingRemovedTags(u":/audio/strawberry.flac"_s);
+  TestRereadingRemovedTags(u":/audio/speakerbox.flac"_s);
 
 }
 
 TEST_F(TaggerTest, TestMP3AudioFileRereadingClearsRemovedTags) {
 
-  TestRereadingRemovedTags(u":/audio/strawberry.mp3"_s);
+  TestRereadingRemovedTags(u":/audio/speakerbox.mp3"_s);
 
 }
 
 // Regression test: the CONTENT GROUP field was kept when the grouping was written to the GROUPING field, and it's read when there's no GROUPING field, so a removed grouping was read again.
 TEST_F(TaggerTest, TestFLACAudioFileContentGroupIsRemoved) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "CONTENT GROUP", "old grouping");
   Song song = ReadSongFromFile(r.fileName());
   ASSERT_EQ(u"old grouping"_s, song.grouping());
@@ -2869,7 +2869,7 @@ TEST_F(TaggerTest, TestFLACAudioFileContentGroupIsRemoved) {
 
 TEST_F(TaggerTest, TestFLACAudioFileInvalidSyncedLyricsAreNotSaved) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[00:01.00]Line one");
   const QString sha256sum = SHA256SUM(r.fileName());
 
@@ -2886,7 +2886,7 @@ TEST_F(TaggerTest, TestFLACAudioFileInvalidSyncedLyricsAreNotSaved) {
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileInvalidSyncedLyricsAreNotSaved) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
   EXPECT_TRUE(SaveSyncedLyricsToFile(u"[00:01.00]Line one"_s, r.fileName()).success());
   const QString sha256sum = SHA256SUM(r.fileName());
 
@@ -2900,7 +2900,7 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileInvalidSyncedLyricsAreNotSaved) {
 
 TEST_F(TaggerTest, TestFLACAudioFileSyncedLyricsWithOnlyWhitespaceClearLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "[00:01.00]Line one");
 
   EXPECT_TRUE(SaveSyncedLyricsToFile(u" \n"_s, r.fileName()).success());
@@ -2913,13 +2913,13 @@ TEST_F(TaggerTest, TestFLACAudioFileSyncedLyricsWithOnlyWhitespaceClearLyricsFie
 
 TEST_F(TaggerTest, TestFLACAudioFileSyncedLyricsFieldWithPlainLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   // The test file has plain lyrics in LYRICS, which take precedence, an empty value removes them.
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "");
-  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "strawberry lyrics");
+  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "speakerbox lyrics");
 
   const Song song = ReadSongFromFile(r.fileName());
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
   EXPECT_EQ(Song::StorageType::Tag, song.lyrics_storage_type());
   EXPECT_TRUE(song.synced_lyrics().isEmpty());
   EXPECT_EQ(Song::StorageType::None, song.synced_lyrics_storage_type());
@@ -2928,7 +2928,7 @@ TEST_F(TaggerTest, TestFLACAudioFileSyncedLyricsFieldWithPlainLyrics) {
 
 TEST_F(TaggerTest, TestFLACAudioFilePlainLyricsFieldTakesPrecedenceOverPlainSyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "new lyrics");
   SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "old lyrics");
 
@@ -2941,10 +2941,10 @@ TEST_F(TaggerTest, TestFLACAudioFilePlainLyricsFieldTakesPrecedenceOverPlainSync
 // Regression test: SYNCEDLYRICS which is not valid LRC was read as synchronized lyrics, which then made saving any tag fail.
 TEST_F(TaggerTest, TestFLACAudioFileSavingTagsWithPlainSyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   // The test file has plain lyrics in LYRICS, which take precedence, an empty value removes them.
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "");
-  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "strawberry lyrics");
+  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "speakerbox lyrics");
 
   Song song = ReadSongFromFile(r.fileName());
   song.set_title(u"new title"_s);
@@ -2952,21 +2952,21 @@ TEST_F(TaggerTest, TestFLACAudioFileSavingTagsWithPlainSyncedLyricsField) {
 
   const Song song_reread = ReadSongFromFile(r.fileName());
   EXPECT_EQ(u"new title"_s, song_reread.title());
-  EXPECT_EQ(u"strawberry lyrics"_s, song_reread.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song_reread.lyrics());
   EXPECT_TRUE(song_reread.synced_lyrics().isEmpty());
 
   const TagLib::Ogg::FieldListMap fields = FLACVorbisCommentFields(r.fileName());
-  EXPECT_EQ(TagLib::StringList("strawberry lyrics"), fields["UNSYNCEDLYRICS"]);
+  EXPECT_EQ(TagLib::StringList("speakerbox lyrics"), fields["UNSYNCEDLYRICS"]);
   EXPECT_FALSE(fields.contains("SYNCEDLYRICS"));
 
 }
 
 TEST_F(TaggerTest, TestFLACAudioFileClearingLyricsRemovesPlainSyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   // The test file has plain lyrics in LYRICS, which take precedence, an empty value removes them.
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "");
-  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "strawberry lyrics");
+  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "speakerbox lyrics");
 
   EXPECT_TRUE(SaveLyricsToFile(QString(), r.fileName()).success());
 
@@ -2978,26 +2978,26 @@ TEST_F(TaggerTest, TestFLACAudioFileClearingLyricsRemovesPlainSyncedLyricsField)
 
 TEST_F(TaggerTest, TestFLACAudioFileSavingSyncedLyricsKeepsPlainLyricsFromSyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   // The test file has plain lyrics in LYRICS, which take precedence, an empty value removes them.
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "");
-  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "strawberry lyrics");
+  SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "speakerbox lyrics");
 
   EXPECT_TRUE(SaveSyncedLyricsToFile(u"[00:01.00]Line one"_s, r.fileName()).success());
 
   const Song song = ReadSongFromFile(r.fileName());
   EXPECT_EQ(u"[00:01.00]Line one"_s, song.synced_lyrics());
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
 
   const TagLib::Ogg::FieldListMap fields = FLACVorbisCommentFields(r.fileName());
-  EXPECT_EQ(TagLib::StringList("strawberry lyrics"), fields["UNSYNCEDLYRICS"]);
+  EXPECT_EQ(TagLib::StringList("speakerbox lyrics"), fields["UNSYNCEDLYRICS"]);
   EXPECT_FALSE(fields.contains("SYNCEDLYRICS"));
 
 }
 
 TEST_F(TaggerTest, TestFLACAudioFileSavingSyncedLyricsKeepsPlainLyricsFromLyricsFieldOverSyncedLyricsField) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   SetFLACVorbisCommentField(r.fileName(), "LYRICS", "new lyrics");
   SetFLACVorbisCommentField(r.fileName(), "SYNCEDLYRICS", "old lyrics");
 
@@ -3011,7 +3011,7 @@ TEST_F(TaggerTest, TestFLACAudioFileSavingSyncedLyricsKeepsPlainLyricsFromLyrics
 
 TEST_F(TaggerTest, TestWavPackAudioFileSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
 
   { // Stored as is
     const QString synced_lyrics = u"[00:01.00]Line one\n[00:02.50]Line two"_s;
@@ -3030,7 +3030,7 @@ TEST_F(TaggerTest, TestWavPackAudioFileSyncedLyrics) {
 
 TEST_F(TaggerTest, TestFLACAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   {
     Song song;
@@ -3047,7 +3047,7 @@ TEST_F(TaggerTest, TestFLACAudioFileRating) {
 
 TEST_F(TaggerTest, TestWavPackAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
 
   {
     Song song;
@@ -3064,7 +3064,7 @@ TEST_F(TaggerTest, TestWavPackAudioFileRating) {
 
 TEST_F(TaggerTest, TestOggFLACAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.oga"_s);
+  TemporaryResource r(u":/audio/speakerbox.oga"_s);
 
   {
     Song song;
@@ -3081,7 +3081,7 @@ TEST_F(TaggerTest, TestOggFLACAudioFileRating) {
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
 
   {
     Song song;
@@ -3098,7 +3098,7 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileRating) {
 
 TEST_F(TaggerTest, TestOggOpusAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.opus"_s);
+  TemporaryResource r(u":/audio/speakerbox.opus"_s);
 
   {
     Song song;
@@ -3115,7 +3115,7 @@ TEST_F(TaggerTest, TestOggOpusAudioFileRating) {
 
 TEST_F(TaggerTest, TestOggSpeexAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.spx"_s);
+  TemporaryResource r(u":/audio/speakerbox.spx"_s);
 
   {
     Song song;
@@ -3132,7 +3132,7 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileRating) {
 
 TEST_F(TaggerTest, TestASFAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   {
     Song song;
@@ -3149,7 +3149,7 @@ TEST_F(TaggerTest, TestASFAudioFileRating) {
 
 TEST_F(TaggerTest, TestASFAudioFilePlaycountAndRatingReplaced) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   {
     Song song;
@@ -3177,7 +3177,7 @@ TEST_F(TaggerTest, TestASFAudioFilePlaycountAndRatingReplaced) {
 
 TEST_F(TaggerTest, TestASFAudioFileWritePlaycountAndRating) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   {
     Song song;
@@ -3203,12 +3203,12 @@ TEST_F(TaggerTest, TestASFAudioFileWritePlaycountAndRating) {
 
 TEST_F(TaggerTest, TestASFAudioFileWritePlaycountAndRatingKeepsTags) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   {
     Song song;
-    song.set_albumartist(u"strawberry album artist"_s);
-    song.set_composer(u"strawberry composer"_s);
+    song.set_albumartist(u"speakerbox album artist"_s);
+    song.set_composer(u"speakerbox composer"_s);
     EXPECT_TRUE(WriteSongToFile(song, r.fileName()).success());
   }
 
@@ -3229,8 +3229,8 @@ TEST_F(TaggerTest, TestASFAudioFileWritePlaycountAndRatingKeepsTags) {
 
   {
     const Song song = ReadSongFromFile(r.fileName());
-    EXPECT_EQ(u"strawberry album artist"_s, song.albumartist());
-    EXPECT_EQ(u"strawberry composer"_s, song.composer());
+    EXPECT_EQ(u"speakerbox album artist"_s, song.albumartist());
+    EXPECT_EQ(u"speakerbox composer"_s, song.composer());
     EXPECT_EQ(3, song.playcount());
     EXPECT_EQ(0.6F, song.rating());
   }
@@ -3239,7 +3239,7 @@ TEST_F(TaggerTest, TestASFAudioFileWritePlaycountAndRatingKeepsTags) {
 
 TEST_F(TaggerTest, TestASFAudioFilePlaycountAndRatingRemoved) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   {
     Song song;
@@ -3274,7 +3274,7 @@ TEST_F(TaggerTest, TestASFAudioFilePlaycountAndRatingRemoved) {
 
 TEST_F(TaggerTest, TestASFAudioFileReadDiscWithNumberOfDiscs) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   // The disc can include the number of discs.
   {
@@ -3294,7 +3294,7 @@ TEST_F(TaggerTest, TestASFAudioFileReadDiscWithNumberOfDiscs) {
   }
   EXPECT_EQ(4, ReadSongFromFile(r.fileName()).disc());
 
-  // Written by Strawberry.
+  // Written by Speakerbox.
   Song song;
   song.set_disc(5);
   EXPECT_TRUE(WriteSongToFile(song, r.fileName()).success());
@@ -3304,7 +3304,7 @@ TEST_F(TaggerTest, TestASFAudioFileReadDiscWithNumberOfDiscs) {
 
 TEST_F(TaggerTest, TestASFAudioFileReadLegacyPlaycountAndRating) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
 
   // Older versions added a new value on every save, so the file has several values, and TagLib does not keep their order.
   {
@@ -3350,7 +3350,7 @@ TEST_F(TaggerTest, TestASFAudioFileReadLegacyPlaycountAndRating) {
 
 TEST_F(TaggerTest, TestMP3AudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     Song song;
@@ -3368,7 +3368,7 @@ TEST_F(TaggerTest, TestMP3AudioFileRating) {
 // Ratings computed with floats can be slightly lower, like 0.59999996 for 3 stars, which should still be written as 3 stars.
 TEST_F(TaggerTest, TestMP3AudioFilePOPMRatingRounding) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   const auto popm_rating = [&r]() {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -3399,7 +3399,7 @@ TEST_F(TaggerTest, TestMP3AudioFilePOPMRatingRounding) {
 
 TEST_F(TaggerTest, TestMP4AudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
 
   {
     Song song;
@@ -3416,7 +3416,7 @@ TEST_F(TaggerTest, TestMP4AudioFileRating) {
 
 TEST_F(TaggerTest, TestWAVAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.wav"_s);
+  TemporaryResource r(u":/audio/speakerbox.wav"_s);
 
   {
     Song song;
@@ -3433,7 +3433,7 @@ TEST_F(TaggerTest, TestWAVAudioFileRating) {
 
 TEST_F(TaggerTest, TestAIFFAudioFileRating) {
 
-  TemporaryResource r(u":/audio/strawberry.aif"_s);
+  TemporaryResource r(u":/audio/speakerbox.aif"_s);
 
   {
     Song song;
@@ -3450,119 +3450,119 @@ TEST_F(TaggerTest, TestAIFFAudioFileRating) {
 
 TEST_F(TaggerTest, TestFLACAudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestWavPackAudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggFLACAudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.oga"_s);
+  TemporaryResource r(u":/audio/speakerbox.oga"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggOpusAudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.opus"_s);
+  TemporaryResource r(u":/audio/speakerbox.opus"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggSpeexAudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.spx"_s);
+  TemporaryResource r(u":/audio/speakerbox.spx"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestASFAudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestMP3AudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestMP4AudioFileSaveLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
   TestSaveLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestFLACAudioFileSaveSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   TestSaveSyncedLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestWavPackAudioFileSaveSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
   TestSaveSyncedLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggFLACAudioFileSaveSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.oga"_s);
+  TemporaryResource r(u":/audio/speakerbox.oga"_s);
   TestSaveSyncedLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileSaveSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
   TestSaveSyncedLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggOpusAudioFileSaveSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.opus"_s);
+  TemporaryResource r(u":/audio/speakerbox.opus"_s);
   TestSaveSyncedLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestOggSpeexAudioFileSaveSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.spx"_s);
+  TemporaryResource r(u":/audio/speakerbox.spx"_s);
   TestSaveSyncedLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestMP3AudioFileSaveSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
   TestSaveSyncedLyrics(r.fileName());
 
 }
 
 TEST_F(TaggerTest, TestMP3AudioFileSaveInvalidSyncedLyrics) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   // Synchronized lyrics are converted to SYLT frames for ID3v2, so they need to be valid LRC, and the existing ones are kept otherwise.
   EXPECT_TRUE(SaveSyncedLyricsToFile(u"[00:01.00]Line one"_s, r.fileName()).success());
@@ -3575,22 +3575,22 @@ TEST_F(TaggerTest, TestMP3AudioFileSaveInvalidSyncedLyrics) {
 
 TEST_F(TaggerTest, TestMP4AudioFileSaveSyncedLyricsUnsupported) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
   EXPECT_FALSE(SaveSyncedLyricsToFile(u"[00:01.00]Line one"_s, r.fileName()).success());
 
 }
 
 TEST_F(TaggerTest, TestASFAudioFileSaveSyncedLyricsUnsupported) {
 
-  TemporaryResource r(u":/audio/strawberry.asf"_s);
+  TemporaryResource r(u":/audio/speakerbox.asf"_s);
   EXPECT_FALSE(SaveSyncedLyricsToFile(u"[00:01.00]Line one"_s, r.fileName()).success());
 
 }
 
 TEST_F(TaggerTest, TestFLACAudioFileCover) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   QImage original_image;
   EXPECT_TRUE(original_image.load(cover_filename));
@@ -3606,8 +3606,8 @@ TEST_F(TaggerTest, TestFLACAudioFileCover) {
 
 TEST_F(TaggerTest, TestCoverThatCannotBeLoadedKeepsExistingCover) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   QImage original_image;
   EXPECT_TRUE(original_image.load(cover_filename));
@@ -3615,7 +3615,7 @@ TEST_F(TaggerTest, TestCoverThatCannotBeLoadedKeepsExistingCover) {
   EXPECT_TRUE(WriteCoverToFile(r.fileName(), cover_filename).success());
 
   // A cover file that does not exist.
-  EXPECT_FALSE(WriteCoverToFile(r.fileName(), SaveTagCoverData(u"/nonexistent/strawberry-cover.png"_s)).success());
+  EXPECT_FALSE(WriteCoverToFile(r.fileName(), SaveTagCoverData(u"/nonexistent/speakerbox-cover.png"_s)).success());
   EXPECT_EQ(ReadCoverFromFile(r.fileName()), original_image);
 
   // Cover data that is not an image.
@@ -3641,8 +3641,8 @@ TEST_F(TaggerTest, TestCoverThatCannotBeLoadedKeepsExistingCover) {
 
 TEST_F(TaggerTest, TestEmptyCoverRemovesCover) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   EXPECT_TRUE(WriteCoverToFile(r.fileName(), cover_filename).success());
   EXPECT_FALSE(ReadCoverFromFile(r.fileName()).isNull());
@@ -3691,8 +3691,8 @@ int ID3v2BackCoverCount(const QString &filename) {
 // Setting and removing the cover only replaces the front cover, the other pictures, like the back cover, are kept.
 TEST_F(TaggerTest, TestMP3AudioFileCoverKeepsOtherPictures) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
   QImage original_image;
   ASSERT_TRUE(original_image.load(cover_filename));
 
@@ -3746,7 +3746,7 @@ void AddID3v2Picture(TagLib::ID3v2::Tag *tag, const TagLib::ID3v2::AttachedPictu
 // The front cover is preferred over a picture of type other before it, a picture of type other is used when there's no front cover.
 TEST_F(TaggerTest, TestMP3AudioFileCoverPrefersFrontCoverOverOther) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -3779,7 +3779,7 @@ TEST_F(TaggerTest, TestMP3AudioFileCoverPrefersFrontCoverOverOther) {
 // An empty front cover is not embedded art, it can't be loaded.
 TEST_F(TaggerTest, TestMP3AudioFileEmptyFrontCoverIsNotEmbeddedArt) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -3799,8 +3799,8 @@ TEST_F(TaggerTest, TestMP3AudioFileEmptyFrontCoverIsNotEmbeddedArt) {
 
 TEST_F(TaggerTest, TestFLACAudioFileCoverKeepsOtherPictures) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
   QImage original_image;
   ASSERT_TRUE(original_image.load(cover_filename));
 
@@ -3831,8 +3831,8 @@ TEST_F(TaggerTest, TestFLACAudioFileCoverKeepsOtherPictures) {
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileCoverKeepsOtherPictures) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
   QImage original_image;
   ASSERT_TRUE(original_image.load(cover_filename));
 
@@ -3863,8 +3863,8 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileCoverKeepsOtherPictures) {
 
 TEST_F(TaggerTest, TestOggVorbisAudioFileCover) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   QImage original_image;
   EXPECT_TRUE(original_image.load(cover_filename));
@@ -3880,8 +3880,8 @@ TEST_F(TaggerTest, TestOggVorbisAudioFileCover) {
 
 TEST_F(TaggerTest, TestOggOpusAudioFileCover) {
 
-  TemporaryResource r(u":/audio/strawberry.opus"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.opus"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   QImage original_image;
   EXPECT_TRUE(original_image.load(cover_filename));
@@ -3897,8 +3897,8 @@ TEST_F(TaggerTest, TestOggOpusAudioFileCover) {
 
 TEST_F(TaggerTest, TestOggSpeexAudioFileCover) {
 
-  TemporaryResource r(u":/audio/strawberry.spx"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.spx"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   QImage original_image;
   EXPECT_TRUE(original_image.load(cover_filename));
@@ -3914,8 +3914,8 @@ TEST_F(TaggerTest, TestOggSpeexAudioFileCover) {
 
 TEST_F(TaggerTest, TestMP3AudioFileCover) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   QImage original_image;
   EXPECT_TRUE(original_image.load(cover_filename));
@@ -3931,8 +3931,8 @@ TEST_F(TaggerTest, TestMP3AudioFileCover) {
 
 TEST_F(TaggerTest, TestMP3AudioFileWithoutID3v2TagCover) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -3960,7 +3960,7 @@ TEST_F(TaggerTest, TestMP3AudioFileWithoutID3v2TagCover) {
 
 TEST_F(TaggerTest, TestMP3KeepsID3v2VersionWhenSaving) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   const auto id3v2_version = [&r]() {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -3969,7 +3969,7 @@ TEST_F(TaggerTest, TestMP3KeepsID3v2VersionWhenSaving) {
 
   // Convert the tag to ID3v2.3.
   Song song;
-  song.set_title(u"Strawberry"_s);
+  song.set_title(u"Speakerbox"_s);
   {
     TaggerReplyPtr reply = tagger_client_->WriteFileAsync(r.fileName(), song, SaveTagsOption::Tags, SaveTagCoverData(), TagID3v2Version::V3);
     QEventLoop loop;
@@ -3980,7 +3980,7 @@ TEST_F(TaggerTest, TestMP3KeepsID3v2VersionWhenSaving) {
   ASSERT_EQ(3, id3v2_version());
 
   // Saving without an explicit version keeps ID3v2.3.
-  song.set_artist(u"Strawberry Artist"_s);
+  song.set_artist(u"Speakerbox Artist"_s);
   EXPECT_TRUE(WriteSongToFile(song, r.fileName()).success());
   EXPECT_EQ(3, id3v2_version());
 
@@ -3997,10 +3997,10 @@ TEST_F(TaggerTest, TestMP3KeepsID3v2VersionWhenSaving) {
   }
   EXPECT_EQ(3, id3v2_version());
 
-  EXPECT_TRUE(SaveLyricsToFile(u"strawberry lyrics"_s, r.fileName()).success());
+  EXPECT_TRUE(SaveLyricsToFile(u"speakerbox lyrics"_s, r.fileName()).success());
   EXPECT_EQ(3, id3v2_version());
 
-  EXPECT_TRUE(WriteCoverToFile(r.fileName(), u":/pictures/strawberry.png"_s).success());
+  EXPECT_TRUE(WriteCoverToFile(r.fileName(), u":/pictures/speakerbox.png"_s).success());
   EXPECT_EQ(3, id3v2_version());
 
   // An explicit version is still used.
@@ -4017,8 +4017,8 @@ TEST_F(TaggerTest, TestMP3KeepsID3v2VersionWhenSaving) {
 
 TEST_F(TaggerTest, TestMP4AudioFileCover) {
 
-  TemporaryResource r(u":/audio/strawberry.mp4"_s);
-  const QString cover_filename = u":/pictures/strawberry.png"_s;
+  TemporaryResource r(u":/audio/speakerbox.mp4"_s);
+  const QString cover_filename = u":/pictures/speakerbox.png"_s;
 
   QImage original_image;
   EXPECT_TRUE(original_image.load(cover_filename));
@@ -4133,7 +4133,7 @@ TEST(TaggerGMETest, VGMNonASCIIStrings) {
 
 TEST_F(TaggerTest, TestExitWritesQueuedRequests) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   // Block the tagger thread, and queue the exit before the requests, so Exit() runs before the requests are processed, and has to write them itself.
   QSemaphore blocker;
@@ -4167,7 +4167,7 @@ TEST_F(TaggerTest, TestExitWritesQueuedRequests) {
 
 TEST_F(TaggerTest, TestAbortReadsKeepsWrites) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   // Block the tagger thread, so both requests are queued when the reads are aborted.
   QSemaphore blocker;
@@ -4240,7 +4240,7 @@ constexpr char kITunesNORM[] = " 0000044E 00000474 00002C9B 00002D9A 000071B7 00
 // Regression test: saving an empty comment removed all the comments frames, also the gapless and normalization info of iTunes.
 TEST_F(TaggerTest, TestMP3AudioFileSaveEmptyCommentKeepsITunesFrames) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4275,7 +4275,7 @@ TEST_F(TaggerTest, TestMP3AudioFileSaveEmptyCommentKeepsITunesFrames) {
 // Regression test: without a comment, the comment was read from the first comments frame, and saved to it, which was the normalization info of iTunes.
 TEST_F(TaggerTest, TestMP3AudioFileITunesFramesAreNotComment) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4305,7 +4305,7 @@ TEST_F(TaggerTest, TestMP3AudioFileITunesFramesAreNotComment) {
 // Regression test: when the first frame of iTunes was empty, TagLib saw no comment when copying the empty ID3v1 comment to the ID3v2 tag when saving, and removed all the comments frames.
 TEST_F(TaggerTest, TestMP3AudioFileSaveEmptyCommentKeepsITunesFramesAfterEmptyFrame) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4335,7 +4335,7 @@ TEST_F(TaggerTest, TestMP3AudioFileSaveEmptyCommentKeepsITunesFramesAfterEmptyFr
 TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseID3v1Comment) {
 
   for (const bool empty_itunes_norm : {false, true}) {
-    TemporaryResource r(u":/audio/strawberry.mp3"_s);
+    TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
     {
       TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4371,7 +4371,7 @@ TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseID3v1Comment) {
 // Regression test: a short ID3v1 comment which is the start of the data of a frame of iTunes was not used as the comment, only the data copied by TagLib, which is the first 28 characters, is not used.
 TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseShortID3v1Comment) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4390,7 +4390,7 @@ TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseShortID3v1Comment) {
 // Regression test: when the first frame of iTunes was empty, TagLib read the comment from the ID3v1 tag, which was used also when it was the data of another frame of iTunes copied by TagLib.
 TEST_F(TaggerTest, TestMP3AudioFileITunesDataInID3v1IsNotCommentAfterEmptyFrame) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4414,7 +4414,7 @@ TEST_F(TaggerTest, TestMP3AudioFileITunesDataInID3v1IsNotCommentAfterEmptyFrame)
 // Regression test: when the ID3v2 tag only had the comments frames of iTunes, the comment was read from the ID3v1 tag, not from the APE tag, which TagLib reads first.
 TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseAPEComment) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4440,7 +4440,7 @@ TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseAPEComment) {
 // Regression test: when the ID3v2 comment was empty and the ID3v1 comment was the data of a frame of iTunes, saving cleared the comment, which removed all the comments frames, also a comment with a description.
 TEST_F(TaggerTest, TestMP3AudioFileSaveKeepsCommentsFramesWithITunesDataInID3v1) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4472,7 +4472,7 @@ TEST_F(TaggerTest, TestMP3AudioFileSaveKeepsCommentsFramesWithITunesDataInID3v1)
 // Regression test: when the ID3v2 tag of a WAV file only had the comments frames of iTunes, the comment was not read from the INFO tag, which TagLib reads after the ID3v2 tag, and saving other tags removed it.
 TEST_F(TaggerTest, TestWAVAudioFileITunesFramesUseInfoComment) {
 
-  TemporaryResource r(u":/audio/strawberry.wav"_s);
+  TemporaryResource r(u":/audio/speakerbox.wav"_s);
 
   {
     TagLib::RIFF::WAV::File file(TagLibFileName(r.fileName()).data());
@@ -4500,7 +4500,7 @@ TEST_F(TaggerTest, TestWAVAudioFileITunesFramesUseInfoComment) {
 // Regression test: when the first frame of iTunes was empty, TagLib read the comment from the ID3v1 tag, which was used instead of the comment in another comments frame of the ID3v2 tag, and saved to that frame.
 TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseID3v2CommentAfterEmptyFrame) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4529,7 +4529,7 @@ TEST_F(TaggerTest, TestMP3AudioFileITunesFramesUseID3v2CommentAfterEmptyFrame) {
 // The track and disc totals are not stored in the song, saving the tags keeps them.
 TEST_F(TaggerTest, TestMP3AudioFileSaveKeepsTrackAndDiscTotals) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   {
     TagLib::MPEG::File file(TagLibFileName(r.fileName()).data());
@@ -4570,7 +4570,7 @@ TEST_F(TaggerTest, TestMP3AudioFileSaveKeepsTrackAndDiscTotals) {
 
 TEST_F(TaggerTest, TestFLACAudioFileSaveKeepsTrackAndDiscTotals) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   {
     TagLib::FLAC::File file(TagLibFileName(r.fileName()).data());
@@ -4602,7 +4602,7 @@ TEST_F(TaggerTest, TestFLACAudioFileSaveKeepsTrackAndDiscTotals) {
 
 TEST_F(TaggerTest, TestWavPackAudioFileSaveKeepsTrackAndDiscTotals) {
 
-  TemporaryResource r(u":/audio/strawberry.wv"_s);
+  TemporaryResource r(u":/audio/speakerbox.wv"_s);
 
   {
     TagLib::WavPack::File file(TagLibFileName(r.fileName()).data());
@@ -4634,7 +4634,7 @@ TEST_F(TaggerTest, TestWavPackAudioFileSaveKeepsTrackAndDiscTotals) {
 
 TEST_F(TaggerTest, TestM4AAudioFileSaveKeepsTrackAndDiscTotals) {
 
-  TemporaryResource r(u":/audio/strawberry.m4a"_s);
+  TemporaryResource r(u":/audio/speakerbox.m4a"_s);
 
   {
     TagLib::MP4::File file(TagLibFileName(r.fileName()).data());
@@ -4668,7 +4668,7 @@ TEST_F(TaggerTest, TestM4AAudioFileSaveKeepsTrackAndDiscTotals) {
 
 TEST_F(TaggerTest, TestRequestsAfterExit) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
 
   QEventLoop loop;
   QObject::connect(tagger_client_, &TaggerClient::ExitFinished, &loop, &QEventLoop::quit);
@@ -4693,7 +4693,7 @@ TEST_F(TaggerTest, TestRequestsAfterExit) {
 // Updating a file reads the tags from the file, and writes only the changed tags.
 TEST_F(TaggerTest, TestUpdateFile) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
   Song song;
   song.set_title(u"Title"_s);
   song.set_artist(u"Artist"_s);
@@ -4732,7 +4732,7 @@ TEST_F(TaggerTest, TestUpdateFile) {
 
 // Adds a cover in the old base64 encoded COVERART field, TagLib reads it as a picture of the Vorbis comment.
 void AddLegacyCoverArt(TagLib::Ogg::XiphComment *vorbis_comment) {
-  QFile cover_file(u":/pictures/strawberry.png"_s);
+  QFile cover_file(u":/pictures/speakerbox.png"_s);
   ASSERT_TRUE(cover_file.open(QIODevice::ReadOnly));
   const QByteArray cover_data = cover_file.readAll().toBase64();
   vorbis_comment->addField("COVERART", TagLib::String(cover_data.constData()), true);
@@ -4742,7 +4742,7 @@ void AddLegacyCoverArt(TagLib::Ogg::XiphComment *vorbis_comment) {
 // Regression test: removing the cover left the COVERARTMIME field of the cover in the old COVERART field.
 TEST_F(TaggerTest, TestOggLegacyCoverArtRemoved) {
 
-  TemporaryResource r(u":/audio/strawberry.ogg"_s);
+  TemporaryResource r(u":/audio/speakerbox.ogg"_s);
   {
     TagLib::Ogg::Vorbis::File file(TagLibFileName(r.fileName()).data());
     ASSERT_TRUE(file.isValid());
@@ -4766,7 +4766,7 @@ TEST_F(TaggerTest, TestOggLegacyCoverArtRemoved) {
 // Regression test: the covers in the Vorbis comment of a FLAC file, like the cover in the old COVERART field, were not removed when the cover was removed or replaced, and other players show them.
 TEST_F(TaggerTest, TestFLACVorbisCommentCoverRemoved) {
 
-  TemporaryResource r(u":/audio/strawberry.flac"_s);
+  TemporaryResource r(u":/audio/speakerbox.flac"_s);
   {
     TagLib::FLAC::File file(TagLibFileName(r.fileName()).data());
     ASSERT_TRUE(file.isValid());
@@ -4781,7 +4781,7 @@ TEST_F(TaggerTest, TestFLACVorbisCommentCoverRemoved) {
   }
 
   // Replacing the cover saves it as a picture of the FLAC file, the old cover is removed.
-  EXPECT_TRUE(WriteCoverToFile(r.fileName(), u":/pictures/strawberry.png"_s).success());
+  EXPECT_TRUE(WriteCoverToFile(r.fileName(), u":/pictures/speakerbox.png"_s).success());
   {
     TagLib::FLAC::File file(TagLibFileName(r.fileName()).data());
     ASSERT_TRUE(file.isValid());
@@ -4820,11 +4820,11 @@ void CheckKeepsID3v2Version(TaggerClient *tagger_client, const QString &filename
   };
 
   Song song;
-  song.set_title(u"Strawberry"_s);
+  song.set_title(u"Speakerbox"_s);
   ASSERT_TRUE(write_file(song, TagID3v2Version::V3));
   ASSERT_EQ(3, id3v2_version());
 
-  song.set_artist(u"Strawberry Artist"_s);
+  song.set_artist(u"Speakerbox Artist"_s);
   EXPECT_TRUE(write_file(song, TagID3v2Version::Default));
   EXPECT_EQ(3, id3v2_version());
 

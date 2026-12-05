@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -134,7 +134,7 @@ class TestCredentialsManager : public CredentialsManager {
  public:
   // The availability is checked when a backend is created, like a keyring daemon which is started later.
   void SetUnavailableBackendTypes(const QList<BackendType> &unavailable_backend_types) { unavailable_backend_types_ = unavailable_backend_types; }
-  // Like a backend which Strawberry is not built with.
+  // Like a backend which Speakerbox is not built with.
   void SetUnsupportedBackendTypes(const QList<BackendType> &unsupported_backend_types) { unsupported_backend_types_ = unsupported_backend_types; }
   // Like a backend which can't read the passwords, for example a settings file which can't be read.
   void SetReadFailingBackendTypes(const QList<BackendType> &read_failing_backend_types) { read_failing_backend_types_ = read_failing_backend_types; }
@@ -169,7 +169,7 @@ class CredentialsManagerTest : public ::testing::Test {
   void SetUp() override {
     // Settings without an organization name always have an access error, which makes remembering the backend before moving a password from the settings file fail.
     organization_name_ = QCoreApplication::organizationName();
-    QCoreApplication::setOrganizationName(u"Strawberry"_s);
+    QCoreApplication::setOrganizationName(u"Speakerbox"_s);
     Settings s;
     s.remove(QLatin1String(CredentialsManager::kSettingsGroup));
   }
@@ -280,7 +280,7 @@ TEST_F(CredentialsManagerTest, DeleteFailsWhileRememberedBackendUnavailable) {
 
 }
 
-// A remembered backend which is not supported, for example when Strawberry was built without it, is kept like an unavailable backend, since the passwords are stored there.
+// A remembered backend which is not supported, for example when Speakerbox was built without it, is kept like an unavailable backend, since the passwords are stored there.
 TEST_F(CredentialsManagerTest, UnsupportedRememberedBackendKept) {
 
   SetSettingsValue(CredentialsManager::kAutoBackend, u"kwallet"_s);
@@ -661,7 +661,7 @@ TEST_F(CredentialsManagerTest, SelectingAutoAfterSettingsKeepsRememberedBackend)
 
 }
 
-// The remembered backend is used when it's available later, like a keyring daemon which is started after Strawberry.
+// The remembered backend is used when it's available later, like a keyring daemon which is started after Speakerbox.
 TEST_F(CredentialsManagerTest, RememberedBackendUsedWhenAvailableLater) {
 
   SetSettingsValue(CredentialsManager::kAutoBackend, u"kwallet"_s);
@@ -769,7 +769,7 @@ TEST_F(CredentialsManagerTest, PasswordMovedFromSettingsToSecureBackend) {
 
 }
 
-// The backend a password is moved to is remembered before the password is deleted from the settings file, so the password is found on the next start, also when Strawberry exits before the request is finished.
+// The backend a password is moved to is remembered before the password is deleted from the settings file, so the password is found on the next start, also when Speakerbox exits before the request is finished.
 TEST_F(CredentialsManagerTest, BackendRememberedBeforePasswordDeletedFromSettingsWhenMoving) {
 
   stores_[BackendType::Settings].insert(u"subsonic"_s, u"secret"_s);
@@ -1059,7 +1059,7 @@ TEST_F(CredentialsManagerTest, SaveFailsWhenBackendCannotBeRemembered) {
 
 }
 
-// The backend which stores a saved password is remembered before the old password is deleted from the settings file, so the password is found on the next start, also when Strawberry exits before the request is finished.
+// The backend which stores a saved password is remembered before the old password is deleted from the settings file, so the password is found on the next start, also when Speakerbox exits before the request is finished.
 TEST_F(CredentialsManagerTest, BackendRememberedBeforeOldPasswordDeletedFromSettingsWhenSaving) {
 
   stores_[BackendType::Settings].insert(u"subsonic"_s, u"old"_s);

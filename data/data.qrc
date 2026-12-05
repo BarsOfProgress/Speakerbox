@@ -24,13 +24,13 @@
         <file>schema/schema-30.sql</file>
         <file>schema/schema-31.sql</file>
         <file>schema/device-schema.sql</file>
-        <file>style/strawberry.css</file>
+        <file>style/speakerbox.css</file>
         <file>style/smartplaylistsearchterm.css</file>
         <file>html/oauthsuccess.html</file>
-        <file>pictures/strawberry.png</file>
-        <file>pictures/strawberry-grey.png</file>
-        <file>pictures/strawberry-faded.png</file>
-        <file>pictures/strawbs.png</file>
+        <file>pictures/speakerbox.png</file>
+        <file>pictures/speakerbox-grey.png</file>
+        <file>pictures/speakerbox-faded.png</file>
+        <file>pictures/grille.png</file>
         <file>pictures/nomusic.png</file>
         <file>pictures/cdcase.png</file>
         <file>pictures/musicbrainz.png</file>
@@ -55,7 +55,6 @@
         <file>pictures/star-off.png</file>
         <file>mood/sample.mood</file>
         <file>text/ghosts.txt</file>
-        <file>pictures/sidebar-background.png</file>
         <file>style/dynamicplaylistcontrols.css</file>
     </qresource>
 </RCC>

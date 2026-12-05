@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2019-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -260,7 +260,7 @@ void OSDPretty::InitLayerShell() {
   // Show the OSD above other windows without taking the keyboard focus, and without reserving space on the screen.
   // An exclusive zone of -1 places the OSD relative to the whole screen and not next to panels, so the margins are in the same coordinates as the screen geometry, which PopupGeometry() returns.
   // Qt doesn't know the space panels reserve on Wayland, so with an exclusive zone of 0 the compositor would place the OSD next to them, off by their size from the calculated position.
-  layer_shell_window_->setScope(u"strawberry-osd"_s);
+  layer_shell_window_->setScope(u"speakerbox-osd"_s);
   layer_shell_window_->setLayer(LayerShellQt::Window::LayerOverlay);
   layer_shell_window_->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
   layer_shell_window_->setExclusiveZone(-1);

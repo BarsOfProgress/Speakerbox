@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -127,7 +127,7 @@ class SongEditorTest : public ::testing::Test {
   // Copies the test MP3 file to the directory, and reads it.
   Song CreateSong(const QTemporaryDir &temp_dir, const QString &name = u"song.mp3"_s) const {
     const QString filename = temp_dir.filePath(name);
-    if (!QFile::copy(u":/audio/strawberry.mp3"_s, filename)) return Song();
+    if (!QFile::copy(u":/audio/speakerbox.mp3"_s, filename)) return Song();
     QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser);
     Song song(Song::Source::LocalFile);
     if (!tagger_client_->ReadFileBlocking(filename, &song).success()) return Song();
@@ -178,7 +178,7 @@ TEST_F(SongEditorTest, SavesOnlyLyricsToTags) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -793,7 +793,7 @@ TEST_F(SongEditorTest, LyricsEditorRevertsLyricsNotWrittenToTags) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"song.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -837,7 +837,7 @@ TEST_F(SongEditorTest, DeletingWhileLoadingStopsLoading) {
   SongList songs;
   for (int i = 0; i < 2000; ++i) {
     const QString filename = temp_dir.filePath(QStringLiteral("%1.mp3").arg(i));
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
     ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   }
   QElapsedTimer timer_read;

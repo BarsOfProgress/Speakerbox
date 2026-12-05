@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2018-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -105,9 +105,9 @@ const QDBusArgument &operator>>(const QDBusArgument &arg, MaybePlaylist &playlis
 
 namespace {
 constexpr char kMprisObjectPath[] = "/org/mpris/MediaPlayer2";
-constexpr char kServiceName[] = "org.mpris.MediaPlayer2.strawberry";
+constexpr char kServiceName[] = "org.mpris.MediaPlayer2.speakerbox";
 constexpr char kFreedesktopPath[] = "org.freedesktop.DBus.Properties";
-constexpr char kTrackPrefix[] = "/org/strawberrymusicplayer/strawberry/Track/";
+constexpr char kTrackPrefix[] = "/io/github/speakerboxplayer/speakerbox/Track/";
 constexpr char kNoTrack[] = "/org/mpris/MediaPlayer2/TrackList/NoTrack";
 constexpr int kTracksSubsetCount = 20;
 }  // namespace
@@ -861,7 +861,7 @@ quint32 Mpris2::PlaylistCount() const {
 QStringList Mpris2::Orderings() const { return QStringList() << u"UserDefined"_s << u"Alphabetical"_s; }
 
 QDBusObjectPath Mpris2::MakePlaylistPath(const int id) const {
-  return QDBusObjectPath(QStringLiteral("/org/strawberrymusicplayer/strawberry/PlaylistId/%1").arg(id));
+  return QDBusObjectPath(QStringLiteral("/io/github/speakerboxplayer/speakerbox/PlaylistId/%1").arg(id));
 }
 
 MaybePlaylist Mpris2::ActivePlaylist() const {

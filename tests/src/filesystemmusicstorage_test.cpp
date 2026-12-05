@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -791,7 +791,7 @@ TEST_F(FilesystemMusicStorageTest, MoveKeepsDirectoryOutsideOriginalRootLinkedFr
 // A song moved to another filesystem is copied, then the original is removed.
 TEST_F(FilesystemMusicStorageTest, MoveToOtherFilesystem) {
 
-  QTemporaryDir other_temp_dir(u"/dev/shm/strawberry_test-XXXXXX"_s);
+  QTemporaryDir other_temp_dir(u"/dev/shm/speakerbox_test-XXXXXX"_s);
   if (!other_temp_dir.isValid() || QStorageInfo(other_temp_dir.path()).rootPath() == QStorageInfo(root_path_).rootPath()) {
     GTEST_SKIP() << "No other filesystem for the source.";
   }
@@ -825,7 +825,7 @@ TEST_F(FilesystemMusicStorageTest, MoveToOtherFilesystem) {
 // A link on the same filesystem as the destination is renamed, also when the file it links to is on another filesystem, it's not replaced with a copy of the file.
 TEST_F(FilesystemMusicStorageTest, MoveLinkToFileOnOtherFilesystem) {
 
-  QTemporaryDir other_temp_dir(u"/dev/shm/strawberry_test-XXXXXX"_s);
+  QTemporaryDir other_temp_dir(u"/dev/shm/speakerbox_test-XXXXXX"_s);
   if (!other_temp_dir.isValid() || QStorageInfo(other_temp_dir.path()).rootPath() == QStorageInfo(root_path_).rootPath()) {
     GTEST_SKIP() << "No other filesystem for the linked file.";
   }
@@ -1221,10 +1221,10 @@ TEST_F(FilesystemMusicStorageHardLinkWithOtherCaseTest, CopyWithOverwriteReplace
 
 // The tests of case-insensitive filesystems run in a case-insensitive directory given by this environment variable.
 // FilesystemMusicStorageTest.CaseInsensitiveFilesystem runs them on a case-insensitive tmpfs, mounted in a user and mount namespace, so it doesn't need root.
-constexpr char kCaseInsensitiveDirEnv[] = "STRAWBERRY_TEST_CASE_INSENSITIVE_DIR";
+constexpr char kCaseInsensitiveDirEnv[] = "SPEAKERBOX_TEST_CASE_INSENSITIVE_DIR";
 #ifdef Q_OS_LINUX
 // Printed by the script which sets up the case-insensitive filesystem, before it runs the tests.
-constexpr char kCaseInsensitiveSetupMarker[] = "STRAWBERRY_TEST_CASE_INSENSITIVE_SETUP_COMPLETE";
+constexpr char kCaseInsensitiveSetupMarker[] = "SPEAKERBOX_TEST_CASE_INSENSITIVE_SETUP_COMPLETE";
 #endif
 
 class FilesystemMusicStorageCaseInsensitiveTest : public FilesystemMusicStorageTest {
@@ -1235,7 +1235,7 @@ class FilesystemMusicStorageCaseInsensitiveTest : public FilesystemMusicStorageT
       GTEST_SKIP() << "Runs on a case-insensitive filesystem from FilesystemMusicStorageTest.CaseInsensitiveFilesystem.";
     }
     // The files are created in a directory of their own, which is removed afterwards, so nothing else in the directory is changed.
-    case_insensitive_temp_dir_ = std::make_unique<QTemporaryDir>(case_insensitive_path + u"/strawberry_test-XXXXXX"_s);
+    case_insensitive_temp_dir_ = std::make_unique<QTemporaryDir>(case_insensitive_path + u"/speakerbox_test-XXXXXX"_s);
     ASSERT_TRUE(case_insensitive_temp_dir_->isValid());
     root_path_ = case_insensitive_temp_dir_->path();
     ASSERT_TRUE(QDir().mkpath(root_path_ + u"/the artist/the album"_s));

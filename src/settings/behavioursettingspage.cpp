@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2019-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -66,7 +66,7 @@ BehaviourSettingsPage::BehaviourSettingsPage(SettingsDialog *dialog, QWidget *pa
       credentials_backend_index_(0) {
 
   ui_->setupUi(this);
-  setWindowIcon(IconLoader::Load(u"strawberry"_s, true, 0, 32));
+  setWindowIcon(IconLoader::Load(u"speakerbox"_s, true, 0, 32));
 
   QObject::connect(ui_->checkbox_showtrayicon, &QCheckBox::toggled, this, &BehaviourSettingsPage::ShowTrayIconToggled);
 
@@ -96,12 +96,12 @@ BehaviourSettingsPage::BehaviourSettingsPage(SettingsDialog *dialog, QWidget *pa
   if (dir2.exists()) {
     codes << dir2.entryList(QStringList() << u"*.qm"_s);
   }
-  static const QRegularExpression lang_re(u"^strawberry_(.*).qm$"_s);
+  static const QRegularExpression lang_re(u"^speakerbox_(.*).qm$"_s);
   for (const QString &filename : std::as_const(codes)) {
 
     QRegularExpressionMatch re_match = lang_re.match(filename);
 
-    // The regex captures the "ru" from "strawberry_ru.qm"
+    // The regex captures the "ru" from "speakerbox_ru.qm"
     if (!re_match.hasMatch()) continue;
 
     QString code = re_match.captured(1);

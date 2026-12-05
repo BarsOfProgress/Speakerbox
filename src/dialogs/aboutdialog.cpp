@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2013-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -42,12 +42,12 @@ AboutDialog::AboutDialog(QWidget *parent) : QDialog(parent), ui_{} {
 
   ui_.setupUi(this);
   setWindowFlags(windowFlags()|Qt::WindowStaysOnTopHint);
-  setWindowTitle(tr("About Strawberry"));
+  setWindowTitle(tr("About Speakerbox"));
 
-  strawberry_authors_ \
+  speakerbox_authors_ \
            << Person(u"Jonas Kvinge"_s);
 
-  strawberry_contributors_ \
+  speakerbox_contributors_ \
            << Person(u"Gavin D. Howard"_s)
            << Person(u"Martin Delille"_s)
            << Person(u"Roman Lebedev"_s)
@@ -131,7 +131,7 @@ AboutDialog::AboutDialog(QWidget *parent) : QDialog(parent), ui_{} {
            << Person(u"Valeriy Malov"_s)
            << Person(u"Nick Lanham"_s);
 
-  strawberry_thanks_ \
+  speakerbox_thanks_ \
            << Person(u"Mark Kretschmann"_s)
            << Person(u"Max Howell"_s)
            << Person(u"Artur Rona"_s)
@@ -162,27 +162,17 @@ QString AboutDialog::MainHtml() const {
   ret += "</p>"_L1;
 
   ret += "<p>"_L1;
-  ret += tr("Strawberry is a music player and music collection organizer.");
+  ret += tr("Speakerbox is a music player and music collection organizer.");
   ret += "<br />"_L1;
-  ret += tr("It is a fork of Clementine released in 2018 aimed at music collectors and audiophiles.");
+  ret += tr("Designed for music collectors and audiophiles.");
   ret += "</p>"_L1;
 
   ret += "<p>"_L1;
-  ret += tr("Strawberry is free software released under GPL. The source code is available on %1").arg(QStringLiteral("<a style=\"color:%1;\" href=\"https://github.com/strawberrymusicplayer/strawberry\">GitHub</a>.").arg(palette().text().color().name()));
+  ret += tr("Speakerbox is free software released under the GPL.");
   ret += "<br />"_L1;
   ret += tr("You should have received a copy of the GNU General Public License along with this program.  If not, see %1").arg(QStringLiteral("<a style=\"color:%1;\" href=\"http://www.gnu.org/licenses/\">http://www.gnu.org/licenses/</a>").arg(palette().text().color().name()));
   ret += "</p>"_L1;
 
-  ret += "<p>"_L1;
-  ret += tr("If you like Strawberry and can make use of it, consider sponsoring or donating.");
-  ret += "<br />"_L1;
-  ret += tr("You can sponsor the author on %1 or %2. You can also make a one-time payment through %3.").arg(
-    QStringLiteral("<a style=\"color:%1;\" href=\"https://www.patreon.com/jonaskvinge\">Patreon</a>").arg(palette().text().color().name()),
-    QStringLiteral("<a style=\"color:%1;\" href=\"https://github.com/sponsors/jonaski\">GitHub</a>").arg(palette().text().color().name()),
-    QStringLiteral("<a style=\"color:%1;\" href=\"https://paypal.me/jonaskvinge\">paypal.me/jonaskvinge</a>").arg(palette().text().color().name())
-  );
-
-  ret += "</p>"_L1;
 
   return ret;
 
@@ -196,7 +186,7 @@ QString AboutDialog::ContributorsHtml() const {
   ret += "<b>"_L1;
   ret += tr("Author and maintainer");
   ret += "</b>"_L1;
-  for (const Person &person : strawberry_authors_) {
+  for (const Person &person : speakerbox_authors_) {
     ret += "<br />"_L1 + PersonToHtml(person);
   }
   ret += "</p>"_L1;
@@ -205,7 +195,7 @@ QString AboutDialog::ContributorsHtml() const {
   ret += "<b>"_L1;
   ret += tr("Contributors");
   ret += "</b>"_L1;
-  for (const Person &person : strawberry_contributors_) {
+  for (const Person &person : speakerbox_contributors_) {
     ret += "<br />"_L1 + PersonToHtml(person);
   }
   ret += "</p>"_L1;
@@ -232,7 +222,7 @@ QString AboutDialog::ContributorsHtml() const {
   ret += "<b>"_L1;
   ret += tr("Thanks to");
   ret += "</b>"_L1;
-  for (const Person &person : strawberry_thanks_) {
+  for (const Person &person : speakerbox_thanks_) {
     ret += "<br />"_L1 + PersonToHtml(person);
   }
   ret += "</p>"_L1;

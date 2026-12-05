@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -74,7 +74,7 @@ class CueParserTest : public ::testing::Test {
 // Regression test: a REM comment without a value in the header must not end the header, the album metadata after it used to be lost.
 TEST_F(CueParserTest, RemWithoutValueKeepsHeader) {
 
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
   const QFileInfo audio_info(audio.fileName());
 
@@ -108,8 +108,8 @@ TEST_F(CueParserTest, RemWithoutValueKeepsHeader) {
 // A CUE sheet with several FILE sections returns the songs of each media file separately, so the collection watcher only adds the songs of the media file it's scanning.
 TEST_F(CueParserTest, LoadByFileGroupsSongsByMediaFile) {
 
-  TemporaryResource audio1(u":/audio/strawberry.mp3"_s);
-  TemporaryResource audio2(u":/audio/strawberry.flac"_s);
+  TemporaryResource audio1(u":/audio/speakerbox.mp3"_s);
+  TemporaryResource audio2(u":/audio/speakerbox.flac"_s);
   ASSERT_TRUE(QFile::exists(audio1.fileName()));
   ASSERT_TRUE(QFile::exists(audio2.fileName()));
   const QFileInfo audio1_info(audio1.fileName());
@@ -154,9 +154,9 @@ TEST_F(CueParserTest, LoadByFileGroupsSongsByMediaFile) {
 // Regression test: when the gaps are appended to the previous track, as EAC writes them for one file per track, the TRACK line and the pregap with INDEX 00 are in the previous file, so the track was only the pregap at the end of the previous file.
 TEST_F(CueParserTest, TrackWithPregapInPreviousFile) {
 
-  TemporaryResource audio1(u":/audio/strawberry.flac"_s);
-  TemporaryResource audio2(u":/audio/strawberry.flac"_s);
-  TemporaryResource audio3(u":/audio/strawberry.flac"_s);
+  TemporaryResource audio1(u":/audio/speakerbox.flac"_s);
+  TemporaryResource audio2(u":/audio/speakerbox.flac"_s);
+  TemporaryResource audio3(u":/audio/speakerbox.flac"_s);
   const QFileInfo audio1_info(audio1.fileName());
   const QFileInfo audio2_info(audio2.fileName());
   const QFileInfo audio3_info(audio3.fileName());
@@ -222,8 +222,8 @@ TEST_F(CueParserTest, TrackWithPregapInPreviousFile) {
 // Regression test: a track with only INDEX 00, followed by the FILE and TRACK of the next track, was dropped, since its index was taken as a pregap in the next file.
 TEST_F(CueParserTest, TrackWithOnlyIndex00BeforeNextFile) {
 
-  TemporaryResource audio1(u":/audio/strawberry.flac"_s);
-  TemporaryResource audio2(u":/audio/strawberry.flac"_s);
+  TemporaryResource audio1(u":/audio/speakerbox.flac"_s);
+  TemporaryResource audio2(u":/audio/speakerbox.flac"_s);
   const QFileInfo audio1_info(audio1.fileName());
   const QFileInfo audio2_info(audio2.fileName());
   ASSERT_TRUE(audio1_info.exists());
@@ -260,7 +260,7 @@ TEST_F(CueParserTest, TrackWithOnlyIndex00BeforeNextFile) {
 // An INDEX without a position after the FILE line is ignored, like other INDEX lines without a position, so the track stays in its own file.
 TEST_F(CueParserTest, IndexWithoutPositionAfterFileIsIgnored) {
 
-  TemporaryResource audio(u":/audio/strawberry.flac"_s);
+  TemporaryResource audio(u":/audio/speakerbox.flac"_s);
   const QFileInfo audio_info(audio.fileName());
   ASSERT_TRUE(audio_info.exists());
 
@@ -286,7 +286,7 @@ TEST_F(CueParserTest, IndexWithoutPositionAfterFileIsIgnored) {
 // A track with the pregap in the previous file which is a data file is still loaded, the data file is only the previous file.
 TEST_F(CueParserTest, TrackWithPregapInPreviousDataFile) {
 
-  TemporaryResource audio(u":/audio/strawberry.flac"_s);
+  TemporaryResource audio(u":/audio/speakerbox.flac"_s);
   const QFileInfo audio_info(audio.fileName());
   ASSERT_TRUE(audio_info.exists());
 
@@ -469,7 +469,7 @@ TEST_F(CueParserTest, MediaFiles) {
 // Regression test: tracks of a media file that doesn't exist used to be returned as valid songs without a URL.
 TEST_F(CueParserTest, TracksWithMissingMediaFileAreSkipped) {
 
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
   const QFileInfo audio_info(audio.fileName());
 
@@ -499,7 +499,7 @@ TEST_F(CueParserTest, TracksWithMissingMediaFileAreSkipped) {
 // Regression test: a track before any FILE line has no media file, it used to be returned as a valid song without a URL.
 TEST_F(CueParserTest, TrackWithoutFileIsSkipped) {
 
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
   const QFileInfo audio_info(audio.fileName());
 
@@ -522,7 +522,7 @@ TEST_F(CueParserTest, TrackWithoutFileIsSkipped) {
 // Regression test: a FILE line without tracks after the last track, followed by another line, like an empty line or a comment, used to drop all the tracks.
 TEST_F(CueParserTest, TrailingFileWithoutTracksKeepsTracks) {
 
-  TemporaryResource audio(u":/audio/strawberry.flac"_s);
+  TemporaryResource audio(u":/audio/speakerbox.flac"_s);
   const QFileInfo audio_info(audio.fileName());
   ASSERT_TRUE(audio_info.exists());
   CueParser parser = MakeParser();

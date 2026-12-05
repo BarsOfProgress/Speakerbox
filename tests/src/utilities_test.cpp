@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2019-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -57,7 +57,7 @@ using namespace Qt::Literals::StringLiterals;
 
 namespace {
 
-constexpr char kTestEnvironmentVariable[] = "STRAWBERRY_UTILITIES_TEST";
+constexpr char kTestEnvironmentVariable[] = "SPEAKERBOX_UTILITIES_TEST";
 
 }  // namespace
 
@@ -234,8 +234,8 @@ TEST(UtilitiesTest, FiddleFileExtension) {
 
 TEST(UtilitiesTest, SetEnvGetEnv) {
 
-  QString var = u"STRAWBERRY_UNIT_TEST_"_s + Utilities::GetRandomStringWithCharsAndNumbers(20);
-  QString value = u"STRAWBERRY_UNIT_TEST_"_s + Utilities::GetRandomStringWithCharsAndNumbers(20);
+  QString var = u"SPEAKERBOX_UNIT_TEST_"_s + Utilities::GetRandomStringWithCharsAndNumbers(20);
+  QString value = u"SPEAKERBOX_UNIT_TEST_"_s + Utilities::GetRandomStringWithCharsAndNumbers(20);
 
   Utilities::SetEnv(var.toUtf8().constData(), value);
   ASSERT_EQ(Utilities::GetEnv(var), value);
@@ -434,7 +434,7 @@ TEST(UtilitiesTest, RedactUrls) {
   EXPECT_EQ(Utilities::RedactUrls(u"First http://a.example.com/x?t=1 and second https://user:pw@b.example.com/y"_s), u"First http://a.example.com/x and second https://b.example.com/y"_s);
   EXPECT_EQ(Utilities::RedactUrls(u"No URL here."_s), u"No URL here."_s);
   // Subsonic and Qobuz send the credentials in the query, and QNetworkReply::errorString() includes the URL for HTTP errors.
-  EXPECT_EQ(Utilities::RedactUrls(u"Error transferring https://example.com/rest/getCoverArt?u=user&p=enc:736563726574&v=1.13.0&c=Strawberry&f=json&id=al-1 - server replied: Not Found"_s), u"Error transferring https://example.com/rest/getCoverArt - server replied: Not Found"_s);
+  EXPECT_EQ(Utilities::RedactUrls(u"Error transferring https://example.com/rest/getCoverArt?u=user&p=enc:736563726574&v=1.13.0&c=Speakerbox&f=json&id=al-1 - server replied: Not Found"_s), u"Error transferring https://example.com/rest/getCoverArt - server replied: Not Found"_s);
   EXPECT_EQ(Utilities::RedactUrls(u"Error transferring https://example.com/rest/ping?u=user&t=26719a1196d2a940705a59634eb18eab&s=c19b2d - server replied: Unauthorized"_s), u"Error transferring https://example.com/rest/ping - server replied: Unauthorized"_s);
 
 }
@@ -476,7 +476,7 @@ TEST(UtilitiesTest, ParseLRC) {
   }
 
   { // Metadata and blank lines are skipped, multiple timestamps are expanded and sorted, fraction widths
-    const std::optional<Utilities::LRCLines> lrc_lines = Utilities::ParseLRC(u"[ar:strawberry artist]\r\n[00:01.00]Line one\r\n\n[00:02.50][00:10.25]Chorus\n[00:03.123]Precise\n[00:04.5]Tenths\n[00:05]No fraction"_s);
+    const std::optional<Utilities::LRCLines> lrc_lines = Utilities::ParseLRC(u"[ar:speakerbox artist]\r\n[00:01.00]Line one\r\n\n[00:02.50][00:10.25]Chorus\n[00:03.123]Precise\n[00:04.5]Tenths\n[00:05]No fraction"_s);
     ASSERT_TRUE(lrc_lines.has_value());
     ASSERT_EQ(lrc_lines->count(), 6);
     ASSERT_EQ(lrc_lines->at(0).time, 1000U);
@@ -531,7 +531,7 @@ TEST(UtilitiesTest, ParseLRC) {
   { // Invalid
     ASSERT_FALSE(Utilities::ParseLRC(u"[00:01.00]Line one\nLine without timestamp"_s).has_value());
     ASSERT_FALSE(Utilities::ParseLRC(u"Just plain lyrics"_s).has_value());
-    ASSERT_FALSE(Utilities::ParseLRC(u"[ar:strawberry artist]"_s).has_value());
+    ASSERT_FALSE(Utilities::ParseLRC(u"[ar:speakerbox artist]"_s).has_value());
     ASSERT_FALSE(Utilities::ParseLRC(u"[00:75.00]Invalid seconds"_s).has_value());
     ASSERT_FALSE(Utilities::ParseLRC(u"[99999999:00.00]Too large"_s).has_value());
     ASSERT_FALSE(Utilities::ParseLRC(u"[offset:abc]\n[00:01.00]Invalid offset"_s).has_value());
@@ -551,26 +551,26 @@ TEST(UtilitiesTest, LRCFilename) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
 
-  const QString media_filename = temp_dir.filePath(u"strawberry.song.flac"_s);
+  const QString media_filename = temp_dir.filePath(u"speakerbox.song.flac"_s);
 
   // Without an existing LRC file, the name is the media filename with the extension replaced.
-  EXPECT_EQ(temp_dir.filePath(u"strawberry.song.lrc"_s), Utilities::LRCFilename(media_filename));
+  EXPECT_EQ(temp_dir.filePath(u"speakerbox.song.lrc"_s), Utilities::LRCFilename(media_filename));
 
   // LRC files for other media files are not used.
   {
-    QFile other_file(temp_dir.filePath(u"strawberry.lrc"_s));
+    QFile other_file(temp_dir.filePath(u"speakerbox.lrc"_s));
     ASSERT_TRUE(other_file.open(QIODevice::WriteOnly));
     other_file.close();
   }
-  EXPECT_EQ(temp_dir.filePath(u"strawberry.song.lrc"_s), Utilities::LRCFilename(media_filename));
+  EXPECT_EQ(temp_dir.filePath(u"speakerbox.song.lrc"_s), Utilities::LRCFilename(media_filename));
 
   // An existing LRC file with the extension in any case is reused, so a second LRC file is not created next to it.
   {
-    QFile lrc_file(temp_dir.filePath(u"strawberry.song.LrC"_s));
+    QFile lrc_file(temp_dir.filePath(u"speakerbox.song.LrC"_s));
     ASSERT_TRUE(lrc_file.open(QIODevice::WriteOnly));
     lrc_file.close();
   }
-  EXPECT_EQ(temp_dir.filePath(u"strawberry.song.LrC"_s), Utilities::LRCFilename(media_filename));
+  EXPECT_EQ(temp_dir.filePath(u"speakerbox.song.LrC"_s), Utilities::LRCFilename(media_filename));
 
 }
 

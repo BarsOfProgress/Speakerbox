@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Strawberry is a music player and music collection organizer, forked from Clementine in 2018. C++17, Qt 6 (6.4+), GStreamer audio backend. Runs on Linux, *BSD, macOS, and Windows.
+Speakerbox is a music player and music collection organizer, forked from Clementine in 2018. C++17, Qt 6 (6.4+), GStreamer audio backend. Runs on Linux, *BSD, macOS, and Windows.
 
 ## Build & Test
 
@@ -26,7 +26,7 @@ Tests are built only when GTest, GMock, and Qt6 Test are found (`tests/` is adde
 ```bash
 cmake --build build --target build_tests        # build all test binaries
 cd build && ctest -V                            # run all tests
-cmake --build build --target run_strawberry_tests   # build + run via ctest
+cmake --build build --target run_speakerbox_tests   # build + run via ctest
 
 # Run a single test: build its target, then run the binary directly
 cmake --build build --target utilities_test

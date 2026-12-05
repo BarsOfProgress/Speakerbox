@@ -1,20 +1,20 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2024, Octavio Calleya Garcia <ogarcia.extern@autofleetcontrol.de>
  * Copyright 2024-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -97,8 +97,8 @@ TEST_F(M3UParserTest, NestedExpansionLoadsAllChildTracks) {
   ASSERT_TRUE(tmp.isValid());
 
   // Two real leaf audio files.
-  TemporaryResource leaf1(u":/audio/strawberry.mp3"_s);
-  TemporaryResource leaf2(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf1(u":/audio/speakerbox.mp3"_s);
+  TemporaryResource leaf2(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf1.fileName()));
   ASSERT_TRUE(QFile::exists(leaf2.fileName()));
 
@@ -124,8 +124,8 @@ TEST_F(M3UParserTest, MixedAudioAndReferencesPreservesOrder) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf_direct(u":/audio/strawberry.mp3"_s);
-  TemporaryResource leaf_nested(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf_direct(u":/audio/speakerbox.mp3"_s);
+  TemporaryResource leaf_nested(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf_direct.fileName()));
   ASSERT_TRUE(QFile::exists(leaf_nested.fileName()));
 
@@ -163,7 +163,7 @@ TEST_F(M3UParserTest, PerFileResolutionUsesChildDirectory) {
   // Copy the real audio resource to child/leaf.mp3.
   const QString leaf_path = child_dir_path + u"/leaf.mp3"_s;
   {
-    QFile resource(u":/audio/strawberry.mp3"_s);
+    QFile resource(u":/audio/speakerbox.mp3"_s);
     ASSERT_TRUE(resource.open(QIODevice::ReadOnly));
     QFile dest(leaf_path);
     ASSERT_TRUE(dest.open(QIODevice::WriteOnly));
@@ -190,7 +190,7 @@ TEST_F(M3UParserTest, CycleDetectionTerminates) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   // a.m3u -> leaf + b.m3u
@@ -215,8 +215,8 @@ TEST_F(M3UParserTest, DepthCapStopsRecursion) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource reachable_leaf(u":/audio/strawberry.mp3"_s);
-  TemporaryResource unreachable_leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource reachable_leaf(u":/audio/speakerbox.mp3"_s);
+  TemporaryResource unreachable_leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(reachable_leaf.fileName()));
   ASSERT_TRUE(QFile::exists(unreachable_leaf.fileName()));
 
@@ -256,7 +256,7 @@ TEST_F(M3UParserTest, MissingNestedReferenceIsSkipped) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   // parent.m3u: a bad reference followed by a real track.
@@ -275,7 +275,7 @@ TEST_F(M3UParserTest, RemoteStreamReferenceLoadsAsTrack) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   // parent.m3u: a real local track followed by a remote .m3u8 stream URL.
@@ -297,7 +297,7 @@ TEST_F(M3UParserTest, RepeatedNonCyclicReferenceExpandsEachTime) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   // child.m3u -> one real leaf track.
@@ -322,7 +322,7 @@ TEST_F(M3UParserTest, DepthAwareCacheReexpandsShallowReference) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   const int cap = M3UParser::kMaxNestingDepth;
@@ -357,7 +357,7 @@ TEST_F(M3UParserTest, Windows1251MetadataIsDecoded) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   // #EXTINF:180,Гражданская Оборона - Зачем снятся сны
@@ -379,7 +379,7 @@ TEST_F(M3UParserTest, TitleWithSeparatorIsNotCutOff) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   const QString parent = tmp.filePath(u"parent.m3u8"_s);
@@ -478,7 +478,7 @@ TEST_F(M3UParserTest, LoadM3UPercentEncodedRelativePath) {
 
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
 
   ASSERT_TRUE(QDir(tmp.path()).mkdir(u"Ελληνικά"_s));
@@ -500,7 +500,7 @@ TEST_F(M3UParserTest, LoadM3UPercentInFileNameIsNotDecoded) {
 
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
 
   // %41 would decode to "A".
@@ -539,7 +539,7 @@ TEST_F(M3UParserTest, LoadM3UAmbiguousLatin1Path) {
 
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
 
   const QString song_path = tmp.filePath(u"Ã©.mp3"_s);
@@ -669,7 +669,7 @@ TEST_F(M3UParserTest, SaveM3UEncodedRelativePathCollision) {
 
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
 
   const QString song_path = tmp.filePath(u"猫.mp3"_s);
@@ -693,7 +693,7 @@ TEST_F(M3UParserTest, FileNameStartingWithHashIsLoaded) {
 
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
 
   const QString song_path = tmp.filePath(u"#1 track.mp3"_s);
@@ -715,7 +715,7 @@ TEST_F(M3UParserTest, EncodedFileNameStartingWithHashIsLoaded) {
 
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
-  TemporaryResource audio(u":/audio/strawberry.mp3"_s);
+  TemporaryResource audio(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(audio.fileName()));
 
   const QString song_path = tmp.filePath(u"#Ελληνικά.mp3"_s);
@@ -768,7 +768,7 @@ TEST_F(M3UParserTest, FileNameWithLineBreakIsSavedOnOneLine) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
   const QString song_path = tmp.filePath(u"First\nSecond.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, song_path));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, song_path));
   ASSERT_TRUE(QFile::setPermissions(song_path, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   M3UParser parser = MakeParser();
 
@@ -789,7 +789,7 @@ TEST_F(M3UParserTest, RelativeFileNameWithLineBreakIsKeptRelative) {
   ASSERT_TRUE(tmp.isValid());
   ASSERT_TRUE(QDir(tmp.path()).mkdir(u"before"_s));
   const QString song_path = tmp.filePath(u"before/First\nSecond.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, song_path));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, song_path));
   ASSERT_TRUE(QFile::setPermissions(song_path, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   M3UParser parser = MakeParser();
 

@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -630,7 +630,7 @@ class GstEngineFadingTest : public ::testing::Test {
     return track_ended_;
   }
 
-  TemporaryResource resource_{u":/audio/strawberry.wav"_s};
+  TemporaryResource resource_{u":/audio/speakerbox.wav"_s};
   // A second file, for a test which needs another track, it is destroyed after the engine, which keeps it open, otherwise it can't be removed on all platforms.
   std::unique_ptr<TemporaryResource> next_resource_;
   QUrl url_;
@@ -701,7 +701,7 @@ TEST_F(GstEngineFadingTest, CrossfadeFadesOutPipelineWithFadingElement) {
 
 }
 
-// Regression test: when Strawberry was quit during a crossfade, it exited while the previous track was still fading out, since the engine reported that all pipelines were finished when the current pipeline was finished.
+// Regression test: when Speakerbox was quit during a crossfade, it exited while the previous track was still fading out, since the engine reported that all pipelines were finished when the current pipeline was finished.
 TEST_F(GstEngineFadingTest, FinishedIsEmittedAfterCrossfadeFadeOut) {
 
   GstEngineTest::SetFadingEnabled(*engine_, true);
@@ -953,7 +953,7 @@ TEST_F(GstEngineSeekTest, NextStreamStartedBeforeSeekResetResumesNextTrack) {
 
   ASSERT_TRUE(Load());
   // The next track is another file, so the test can tell which track is opened.
-  next_resource_ = std::make_unique<TemporaryResource>(u":/audio/strawberry.wav"_s);
+  next_resource_ = std::make_unique<TemporaryResource>(u":/audio/speakerbox.wav"_s);
   const QUrl next_url = QUrl::fromLocalFile(next_resource_->fileName());
   ASSERT_NE(url_, next_url);
   ASSERT_NO_FATAL_FAILURE(GstEngineTest::SeekWhileNextUrlIsSet(*engine_, next_url, kFirstSeekNanosec, GST_STATE_PAUSED));
@@ -1817,7 +1817,7 @@ TEST_F(GstEngineSeekTest, RequestBeforeNextUriRevertIsAppliedAfterReady) {
   ASSERT_TRUE(WaitForPipeline([this]() { return GstEngineTest::PipelineState(*engine_) == GST_STATE_PAUSED && GstEngineTest::LastKnownPosition(*engine_) == kSecondSeekNanosec && !GstEngineTest::Buffering(*engine_); }));
 
   // The next track is another file, and playbin has its uri, so the test can tell whether the uri is reverted.
-  next_resource_ = std::make_unique<TemporaryResource>(u":/audio/strawberry.wav"_s);
+  next_resource_ = std::make_unique<TemporaryResource>(u":/audio/speakerbox.wav"_s);
   const QUrl next_url = QUrl::fromLocalFile(next_resource_->fileName());
   ASSERT_NE(url_, next_url);
   ASSERT_NO_FATAL_FAILURE(GstEngineTest::SeekWhileNextUrlIsSet(*engine_, next_url, kFirstSeekNanosec, GST_STATE_PLAYING));

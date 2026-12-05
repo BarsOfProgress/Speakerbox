@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -197,7 +197,7 @@ class CollectionWatcherTest : public ::testing::Test {
   // Creates the directory with CD1.mp3, CD2.mp3 and Album.cue with songs for both media files.
   static void CreateAlbumWithCueSheet(const QTemporaryDir &temp_dir) {
     for (const QString &filename : QStringList{u"CD1.mp3"_s, u"CD2.mp3"_s}) {
-      ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(filename)));
+      ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(filename)));
       // Files copied from the resources are read-only.
       ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(filename), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
     }
@@ -704,7 +704,7 @@ TEST_F(CollectionWatcherTest, CueSheetNamedAfterMediaFileWithUppercaseSuffixIsPr
 
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"CD1.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"CD1.mp3"_s)));
   MakeReadable(temp_dir.filePath(u"CD1.mp3"_s));
   WriteFile(temp_dir.filePath(u"0-album.cue"_s), "FILE \"CD1.mp3\" MP3\n  TRACK 01 AUDIO\n    TITLE \"Other\"\n    INDEX 01 00:00:00\n");
   if (HasFatalFailure()) return;
@@ -776,7 +776,7 @@ TEST_F(CollectionWatcherTest, CueSheetNamedAfterMediaFileWithOtherNormalizationI
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
   const QString media_name = u"Caf\u00e9.mp3"_s;
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(media_name)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(media_name)));
   MakeReadable(temp_dir.filePath(media_name));
   const QByteArray file_line = "FILE \"" + media_name.toUtf8() + "\" MP3\n";
   WriteFile(temp_dir.filePath(u"0-album.cue"_s), file_line + "  TRACK 01 AUDIO\n    TITLE \"Other\"\n    INDEX 01 00:00:00\n");
@@ -906,7 +906,7 @@ TEST_F(CollectionWatcherTest, CueSheetNamedAfterMediaFileInOtherCase) {
 
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"CD1.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"CD1.mp3"_s)));
   MakeReadable(temp_dir.filePath(u"CD1.mp3"_s));
   const QString other_cue_filename = temp_dir.filePath(u"0-album.cue"_s);
   WriteFile(other_cue_filename, "FILE \"CD1.mp3\" MP3\n  TRACK 01 AUDIO\n    TITLE \"Other\"\n    INDEX 01 00:00:00\n");
@@ -937,7 +937,7 @@ TEST_F(CollectionWatcherTest, CueSheetFileLineInOtherCase) {
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
   const QString media_filename = temp_dir.filePath(u"CD1.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, media_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, media_filename));
   MakeReadable(media_filename);
   const QString cue_filename = temp_dir.filePath(u"Album.cue"_s);
   WriteFile(cue_filename, "FILE \"cd1.mp3\" MP3\n  TRACK 01 AUDIO\n    TITLE \"First\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Second\"\n    INDEX 01 00:01:00\n");
@@ -1025,7 +1025,7 @@ TEST_F(CollectionWatcherTest, CueSheetsWithNamesInDifferentNormalizationFormsAre
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
   for (const QString &filename : QStringList{u"CD1.mp3"_s, u"CD2.mp3"_s}) {
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(filename)));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(filename)));
     MakeReadable(temp_dir.filePath(filename));
   }
   const QString composed_cue_filename = temp_dir.filePath(u"Caf\u00e9.cue"_s);
@@ -1052,10 +1052,10 @@ TEST_F(CollectionWatcherTest, MediaFilesWithNamesInDifferentNormalizationFormsAr
   ASSERT_TRUE(temp_dir.isValid());
   const QString composed_media_name = u"Caf\u00e9.mp3"_s;
   const QString decomposed_media_name = composed_media_name.normalized(QString::NormalizationForm_D);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(composed_media_name)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(composed_media_name)));
   MakeReadable(temp_dir.filePath(composed_media_name));
   if (QFile::exists(temp_dir.filePath(decomposed_media_name))) GTEST_SKIP() << "The filesystem normalizes the filenames";
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(decomposed_media_name)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(decomposed_media_name)));
   MakeReadable(temp_dir.filePath(decomposed_media_name));
   const QString cue_filename = temp_dir.filePath(u"Album.cue"_s);
   WriteFile(cue_filename, "FILE \"" + composed_media_name.toUtf8() + "\" MP3\n  TRACK 01 AUDIO\n    TITLE \"First\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Second\"\n    INDEX 01 00:01:00\n");
@@ -1096,7 +1096,7 @@ TEST_F(CollectionWatcherTest, CueSheetInOtherCaseIsNotPreferredBecauseOfAnotherF
 
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"CD1.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"CD1.mp3"_s)));
   MakeReadable(temp_dir.filePath(u"CD1.mp3"_s));
   const QString other_cue_filename = temp_dir.filePath(u"0-album.cue"_s);
   WriteFile(other_cue_filename, "FILE \"CD1.mp3\" MP3\n  TRACK 01 AUDIO\n    TITLE \"Other\"\n    INDEX 01 00:00:00\n");
@@ -1235,7 +1235,7 @@ TEST_F(CollectionWatcherTest, CueSheetAbsoluteFileLineWithDirectoryInOtherSpelli
   if (!QFileInfo::exists(other_album_path)) GTEST_SKIP() << "The filesystem distinguishes the case and Unicode normalization form";
 
   const QString media_filename = album_path + u"/CD1.mp3"_s;
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, media_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, media_filename));
   MakeReadable(media_filename);
   const QString cue_filename = album_path + u"/Album.cue"_s;
   WriteFile(cue_filename, "FILE \"" + (other_album_path + u"/CD1.mp3"_s).toUtf8() + "\" MP3\n  TRACK 01 AUDIO\n    TITLE \"First\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Second\"\n    INDEX 01 00:01:00\n");
@@ -1266,10 +1266,10 @@ TEST_F(CollectionWatcherTest, DeletedMediaFileWithNameInOtherNormalizationFormIs
   ASSERT_TRUE(temp_dir.isValid());
   const QString composed_filename = temp_dir.filePath(u"Caf\u00e9.mp3"_s);
   const QString decomposed_filename = temp_dir.filePath(QString(u"Caf\u00e9.mp3"_s).normalized(QString::NormalizationForm_D));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, composed_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, composed_filename));
   MakeReadable(composed_filename);
   if (QFile::exists(decomposed_filename)) GTEST_SKIP() << "The filesystem normalizes the filenames";
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, decomposed_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, decomposed_filename));
   MakeReadable(decomposed_filename);
   backend_->AddDirectory(temp_dir.path());
 
@@ -1349,7 +1349,7 @@ TEST_F(CollectionWatcherTest, DirectoriesWithNamesInDifferentNormalizationFormsA
   ASSERT_TRUE(QDir(temp_dir.path()).mkdir(decomposed_name));
   for (const QString &directory_name : QStringList{composed_name, decomposed_name}) {
     const QString filename = temp_dir.filePath(directory_name + u"/track.mp3"_s);
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
     MakeReadable(filename);
   }
   backend_->AddDirectory(temp_dir.path());
@@ -1379,7 +1379,7 @@ TEST_F(CollectionWatcherTest, DirectoryWithParentInOtherNormalizationFormKeepsSo
   const QString decomposed_path = temp_dir.filePath(decomposed_name + u"/Album"_s);
   if (!QFileInfo::exists(decomposed_path)) GTEST_SKIP() << "The filesystem distinguishes the Unicode normalization form";
   const QString filename = composed_path + u"/track.mp3"_s;
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   MakeReadable(filename);
   backend_->AddDirectory(composed_path);
 
@@ -1464,7 +1464,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowFindsNewDirectory) {
   // Not in the temporary directory, which is often a tmpfs, which the collection watcher ignores.
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
   ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(u"01.mp3"_s), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   // Without monitoring, the new directory is only found by the scan for the overflow, not by the file system watcher.
@@ -1485,7 +1485,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowFindsNewDirectory) {
   // The modification times are in seconds, the collection directory needs a new one to be scanned again.
   QThread::sleep(1);
   ASSERT_TRUE(QDir(temp_dir.path()).mkdir(u"New album"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"New album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"New album/01.mp3"_s)));
 
   QSignalSpy spy_new_or_updated(&watcher, &CollectionWatcher::NewOrUpdatedSongs);
   ASSERT_TRUE(QMetaObject::invokeMethod(&watcher, "FileSystemWatcherOverflow"));
@@ -1513,7 +1513,7 @@ TEST_F(CollectionWatcherTest, LinkToParentDirectoryIsNotScanned) {
   ASSERT_TRUE(QDir().mkpath(temp_dir.filePath(u"Other/A"_s)));
   ASSERT_TRUE(QDir().mkpath(temp_dir.filePath(u"Other/B"_s)));
   for (const QString &filename : QStringList{collection_path + u"/Album/01.mp3"_s, temp_dir.filePath(u"Other/A/02.mp3"_s), temp_dir.filePath(u"Other/B/03.mp3"_s)}) {
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
     MakeReadable(filename);
   }
   // Links to the directories above the songs.
@@ -1545,7 +1545,7 @@ TEST_F(CollectionWatcherTest, LinkToParentDirectoryOfLinkedCollectionIsNotScanne
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
   ASSERT_TRUE(QDir().mkpath(temp_dir.filePath(u"Data/Music/Album"_s)));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"Data/Music/Album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"Data/Music/Album/01.mp3"_s)));
   MakeReadable(temp_dir.filePath(u"Data/Music/Album/01.mp3"_s));
   const QString collection_path = temp_dir.filePath(u"Music"_s);
   ASSERT_TRUE(QFile::link(temp_dir.filePath(u"Data/Music"_s), collection_path));
@@ -1565,7 +1565,7 @@ TEST_F(CollectionWatcherTest, CollectionDirectoryLinkToParentDirectoryIsScanned)
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
   ASSERT_TRUE(QDir().mkpath(temp_dir.filePath(u"Album"_s)));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"Album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"Album/01.mp3"_s)));
   MakeReadable(temp_dir.filePath(u"Album/01.mp3"_s));
   const QString collection_path = temp_dir.filePath(u"Library"_s);
   ASSERT_TRUE(QFile::link(temp_dir.path(), collection_path));
@@ -1588,7 +1588,7 @@ TEST_F(CollectionWatcherTest, SavedSubdirectoryInLinkToParentDirectoryIsRemoved)
   ASSERT_TRUE(temp_dir.isValid());
   const QString collection_path = temp_dir.filePath(u"Music"_s);
   ASSERT_TRUE(QDir().mkpath(collection_path + u"/Album"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, collection_path + u"/Album/01.mp3"_s));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, collection_path + u"/Album/01.mp3"_s));
   MakeReadable(collection_path + u"/Album/01.mp3"_s);
   ASSERT_TRUE(QFile::link(temp_dir.path(), collection_path + u"/Album/Up"_s));
   const QString linked_album_path = collection_path + u"/Album/Up/Music/Album"_s;
@@ -1627,7 +1627,7 @@ TEST_F(CollectionWatcherTest, LinkReplacedByLinkToParentDirectoryRemovesSavedSub
   const QString collection_path = temp_dir.filePath(u"Music"_s);
   ASSERT_TRUE(QDir().mkpath(collection_path));
   ASSERT_TRUE(QDir().mkpath(temp_dir.filePath(u"Other/Album"_s)));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"Other/Album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"Other/Album/01.mp3"_s)));
   MakeReadable(temp_dir.filePath(u"Other/Album/01.mp3"_s));
   const QString link_path = collection_path + u"/External"_s;
   ASSERT_TRUE(QFile::link(temp_dir.filePath(u"Other"_s), link_path));
@@ -1677,7 +1677,7 @@ TEST_F(CollectionWatcherTest, RemovedSubdirectoryInLinkToParentDirectoryKeepsWat
   const QString collection_path = temp_dir.filePath(u"Music"_s);
   const QString album_path = collection_path + u"/Album"_s;
   ASSERT_TRUE(QDir().mkpath(album_path));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, album_path + u"/01.mp3"_s));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, album_path + u"/01.mp3"_s));
   MakeReadable(album_path + u"/01.mp3"_s);
   ASSERT_TRUE(QFile::link(temp_dir.path(), album_path + u"/Up"_s));
 
@@ -1708,7 +1708,7 @@ TEST_F(CollectionWatcherTest, RemovedSubdirectoryInLinkToParentDirectoryKeepsWat
 
   // A file added to the album directory is found by watching it.
   QSignalSpy spy_new_or_updated(&watcher, &CollectionWatcher::NewOrUpdatedSongs);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, album_path + u"/02.mp3"_s));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, album_path + u"/02.mp3"_s));
   MakeReadable(album_path + u"/02.mp3"_s);
   ASSERT_TRUE(spy_new_or_updated.wait(10000));
   QStringList filenames;
@@ -1729,7 +1729,7 @@ TEST_F(CollectionWatcherTest, OverflowWithSubdirectoryInLinkToParentDirectoryKee
   const QString collection_path = temp_dir.filePath(u"Music"_s);
   const QString album_path = collection_path + u"/Album"_s;
   ASSERT_TRUE(QDir().mkpath(album_path));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, album_path + u"/01.mp3"_s));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, album_path + u"/01.mp3"_s));
   MakeReadable(album_path + u"/01.mp3"_s);
   ASSERT_TRUE(QFile::link(temp_dir.path(), album_path + u"/Up"_s));
 
@@ -1767,7 +1767,7 @@ TEST_F(CollectionWatcherTest, OverflowWithSubdirectoryInLinkToParentDirectoryKee
 
   // A file added to the album directory is found by watching it.
   QSignalSpy spy_new_or_updated(&watcher, &CollectionWatcher::NewOrUpdatedSongs);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, album_path + u"/02.mp3"_s));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, album_path + u"/02.mp3"_s));
   MakeReadable(album_path + u"/02.mp3"_s);
   ASSERT_TRUE(spy_new_or_updated.wait(10000));
   QStringList filenames;
@@ -1819,7 +1819,7 @@ TEST_F(CollectionWatcherTest, ChangedLinkToParentDirectoryRemovesSavedSubdirecto
   ASSERT_TRUE(temp_dir.isValid());
   const QString collection_path = temp_dir.filePath(u"Music"_s);
   ASSERT_TRUE(QDir().mkpath(collection_path + u"/Album"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, collection_path + u"/Album/01.mp3"_s));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, collection_path + u"/Album/01.mp3"_s));
   MakeReadable(collection_path + u"/Album/01.mp3"_s);
   const QString link_path = collection_path + u"/Up"_s;
   ASSERT_TRUE(QFile::link(temp_dir.path(), link_path));
@@ -1867,7 +1867,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowFindsChangedFile) {
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"01.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   // Without monitoring, the changed file is only found by the scan for the overflow, not by the file system watcher.
@@ -1918,7 +1918,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowScanStoppedIsDoneAgain) {
   // Not in the temporary directory, which is often a tmpfs, which the collection watcher ignores.
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
   ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(u"01.mp3"_s), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   // Without monitoring, the new directory is only found by the scan for the overflow, not by the file system watcher.
@@ -1939,7 +1939,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowScanStoppedIsDoneAgain) {
   // The modification times are in seconds, the collection directory needs a new one to be scanned again.
   QThread::sleep(1);
   ASSERT_TRUE(QDir(temp_dir.path()).mkdir(u"New album"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"New album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"New album/01.mp3"_s)));
 
   // Stop the scan for the overflow when it starts, like the user stopping the scan, there are no changed paths, so it's the only scan.
   QMetaObject::Connection stop_connection = QObject::connect(&watcher, &CollectionWatcher::ScanStarted, &watcher, &CollectionWatcher::Stop, Qt::DirectConnection);
@@ -1975,7 +1975,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowWatchesRecreatedDirectory
   ASSERT_TRUE(temp_dir.isValid());
   QDir root(temp_dir.path());
   ASSERT_TRUE(root.mkdir(u"Album"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"Album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"Album/01.mp3"_s)));
 
   backend_->AddDirectory(temp_dir.path());
   CollectionWatcher watcher(Song::Source::Collection, task_manager_, tagger_client_, backend_);
@@ -2011,7 +2011,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowWatchesRecreatedDirectory
 
   // A file added to the directory created again is found by watching it.
   QSignalSpy spy_new_or_updated(&watcher, &CollectionWatcher::NewOrUpdatedSongs);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"Album/02.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"Album/02.mp3"_s)));
   ASSERT_TRUE(spy_new_or_updated.wait(10000));
   QStringList filenames;
   const SongList songs = backend_->GetAllSongs();
@@ -2069,7 +2069,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowScanWaitsForPausedRescan)
   // Not in the temporary directory, which is often a tmpfs, which the collection watcher ignores.
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
   ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(u"01.mp3"_s), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   // Without monitoring, the new directory is only found by the scan for the overflow, not by the file system watcher.
@@ -2090,7 +2090,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowScanWaitsForPausedRescan)
   // The modification times are in seconds, the collection directory needs a new one to be scanned again.
   QThread::sleep(1);
   ASSERT_TRUE(QDir(temp_dir.path()).mkdir(u"New album"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"New album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"New album/01.mp3"_s)));
 
   // The rescan timer is started before the rescan is paused.
   QSignalSpy spy_scan_started(&watcher, &CollectionWatcher::ScanStarted);
@@ -2114,7 +2114,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowScanUpdatesLastSeen) {
   ASSERT_TRUE(temp_dir.isValid());
   const QStringList filenames = QStringList() << u"01.mp3"_s << u"02.mp3"_s;
   for (const QString &filename : filenames) {
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(filename)));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(filename)));
     ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(filename), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   }
 
@@ -2170,7 +2170,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowUpdatesLastSeenBeforeResc
   ASSERT_TRUE(temp_dir.isValid());
   const QStringList filenames = QStringList() << u"01.mp3"_s << u"02.mp3"_s;
   for (const QString &filename : filenames) {
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(filename)));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(filename)));
     ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(filename), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   }
 
@@ -2232,7 +2232,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowWatchesDirectoryCreatedAg
   ASSERT_TRUE(temp_dir.isValid());
   QDir root(temp_dir.path());
   ASSERT_TRUE(root.mkdir(u"Album"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"Album/01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"Album/01.mp3"_s)));
   const QStringList filenames_to_change = QStringList() << temp_dir.filePath(u"a.jpg"_s) << temp_dir.filePath(u"b.jpg"_s);
   for (const QString &filename : filenames_to_change) {
     QFile file(filename);
@@ -2274,7 +2274,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowWatchesDirectoryCreatedAg
 
   // A file added to the directory created again is found by watching it.
   QSignalSpy spy_new_or_updated(&watcher, &CollectionWatcher::NewOrUpdatedSongs);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"Album/02.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"Album/02.mp3"_s)));
   ASSERT_TRUE(spy_new_or_updated.wait(10000));
   QStringList filenames;
   const SongList songs = backend_->GetAllSongs();
@@ -2285,7 +2285,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowWatchesDirectoryCreatedAg
 
 }
 
-// A song which the incremental scan on startup marks unavailable is last seen when it became unavailable, so it's not expired right away when Strawberry wasn't started for a long time, for example when the drive with the music isn't mounted yet.
+// A song which the incremental scan on startup marks unavailable is last seen when it became unavailable, so it's not expired right away when Speakerbox wasn't started for a long time, for example when the drive with the music isn't mounted yet.
 TEST_F(CollectionWatcherTest, StartupScanDoesNotExpireSongsLastSeenLongAgo) {
 
   // Not in the temporary directory, which is often a tmpfs, which the collection watcher ignores.
@@ -2293,7 +2293,7 @@ TEST_F(CollectionWatcherTest, StartupScanDoesNotExpireSongsLastSeenLongAgo) {
   ASSERT_TRUE(temp_dir.isValid());
   const QStringList filenames = QStringList() << u"01.mp3"_s << u"02.mp3"_s;
   for (const QString &filename : filenames) {
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(filename)));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(filename)));
     ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(filename), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   }
 
@@ -2344,7 +2344,7 @@ TEST_F(CollectionWatcherTest, ScanKeepsPlayCountChangedDuringScan) {
   // Not in the temporary directory, which is often a tmpfs, which the collection watcher ignores.
   QTemporaryDir temp_dir(QDir::current().filePath(u"collectionwatcher_test-XXXXXX"_s));
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"01.mp3"_s)));
   ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(u"01.mp3"_s), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   backend_->AddDirectory(temp_dir.path());
@@ -2393,7 +2393,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowScanUpdatesLastSeenAndExp
   ASSERT_TRUE(temp_dir.isValid());
   const QStringList filenames = QStringList() << u"01.mp3"_s << u"02.mp3"_s;
   for (const QString &filename : filenames) {
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(filename)));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(filename)));
     ASSERT_TRUE(QFile::setPermissions(temp_dir.filePath(filename), QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
   }
 
@@ -2446,7 +2446,7 @@ TEST_F(CollectionWatcherTest, FileSystemWatcherOverflowScanUpdatesLastSeenAndExp
 
 // The tests of case-insensitive filesystems run in a case-insensitive directory given by this environment variable.
 // CollectionWatcherTest.CaseInsensitiveFilesystem runs them on a case-insensitive tmpfs, mounted in a user and mount namespace, so it doesn't need root.
-constexpr char kCaseInsensitiveDirEnv[] = "STRAWBERRY_TEST_CASE_INSENSITIVE_DIR";
+constexpr char kCaseInsensitiveDirEnv[] = "SPEAKERBOX_TEST_CASE_INSENSITIVE_DIR";
 
 class CollectionWatcherCaseInsensitiveTest : public ::testing::Test {
  protected:
@@ -2456,7 +2456,7 @@ class CollectionWatcherCaseInsensitiveTest : public ::testing::Test {
       GTEST_SKIP() << "Runs on a case-insensitive filesystem from CollectionWatcherTest.CaseInsensitiveFilesystem.";
     }
     // The files are created in a directory of their own, which is removed afterwards, so nothing else in the directory is changed.
-    temp_dir_ = std::make_unique<QTemporaryDir>(case_insensitive_path + u"/strawberry_test-XXXXXX"_s);
+    temp_dir_ = std::make_unique<QTemporaryDir>(case_insensitive_path + u"/speakerbox_test-XXXXXX"_s);
     ASSERT_TRUE(temp_dir_->isValid());
     ASSERT_TRUE(QDir().mkpath(temp_dir_->filePath(u"Data/Music/Album"_s)));
     // Make sure the directory really is case-insensitive.

@@ -1,4 +1,4 @@
-/* This file is part of Strawberry.
+/* This file is part of Speakerbox.
    Copyright 2011, David Sansome <me@davidsansome.com>
    Copyright 2018-2021, Jonas Kvinge <jonas@jkvinge.net>
 
@@ -374,7 +374,7 @@ void DumpStackTrace() {
 
 }
 
-// These are the functions that create loggers for the rest of Strawberry.
+// These are the functions that create loggers for the rest of Speakerbox.
 // It's okay that the LoggedDebug instance is copied to a QDebug in these. It doesn't override any behavior that should be needed after return.
 #define qCreateLogger(line, pretty_function, category, level) logging::CreateLogger<LoggedDebug>(logging::Level_##level, logging::ParsePrettyFunction(pretty_function), line, category)
 

@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2013-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -290,40 +290,7 @@ Playlist *PlaylistOfIndex(const QPersistentModelIndex &idx) {
 }  // namespace
 
 #ifdef HAVE_QTSPARKLE
-namespace {
-
-#  if defined(__APPLE__)
-#    if defined(__x86_64__)
-constexpr char QTSPARKLE_URL[] = "https://www.strawberrymusicplayer.org/sparkle-macos-x86_64";
-#    elif defined(__aarch64__)
-constexpr char QTSPARKLE_URL[] = "https://www.strawberrymusicplayer.org/sparkle-macos-arm64";
-#    else
-#      error "Unsupported macOS arch for QtSparkle"
-#    endif
-
-#  elif defined(__MINGW32__)
-#    if defined(__x86_64__)
-constexpr char QTSPARKLE_URL[] = "https://www.strawberrymusicplayer.org/sparkle-windows-mingw-x64";
-#    elif defined(__i686__)
-constexpr char QTSPARKLE_URL[] = "https://www.strawberrymusicplayer.org/sparkle-windows-mingw-x86";
-#    else
-#      error "Unsupported MinGW arch for QtSparkle"
-#    endif
-
-#  elif defined(_MSC_VER)
-#    if defined(_WIN64)
-constexpr char QTSPARKLE_URL[] = "https://www.strawberrymusicplayer.org/sparkle-windows-msvc-x64";
-#    elif defined(_WIN32)
-constexpr char QTSPARKLE_URL[] = "https://www.strawberrymusicplayer.org/sparkle-windows-msvc-x86";
-#    else
-#      error "Unsupported MSVC arch for QtSparkle"
-#    endif
-
-#  else
-#    error "Unsupported OS for QtSparkle"
-#  endif  // OS
-
-}  // namespace
+constexpr char QTSPARKLE_URL[] = SPEAKERBOX_UPDATE_FEED;
 #endif  // HAVE_QTSPARKLE
 
 MainWindow::MainWindow(Application *app,
@@ -459,7 +426,7 @@ MainWindow::MainWindow(Application *app,
 #endif
 
   if (QGuiApplication::platformName() != "wayland"_L1) {
-    setWindowIcon(IconLoader::Load(u"strawberry"_s));
+    setWindowIcon(IconLoader::Load(u"speakerbox"_s));
   }
 
   systemtrayicon_->SetDevicePixelRatioF(devicePixelRatioF());
@@ -476,7 +443,7 @@ MainWindow::MainWindow(Application *app,
   StyleHelper::setBaseColor(palette().color(QPalette::Highlight).darker());
 
   // Add tabs to the fancy tab widget
-  ui_->tabs->AddTab(context_view_, u"context"_s, IconLoader::Load(u"strawberry"_s, true, 0, 32), tr("Context"));
+  ui_->tabs->AddTab(context_view_, u"context"_s, IconLoader::Load(u"speakerbox"_s, true, 0, 32), tr("Context"));
   ui_->tabs->AddTab(collection_view_, u"collection"_s, IconLoader::Load(u"library-music"_s, true, 0, 32), tr("Collection"));
   ui_->tabs->AddTab(queue_view_, u"queue"_s, IconLoader::Load(u"footsteps"_s, true, 0, 32), tr("Queue"));
   ui_->tabs->AddTab(playlist_list_, u"playlists"_s, IconLoader::Load(u"view-media-playlist"_s, true, 0, 32), tr("Playlists"));
@@ -489,7 +456,6 @@ MainWindow::MainWindow(Application *app,
 
   // Add the playing widget to the fancy tab widget
   ui_->tabs->AddBottomWidget(ui_->widget_playing);
-  ui_->tabs->SetBackgroundPixmap(QPixmap(u":/pictures/sidebar-background.png"_s));
   ui_->tabs->LoadSettings(QLatin1String(MainWindowSettings::kSettingsGroup));
 
   track_position_timer_->setInterval(kTrackPositionUpdateTimeMs);
@@ -542,7 +508,7 @@ MainWindow::MainWindow(Application *app,
 
   // Help menu
 
-  ui_->action_about_strawberry->setIcon(IconLoader::Load(u"strawberry"_s));
+  ui_->action_about_speakerbox->setIcon(IconLoader::Load(u"speakerbox"_s));
   ui_->action_about_qt->setIcon(QIcon(u":/qt-project.org/qmessagebox/images/qtlogo-64.png"_s));
 
   // Music menu
@@ -626,7 +592,7 @@ MainWindow::MainWindow(Application *app,
 #endif
   QObject::connect(ui_->action_settings, &QAction::triggered, this, &MainWindow::OpenSettingsDialog);
   QObject::connect(ui_->action_toggle_show_sidebar, &QAction::triggered, this, &MainWindow::ToggleSidebar);
-  QObject::connect(ui_->action_about_strawberry, &QAction::triggered, this, &MainWindow::ShowAboutDialog);
+  QObject::connect(ui_->action_about_speakerbox, &QAction::triggered, this, &MainWindow::ShowAboutDialog);
   QObject::connect(ui_->action_about_qt, &QAction::triggered, qApp, &QApplication::aboutQt);
   QObject::connect(ui_->action_shuffle, &QAction::triggered, &*app_->playlist_manager(), &PlaylistManager::ShuffleCurrent);
   QObject::connect(ui_->action_open_file, &QAction::triggered, this, &MainWindow::AddFile);
@@ -993,7 +959,7 @@ MainWindow::MainWindow(Application *app,
   appearance_->set_system_palette(QApplication::palette());
   appearance_->LoadCustomPaletteColors();
   StyleSheetLoader *css_loader = new StyleSheetLoader(this);
-  css_loader->SetStyleSheet(this, u":/style/strawberry.css"_s);
+  css_loader->SetStyleSheet(this, u":/style/speakerbox.css"_s);
 
   // Load playlists
   app_->playlist_manager()->Init(ui_->playlist_sequence, ui_->playlist);
@@ -1138,7 +1104,7 @@ MainWindow::MainWindow(Application *app,
   if (!sparkle_url.isEmpty()) {
     qLog(Debug) << "Creating Qt Sparkle updater";
     qtsparkle::Updater *updater = new qtsparkle::Updater(sparkle_url, this);
-    updater->SetVersion(QStringLiteral(STRAWBERRY_VERSION_PACKAGE));
+    updater->SetVersion(QStringLiteral(SPEAKERBOX_VERSION_PACKAGE));
     QObject::connect(action_check_updates, &QAction::triggered, updater, &qtsparkle::Updater::CheckNow);
   }
 #endif
@@ -1154,32 +1120,10 @@ MainWindow::MainWindow(Application *app,
       rosetta_message->set_settings_group(QLatin1String(MainWindowSettings::kSettingsGroup));
       rosetta_message->set_do_not_show_message_again(QLatin1String(MainWindowSettings::kIgnoreRosetta));
       rosetta_message->setAttribute(Qt::WA_DeleteOnClose);
-      rosetta_message->ShowMessage(tr("Strawberry running under Rosetta"), tr("You are running Strawberry under Rosetta. Running Strawberry under Rosetta is unsupported and known to have issues. You should download Strawberry for the correct CPU architecture from %1").arg(QLatin1String("<a href=\"https://downloads.strawberrymusicplayer.org/\">downloads.strawberrymusicplayer.org</a>")), IconLoader::Load(u"dialog-warning"_s));
+      rosetta_message->ShowMessage(tr("Speakerbox running under Rosetta"), tr("Running Speakerbox under Rosetta is unsupported and may cause issues. Use a native build for your CPU architecture."), IconLoader::Load(u"dialog-warning"_s));
     }
   }
 #endif
-
-  {
-    bool asked_permission = true;
-    Settings s;
-#ifdef HAVE_QTSPARKLE
-    s.beginGroup("QtSparkle");
-    asked_permission = s.value(MainWindowSettings::kAskedPermission, false).toBool();
-    s.endGroup();
-#endif
-    if (asked_permission) {
-      s.beginGroup(MainWindowSettings::kSettingsGroup);
-      const bool do_not_show_sponsor_message = s.value(MainWindowSettings::kDoNotShowSponsorMessage, MainWindowSettings::kDefaultDoNotShowSponsorMessage).toBool();
-      s.endGroup();
-      if (!do_not_show_sponsor_message) {
-        MessageDialog *sponsor_message = new MessageDialog(this);
-        sponsor_message->set_settings_group(QLatin1String(MainWindowSettings::kSettingsGroup));
-        sponsor_message->set_do_not_show_message_again(QLatin1String(MainWindowSettings::kDoNotShowSponsorMessage));
-        sponsor_message->setAttribute(Qt::WA_DeleteOnClose);
-        sponsor_message->ShowMessage(tr("Sponsoring Strawberry"), tr("Strawberry is free and open source software. If you like Strawberry, please consider sponsoring the project. For more information about sponsorship see our website %1").arg(u"<a href= \"https://www.strawberrymusicplayer.org/\">www.strawberrymusicplayer.org</a>"_s), IconLoader::Load(u"dialog-information"_s));
-      }
-    }
-  }
 
   qLog(Debug) << "Started" << QThread::currentThread();
   initialized_ = true;
@@ -1577,7 +1521,7 @@ void MainWindow::PlaylistsLoaded() {
 
 void MainWindow::MediaStopped() {
 
-  setWindowTitle(u"Strawberry Music Player"_s);
+  setWindowTitle(u"Speakerbox Music Player"_s);
 
   ui_->action_stop->setEnabled(false);
   ui_->action_stop_after_this_track->setEnabled(false);
@@ -2013,11 +1957,11 @@ void MainWindow::UpdateTrackSliderPosition() {
 void MainWindow::UpdateTaskbarProgress(const bool visible, const double progress) {
 
   QVariantMap map;
-  QDBusMessage msg = QDBusMessage::createSignal(u"/org/strawberrymusicplayer/strawberry"_s, u"com.canonical.Unity.LauncherEntry"_s, u"Update"_s);
+  QDBusMessage msg = QDBusMessage::createSignal(u"/io/github/speakerboxplayer/speakerbox"_s, u"com.canonical.Unity.LauncherEntry"_s, u"Update"_s);
 
   map.insert(u"progress-visible"_s, visible);
   map.insert(u"progress"_s, progress);
-  msg << u"application://org.strawberrymusicplayer.strawberry.desktop"_s << map;
+  msg << u"application://io.github.speakerboxplayer.speakerbox.desktop"_s << map;
 
   QDBusConnection::sessionBus().send(msg);
 
@@ -3429,7 +3373,7 @@ void MainWindow::CheckFullRescanRevisions() {
 
   // If we have any...
   if (!reasons.isEmpty()) {
-    QString message = tr("The version of Strawberry you've just updated to requires a full collection rescan because of the new features listed below:") + u"<ul>"_s;
+    QString message = tr("The version of Speakerbox you've just updated to requires a full collection rescan because of the new features listed below:") + u"<ul>"_s;
     for (const QString &reason : reasons) {
       message += "<li>"_L1 + reason + "</li>"_L1;
     }

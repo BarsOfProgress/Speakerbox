@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(strawberry C CXX)
+project(speakerbox C CXX)
 
 if(APPLE)
   enable_language(OBJC OBJCXX)
@@ -49,6 +49,8 @@ if(WIN32)
     set(ENABLE_WIN32_CONSOLE_DEFAULT ON)
   endif()
 endif()
+
+set(SPEAKERBOX_UPDATE_FEED "" CACHE STRING "Speakerbox update feed URL")
 
 option(BUILD_WERROR "Build with -Werror" OFF)
 option(USE_RPATH "Use RPATH" APPLE)
@@ -410,14 +412,14 @@ optional_component(EBUR128 ON "EBU R 128 loudness normalization"
   DEPENDS "libebur128" LIBEBUR128_FOUND
 )
 
-if(APPLE)
-  optional_component(SPARKLE ON "Sparkle integration"
+if((APPLE) AND SPEAKERBOX_UPDATE_FEED)
+  optional_component(SPARKLE OFF "Sparkle integration"
     DEPENDS "Sparkle" SPARKLE
   )
 endif()
 
-if(APPLE OR WIN32)
-  optional_component(QTSPARKLE ON "QtSparkle integration"
+if((APPLE OR WIN32) AND SPEAKERBOX_UPDATE_FEED)
+  optional_component(QTSPARKLE OFF "QtSparkle integration"
     DEPENDS "QtSparkle" QTSPARKLE_FOUND
   )
 endif()
@@ -456,8 +458,8 @@ if(NOT CMAKE_CROSSCOMPILING)
     "
     QT_SQLITE_TEST
   )
-  # Check that the Qt sqlite driver uses the same sqlite library as strawberry, since strawberry uses the sqlite functions on the database connections opened by Qt.
-  # An auto extension registered with the sqlite library linked to strawberry is only run for connections opened with that library, not when Qt has its own sqlite library.
+  # Check that the Qt sqlite driver uses the same sqlite library as speakerbox, since speakerbox uses the sqlite functions on the database connections opened by Qt.
+  # An auto extension registered with the sqlite library linked to speakerbox is only run for connections opened with that library, not when Qt has its own sqlite library.
   if(QT_SQLITE_TEST)
     set(CMAKE_REQUIRED_LIBRARIES Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Sql PkgConfig::SQLITE)
     check_cxx_source_runs("
@@ -487,22 +489,22 @@ if(NOT CMAKE_CROSSCOMPILING)
       QT_SQLITE_SAME_LIBRARY_TEST
     )
     if(NOT QT_SQLITE_SAME_LIBRARY_TEST)
-      message(FATAL_ERROR "The Qt sqlite driver is not using the same sqlite library as strawberry (${SQLITE_LINK_LIBRARIES}), Qt is probably built with its own sqlite library instead of the system sqlite library. Strawberry uses sqlite functions on the database connections opened by Qt, which requires the same sqlite library.")
+      message(FATAL_ERROR "The Qt sqlite driver is not using the same sqlite library as speakerbox (${SQLITE_LINK_LIBRARIES}), Qt is probably built with its own sqlite library instead of the system sqlite library. Speakerbox uses sqlite functions on the database connections opened by Qt, which requires the same sqlite library.")
     endif()
   endif()
   unset(CMAKE_REQUIRED_FLAGS)
   unset(CMAKE_REQUIRED_LIBRARIES)
 endif()
 
-add_executable(strawberry)
+add_executable(speakerbox)
 
 if(APPLE)
-  set_target_properties(strawberry PROPERTIES MACOSX_BUNDLE TRUE)
-  set_target_properties(strawberry PROPERTIES MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_BINARY_DIR}/dist/macos/Info.plist")
+  set_target_properties(speakerbox PROPERTIES MACOSX_BUNDLE TRUE)
+  set_target_properties(speakerbox PROPERTIES MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_BINARY_DIR}/dist/macos/Info.plist")
 endif()
 
 if(WIN32 AND NOT ENABLE_WIN32_CONSOLE)
-  set_target_properties(strawberry PROPERTIES WIN32_EXECUTABLE TRUE)
+  set_target_properties(speakerbox PROPERTIES WIN32_EXECUTABLE TRUE)
 endif()
 
 set(SOURCES
@@ -1785,12 +1787,12 @@ qt_wrap_cpp(SOURCES ${HEADERS})
 qt_wrap_ui(SOURCES ${UI})
 qt_add_resources(SOURCES data/data.qrc data/icons.qrc)
 
-add_library(strawberry_lib STATIC ${SOURCES})
+add_library(speakerbox_lib STATIC ${SOURCES})
 
-target_sources(strawberry PRIVATE src/main.cpp)
+target_sources(speakerbox PRIVATE src/main.cpp)
 
 if(WIN32)
-  target_sources(strawberry PRIVATE windres.rc)
+  target_sources(speakerbox PRIVATE windres.rc)
 endif()
 
 add_subdirectory(src)
@@ -1806,17 +1808,17 @@ if(LINUX AND LSB_RELEASE_EXEC AND DPKG_BUILDPACKAGE)
 endif()
 
 if(HAVE_TRANSLATIONS)
-  qt_add_lupdate(strawberry_lib TS_FILES "${CMAKE_SOURCE_DIR}/src/translations/strawberry_en_US.ts" OPTIONS -locations none -no-ui-lines -no-obsolete)
+  qt_add_lupdate(speakerbox_lib TS_FILES "${CMAKE_SOURCE_DIR}/src/translations/speakerbox_en_US.ts" OPTIONS -locations none -no-ui-lines -no-obsolete)
   file(GLOB_RECURSE ts_files ${CMAKE_SOURCE_DIR}/src/translations/*.ts)
   set_source_files_properties(${ts_files} PROPERTIES OUTPUT_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/data")
-  qt_add_lrelease(strawberry TS_FILES ${ts_files} QM_FILES_OUTPUT_VARIABLE INSTALL_TRANSLATIONS_FILES)
+  qt_add_lrelease(speakerbox TS_FILES ${ts_files} QM_FILES_OUTPUT_VARIABLE INSTALL_TRANSLATIONS_FILES)
   if(NOT INSTALL_TRANSLATIONS)
-    qt_add_resources(strawberry "translations" PREFIX "/i18n" BASE "${CMAKE_CURRENT_BINARY_DIR}/data" FILES "${INSTALL_TRANSLATIONS_FILES}")
+    qt_add_resources(speakerbox "translations" PREFIX "/i18n" BASE "${CMAKE_CURRENT_BINARY_DIR}/data" FILES "${INSTALL_TRANSLATIONS_FILES}")
   endif()
 endif()
 
 # The API credentials directory is before the source directory, so a header generated from the credentials set in CMake is used instead of an existing src/apicredentials.h.
-target_include_directories(strawberry_lib PUBLIC
+target_include_directories(speakerbox_lib PUBLIC
   ${CMAKE_SOURCE_DIR}
   ${CMAKE_BINARY_DIR}
   ${API_CREDENTIALS_INCLUDE_DIR}
@@ -1825,10 +1827,10 @@ target_include_directories(strawberry_lib PUBLIC
 )
 
 if(SINGLEAPPLICATION_INCLUDE_DIRS)
-  target_include_directories(strawberry_lib SYSTEM PUBLIC ${SINGLEAPPLICATION_INCLUDE_DIRS})
+  target_include_directories(speakerbox_lib SYSTEM PUBLIC ${SINGLEAPPLICATION_INCLUDE_DIRS})
 endif()
 
-target_link_libraries(strawberry_lib PUBLIC
+target_link_libraries(speakerbox_lib PUBLIC
   ${CMAKE_THREAD_LIBS_INIT}
   $<$<BOOL:${HAVE_BACKTRACE}>:${Backtrace_LIBRARIES}>
   OpenSSL::Crypto
@@ -1874,7 +1876,7 @@ target_link_libraries(strawberry_lib PUBLIC
 )
 
 if(APPLE)
-  target_link_libraries(strawberry_lib PUBLIC
+  target_link_libraries(speakerbox_lib PUBLIC
     "-framework Foundation"
     "-framework AppKit"
     "-framework Carbon"
@@ -1886,19 +1888,19 @@ if(APPLE)
     "-framework UserNotifications"
   )
   if(HAVE_SPARKLE)
-    target_include_directories(strawberry_lib SYSTEM PRIVATE ${SPARKLE}/Headers)
-    target_link_libraries(strawberry_lib PRIVATE ${SPARKLE})
+    target_include_directories(speakerbox_lib SYSTEM PRIVATE ${SPARKLE}/Headers)
+    target_link_libraries(speakerbox_lib PRIVATE ${SPARKLE})
   endif()
 endif()
 
-target_link_libraries(strawberry PUBLIC strawberry_lib)
+target_link_libraries(speakerbox PUBLIC speakerbox_lib)
 
 if(NOT APPLE)
-  install(TARGETS strawberry RUNTIME DESTINATION bin)
+  install(TARGETS speakerbox RUNTIME DESTINATION bin)
 endif()
 
 if(HAVE_TRANSLATIONS AND INSTALL_TRANSLATIONS AND INSTALL_TRANSLATIONS_FILES)
-  install(FILES ${INSTALL_TRANSLATIONS_FILES} DESTINATION share/strawberry/translations)
+  install(FILES ${INSTALL_TRANSLATIONS_FILES} DESTINATION share/speakerbox/translations)
 endif()
 
 optional_component_summary_show()

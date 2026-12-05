@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2012, David Sansome <me@davidsansome.com>
  * Copyright 2018-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -55,7 +55,7 @@ using namespace Qt::Literals::StringLiterals;
 const int Database::kSchemaVersion = 31;
 
 namespace {
-constexpr char kDatabaseFilename[] = "strawberry.db";
+constexpr char kDatabaseFilename[] = "speakerbox.db";
 constexpr int kMinSupportedSchemaVersion = 10;
 constexpr char kMagicAllSongsTables[] = "%allsongstables";
 // How long to wait for another connection to finish writing, before a query fails because the database is locked.
@@ -97,7 +97,7 @@ Database::Database(SharedPtr<TaskManager> task_manager, QObject *parent, const Q
     connection_id_ = sNextConnectionId++;
   }
 
-  directory_ = QDir::toNativeSeparators(StandardPaths::WritableLocation(StandardPaths::StandardLocation::AppLocalDataLocation)).replace(u"Strawberry"_s, u"strawberry"_s);
+  directory_ = QDir::toNativeSeparators(StandardPaths::WritableLocation(StandardPaths::StandardLocation::AppLocalDataLocation)).replace(u"Speakerbox"_s, u"speakerbox"_s);
 
   QMutexLocker l(&mutex_);
   Connect();
@@ -333,7 +333,7 @@ void Database::SetStartupError(const QSqlDatabase &db, const QString &error) {
 
   // The first error is the cause, the errors after it are caused by it.
   if (startup_error_.isEmpty()) {
-    startup_error_ = tr("Strawberry can't use the database %1.").arg(QDir::toNativeSeparators(db.databaseName())) + u"\n\n"_s + error;
+    startup_error_ = tr("Speakerbox can't use the database %1.").arg(QDir::toNativeSeparators(db.databaseName())) + u"\n\n"_s + error;
   }
 
 }
@@ -782,7 +782,7 @@ void Database::BackupFile(const QString &filename) {
   sqlite3_close(dest_connection);
   dest_connection = nullptr;
 
-  // Replace the old backup in one step, so it's kept if the new backup can't be moved in place, or Strawberry is stopped.
+  // Replace the old backup in one step, so it's kept if the new backup can't be moved in place, or Speakerbox is stopped.
   // QFile::rename() doesn't replace an existing file, std::filesystem::rename() does, with rename() on Unix and MoveFileExW() on Windows.
   std::error_code error_code;
   std::filesystem::rename(FilesystemPath(temporary_filename), FilesystemPath(backup_filename), error_code);

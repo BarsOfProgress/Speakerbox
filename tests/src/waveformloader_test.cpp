@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Strawberry contributors
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -85,7 +85,7 @@ class WaveformLoaderTest : public ::testing::Test {
 
 TEST_F(WaveformLoaderTest, DedupesInFlightAndReusesCacheOnReplay) {
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -118,7 +118,7 @@ TEST_F(WaveformLoaderTest, DedupesInFlightAndReusesCacheOnReplay) {
 // Regression test: the pipeline lives in the loader's worker thread, so it must be deleted there, also when the last reference is released in the GUI thread.
 TEST_F(WaveformLoaderTest, PipelineIsDeletedInWorkerThread) {
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -150,7 +150,7 @@ TEST_F(WaveformLoaderTest, PipelineIsDeletedInWorkerThread) {
 
 TEST_F(WaveformLoaderTest, RegeneratesOnMalformedCacheBlob) {
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -170,7 +170,7 @@ TEST_F(WaveformLoaderTest, RegeneratesOnMalformedCacheBlob) {
 
 TEST_F(WaveformLoaderTest, RegeneratesOnTruncatedCacheBlob) {
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -198,7 +198,7 @@ TEST_F(WaveformLoaderTest, RegeneratesOnTruncatedCacheBlob) {
 
 TEST_F(WaveformLoaderTest, RegeneratesOnWrongVersionCacheBlob) {
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -243,7 +243,7 @@ static QByteArray MakeMinimalValidBlob(qint8 sentinel_min = -10, qint8 sentinel_
 
 TEST_F(WaveformLoaderTest, SidecarPreferredOverCache) {
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 
@@ -278,7 +278,7 @@ TEST_F(WaveformLoaderTest, SidecarPreferredOverCache) {
 
 TEST_F(WaveformLoaderTest, ReloadSettingsReadsSave) {
 
-  TemporaryResource res(u":/audio/strawberry.wav"_s);
+  TemporaryResource res(u":/audio/speakerbox.wav"_s);
   ASSERT_TRUE(QFile::exists(res.fileName()));
   const QUrl url = QUrl::fromLocalFile(res.fileName());
 

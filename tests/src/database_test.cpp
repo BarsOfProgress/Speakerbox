@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -132,7 +132,7 @@ QVariantList QueryValues(const QString &filename, const QString &query) {
 
 }
 
-// Creates a database with the current schema, like the first time Strawberry is started.
+// Creates a database with the current schema, like the first time Speakerbox is started.
 bool CreateDatabase(const QString &filename) {
 
   Database database(nullptr, nullptr, filename);
@@ -146,7 +146,7 @@ TEST(DatabaseTest, NewDatabaseIsCreated) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
 
   Database database(nullptr, nullptr, filename);
   EXPECT_TRUE(database.startup_error().isEmpty()) << database.startup_error().toStdString();
@@ -192,12 +192,12 @@ TEST(DatabaseTest, SchemaWithWindowsLineEndings) {
 
 }
 
-// Regression test: a file which isn't a database was set up as a new database, which failed and aborted Strawberry with qFatal().
+// Regression test: a file which isn't a database was set up as a new database, which failed and aborted Speakerbox with qFatal().
 TEST(DatabaseTest, NotADatabaseIsAnError) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   const QByteArray data = QByteArray("This is not an SQLite database, it must not be changed.\n").repeated(200);
   {
     QFile file(filename);
@@ -215,12 +215,12 @@ TEST(DatabaseTest, NotADatabaseIsAnError) {
 
 }
 
-// Regression test: a database which can't be updated aborted Strawberry with qFatal().
+// Regression test: a database which can't be updated aborted Speakerbox with qFatal().
 TEST(DatabaseTest, FailedUpdateIsAnError) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
   ASSERT_TRUE(ExecSql(filename, QStringList() << QStringLiteral("UPDATE schema_version SET version=%1").arg(Database::kSchemaVersion - 1)));
 
@@ -245,7 +245,7 @@ TEST(DatabaseTest, FailedUpdateIsRolledBack) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
 
   // Schema 30 removes the Plex token from plex_songs first, then from playlist_items, which fails when the table is missing.
@@ -269,7 +269,7 @@ TEST(DatabaseTest, SchemaCommandsWithoutTransactionChangeNothing) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
 
   Database database(nullptr, nullptr, filename);
   ASSERT_TRUE(database.startup_error().isEmpty()) << database.startup_error().toStdString();
@@ -290,12 +290,12 @@ TEST(DatabaseTest, SchemaCommandsWithoutTransactionChangeNothing) {
 
 }
 
-// Regression test: a database with a schema too old to be updated aborted Strawberry with qFatal().
+// Regression test: a database with a schema too old to be updated aborted Speakerbox with qFatal().
 TEST(DatabaseTest, SchemaTooOldIsAnError) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(ExecSql(filename, QStringList() << u"CREATE TABLE schema_version (version INTEGER NOT NULL)"_s << u"INSERT INTO schema_version (version) VALUES (5)"_s));
   const QByteArray data = ReadFile(filename);
 
@@ -325,7 +325,7 @@ TEST(DatabaseTest, BackupCopiesDatabase) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
   ASSERT_TRUE(AddPlaylists(filename, 10));
 
@@ -346,7 +346,7 @@ TEST(DatabaseTest, BackupReplacesOldBackup) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   const QString backup_filename = filename + u".bak"_s;
   ASSERT_TRUE(CreateDatabase(filename));
   ASSERT_TRUE(AddPlaylists(filename, 10));
@@ -376,7 +376,7 @@ TEST(DatabaseTest, BackupDoesNotHoldDatabaseMutex) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
 
   Database database(make_shared<TaskManager>(), nullptr, filename);
@@ -417,7 +417,7 @@ TEST(DatabaseTest, BackupWaitsForWrite) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
 
   Database database(make_shared<TaskManager>(), nullptr, filename);
@@ -470,12 +470,12 @@ TEST(DatabaseTest, BackupWaitsForWrite) {
 
 }
 
-// A database with a newer schema, from a newer version of Strawberry, must not replace the backup.
+// A database with a newer schema, from a newer version of Speakerbox, must not replace the backup.
 TEST(DatabaseTest, NewerSchemaIsNotBackedUp) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
   ASSERT_TRUE(ExecSql(filename, QStringList() << QStringLiteral("UPDATE schema_version SET version=%1").arg(Database::kSchemaVersion + 1)));
 
@@ -494,7 +494,7 @@ TEST(DatabaseTest, CorruptDatabaseKeepsBackup) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
   ASSERT_TRUE(AddPlaylists(filename, 200));
 
@@ -534,7 +534,7 @@ TEST(DatabaseTest, BackupCopiesLargeDatabase) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
 
   // The size of the data is set from the page size, which depends on how SQLite is built, so the database has more than two steps of pages.
@@ -567,7 +567,7 @@ TEST(DatabaseTest, BackupHasDatabasePermissions) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
   const QFile::Permissions permissions = QFile::ReadOwner | QFile::WriteOwner;
   ASSERT_TRUE(QFile::setPermissions(filename, permissions));
@@ -588,7 +588,7 @@ TEST(DatabaseTest, BackupOfReadOnlyDatabase) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner));
   if (QFileInfo(filename).isWritable()) {
@@ -647,7 +647,7 @@ TEST(DatabaseTest, BackupIsNotAccessibleByEveryone) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
 
   Database database(make_shared<TaskManager>(), nullptr, filename);
@@ -675,7 +675,7 @@ TEST(DatabaseTest, BackupOfCorruptSchemaVersionIsReported) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
   const int page_size = QueryValue(filename, u"PRAGMA page_size"_s).toInt();
   const int root_page = QueryValue(filename, u"SELECT rootpage FROM sqlite_master WHERE type = 'table' AND name = 'schema_version'"_s).toInt();
@@ -687,7 +687,7 @@ TEST(DatabaseTest, BackupOfCorruptSchemaVersionIsReported) {
   QStringList errors;
   QObject::connect(&database, &Database::Error, &database, [&errors](const QString &error) { errors << error; });
 
-  // Overwrite the page of the schema_version table while Strawberry is running.
+  // Overwrite the page of the schema_version table while Speakerbox is running.
   {
     QFile file(filename);
     ASSERT_TRUE(file.open(QIODevice::ReadWrite));
@@ -704,12 +704,12 @@ TEST(DatabaseTest, BackupOfCorruptSchemaVersionIsReported) {
 
 }
 
-// A database which is damaged while Strawberry is running fails the copy, which must be reported and keep the backup.
+// A database which is damaged while Speakerbox is running fails the copy, which must be reported and keep the backup.
 TEST(DatabaseTest, BackupOfDamagedDatabaseIsReported) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  const QString filename = temp_dir.filePath(u"strawberry.db"_s);
+  const QString filename = temp_dir.filePath(u"speakerbox.db"_s);
   ASSERT_TRUE(CreateDatabase(filename));
 
   const QString backup_filename = filename + u".bak"_s;

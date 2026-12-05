@@ -1,16 +1,16 @@
 <RCC>
     <qresource prefix="/">
-      <file>audio/strawberry.wav</file>
-      <file>audio/strawberry.flac</file>
-      <file>audio/strawberry.wv</file>
-      <file>audio/strawberry.oga</file>
-      <file>audio/strawberry.ogg</file>
-      <file>audio/strawberry.opus</file>
-      <file>audio/strawberry.spx</file>
-      <file>audio/strawberry.aif</file>
-      <file>audio/strawberry.asf</file>
-      <file>audio/strawberry.mp3</file>
-      <file>audio/strawberry.m4a</file>
-      <file>audio/strawberry.mp4</file>
+      <file>audio/speakerbox.wav</file>
+      <file>audio/speakerbox.flac</file>
+      <file>audio/speakerbox.wv</file>
+      <file>audio/speakerbox.oga</file>
+      <file>audio/speakerbox.ogg</file>
+      <file>audio/speakerbox.opus</file>
+      <file>audio/speakerbox.spx</file>
+      <file>audio/speakerbox.aif</file>
+      <file>audio/speakerbox.asf</file>
+      <file>audio/speakerbox.mp3</file>
+      <file>audio/speakerbox.m4a</file>
+      <file>audio/speakerbox.mp4</file>
     </qresource>
 </RCC>

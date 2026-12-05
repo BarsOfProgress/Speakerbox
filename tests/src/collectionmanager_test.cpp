@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -61,7 +61,7 @@ class CollectionManagerTest : public ::testing::Test {
 
     // A database file, not an in-memory database, since the lyrics are checked against the collection in another thread, which has its own connection.
     ASSERT_TRUE(temp_dir_.isValid());
-    database_ = make_shared<Database>(nullptr, nullptr, temp_dir_.filePath(u"strawberry.db"_s));
+    database_ = make_shared<Database>(nullptr, nullptr, temp_dir_.filePath(u"speakerbox.db"_s));
     task_manager_ = make_shared<TaskManager>();
 
     // The tagger runs in its own thread like in the application, and is deleted after the thread is stopped.
@@ -142,7 +142,7 @@ class CollectionManagerTest : public ::testing::Test {
 
 TEST_F(CollectionManagerTest, ExitSavesDeferredPlaycountAndRating) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
 
   Song song(Song::Source::Collection);
   song.set_url(QUrl::fromLocalFile(r.fileName()));
@@ -171,7 +171,7 @@ TEST_F(CollectionManagerTest, ExitSavesDeferredLyrics) {
   ASSERT_TRUE(QDir().mkpath(temp_dir_.filePath(u"collection"_s)));
   backend->AddDirectory(temp_dir_.filePath(u"collection"_s));
   const QString filename = temp_dir_.filePath(u"01.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner));
 
   Song song(Song::Source::Collection);
@@ -217,7 +217,7 @@ Song CueTrack(const QString &filename, const int track) {
 // Regression test: the playcount and rating of a CUE track were saved to the media file, which is shared by all the tracks of the CUE sheet.
 TEST_F(CollectionManagerTest, PlaycountAndRatingOfCueTrackAreNotSavedToFile) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
   const Song song = CueTrack(r.fileName(), 2);
 
   ASSERT_TRUE(QMetaObject::invokeMethod(collection_manager_, "SongsPlaycountChanged", Qt::DirectConnection, Q_ARG(SongList, SongList() << song), Q_ARG(bool, true)));
@@ -235,7 +235,7 @@ TEST_F(CollectionManagerTest, PlaycountAndRatingOfCueTrackAreNotSavedToFile) {
 // The save of the playing CUE track is not deferred either, it's not saved.
 TEST_F(CollectionManagerTest, DeferredPlaycountAndRatingOfCueTrackAreNotSavedToFile) {
 
-  TemporaryResource r(u":/audio/strawberry.mp3"_s);
+  TemporaryResource r(u":/audio/speakerbox.mp3"_s);
   const Song song = CueTrack(r.fileName(), 2);
 
   collection_manager_->CurrentSongChanged(song);
@@ -260,7 +260,7 @@ TEST_F(CollectionManagerTest, SyncDoesNotSaveCueTracksToFile) {
   const QString cue_filename = temp_dir_.filePath(u"album.mp3"_s);
   const QString filename = temp_dir_.filePath(u"song.mp3"_s);
   for (const QString &file : {cue_filename, filename}) {
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, file));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, file));
     ASSERT_TRUE(QFile::setPermissions(file, QFile::ReadOwner | QFile::WriteOwner));
   }
 
@@ -309,7 +309,7 @@ TEST_F(CollectionManagerTest, LyricsOfCueTrackAreNotSavedToFile) {
   ASSERT_TRUE(QDir().mkpath(temp_dir_.filePath(u"collection"_s)));
   backend->AddDirectory(temp_dir_.filePath(u"collection"_s));
   const QString filename = temp_dir_.filePath(u"album.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   ASSERT_TRUE(QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner));
   Song original_song;
   ASSERT_TRUE(TaggerTagLib().ReadFile(filename, &original_song).success());

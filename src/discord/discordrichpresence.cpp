@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2025-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -36,8 +36,8 @@ using namespace Qt::StringLiterals;
 
 namespace {
 constexpr char kDiscordApplicationId[] = "1352351827206733974";
-constexpr char kStrawberryIconResourceName[] = "embedded_cover";
-constexpr char kStrawberryIconDescription[] = "Strawberry Music Player";
+constexpr char kSpeakerboxIconResourceName[] = "embedded_cover";
+constexpr char kSpeakerboxIconDescription[] = "Speakerbox Music Player";
 }  // namespace
 
 DiscordRichPresence::DiscordRichPresence(const SharedPtr<Player> player, const SharedPtr<PlaylistManager> playlist_manager, QObject *parent)
@@ -134,9 +134,9 @@ void DiscordRichPresence::SendPresenceUpdate() {
   presence.type = 2;
   presence.status_display_type = status_display_type_;
 
-  presence.large_image_key = QString::fromLatin1(kStrawberryIconResourceName);
-  presence.small_image_key = QString::fromLatin1(kStrawberryIconResourceName);
-  presence.small_image_text = QString::fromLatin1(kStrawberryIconDescription);
+  presence.large_image_key = QString::fromLatin1(kSpeakerboxIconResourceName);
+  presence.small_image_key = QString::fromLatin1(kSpeakerboxIconResourceName);
+  presence.small_image_text = QString::fromLatin1(kSpeakerboxIconDescription);
   presence.instance = false;
 
   if (!activity_.artist.isEmpty()) {

@@ -26,8 +26,8 @@
 //   - Send output via a callback instead of GST messages (less overhead).
 //   - Removed all properties except interval and band.
 
-#ifndef GST_STRAWBERRY_FASTSPECTRUM_H
-#define GST_STRAWBERRY_FASTSPECTRUM_H
+#ifndef GST_SPEAKERBOX_FASTSPECTRUM_H
+#define GST_SPEAKERBOX_FASTSPECTRUM_H
 
 #include <functional>
 
@@ -37,17 +37,17 @@
 
 G_BEGIN_DECLS
 
-#define GST_TYPE_STRAWBERRY_FASTSPECTRUM            (gst_strawberry_fastspectrum_get_type())
-#define GST_STRAWBERRY_FASTSPECTRUM(obj)            (G_TYPE_CHECK_INSTANCE_CAST((obj), GST_TYPE_FASTSPECTRUM, GstStrawberryFastSpectrum))
-#define GST_IS_STRAWBERRY_FASTSPECTRUM(obj)         (G_TYPE_CHECK_INSTANCE_TYPE((obj), GST_TYPE_FASTSPECTRUM))
-#define GST_STRAWBERRY_FASTSPECTRUM_CLASS(klass)    (G_TYPE_CHECK_CLASS_CAST((klass), GST_TYPE_FASTSPECTRUM, GstStrawberryFastSpectrumClass))
-#define GST_IS_STRAWBERRY_FASTSPECTRUM_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE((klass), GST_TYPE_FASTSPECTRUM))
+#define GST_TYPE_SPEAKERBOX_FASTSPECTRUM            (gst_speakerbox_fastspectrum_get_type())
+#define GST_SPEAKERBOX_FASTSPECTRUM(obj)            (G_TYPE_CHECK_INSTANCE_CAST((obj), GST_TYPE_FASTSPECTRUM, GstSpeakerboxFastSpectrum))
+#define GST_IS_SPEAKERBOX_FASTSPECTRUM(obj)         (G_TYPE_CHECK_INSTANCE_TYPE((obj), GST_TYPE_FASTSPECTRUM))
+#define GST_SPEAKERBOX_FASTSPECTRUM_CLASS(klass)    (G_TYPE_CHECK_CLASS_CAST((klass), GST_TYPE_FASTSPECTRUM, GstSpeakerboxFastSpectrumClass))
+#define GST_IS_SPEAKERBOX_FASTSPECTRUM_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE((klass), GST_TYPE_FASTSPECTRUM))
 
-using GstStrawberryFastSpectrumInputData = void (*)(const guint8 *in, double *out, guint64 len, double max_value, guint op, guint nfft);
+using GstSpeakerboxFastSpectrumInputData = void (*)(const guint8 *in, double *out, guint64 len, double max_value, guint op, guint nfft);
 
-using GstStrawberryFastSpectrumOutputCallback = std::function<void(double *magnitudes, int size)>;
+using GstSpeakerboxFastSpectrumOutputCallback = std::function<void(double *magnitudes, int size)>;
 
-struct GstStrawberryFastSpectrum {
+struct GstSpeakerboxFastSpectrum {
   GstAudioFilter parent;
 
   // Properties
@@ -75,17 +75,17 @@ struct GstStrawberryFastSpectrum {
 
   GMutex lock;
 
-  GstStrawberryFastSpectrumInputData input_data;
-  GstStrawberryFastSpectrumOutputCallback output_callback;
+  GstSpeakerboxFastSpectrumInputData input_data;
+  GstSpeakerboxFastSpectrumOutputCallback output_callback;
 };
 
-struct GstStrawberryFastSpectrumClass {
+struct GstSpeakerboxFastSpectrumClass {
   GstAudioFilterClass parent_class;
   GMutex fftw_lock;
 };
 
-GType gst_strawberry_fastspectrum_get_type(void);
+GType gst_speakerbox_fastspectrum_get_type(void);
 
 G_END_DECLS
 
-#endif  // GST_STRAWBERRY_FASTSPECTRUM_H
+#endif  // GST_SPEAKERBOX_FASTSPECTRUM_H

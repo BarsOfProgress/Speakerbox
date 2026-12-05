@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -73,7 +73,7 @@ TEST(OrganizeDialogTest, DeletingWhileLoadingStopsLoading) {
   QStringList filenames;
   for (int i = 0; i < 2000; ++i) {
     const QString filename = temp_dir.filePath(QStringLiteral("%1.mp3").arg(i));
-    ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+    ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
     filenames << filename;
   }
 
@@ -117,7 +117,7 @@ TEST(OrganizeDialogTest, DeletingWhileReadingWaitsForRead) {
   ASSERT_EQ(0, ::mkfifo(QFile::encodeName(fifo_filename).constData(), 0600));
   ASSERT_EQ(0, ::mkfifo(QFile::encodeName(remaining_fifo_filename).constData(), 0600));
   const QString filename = temp_dir.filePath(u"2.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, filename));
   const QStringList filenames = QStringList() << fifo_filename << remaining_fifo_filename << filename;
 
   // Unblock reading the second FIFO after a long time, or when the test is done, so the test doesn't wait forever when it is read.
@@ -220,7 +220,7 @@ class OrganizeDialogLoadTest : public ::testing::Test {
     QStringList filenames;
     for (int i = 0; i < count; ++i) {
       const QString filename = temp_dir_.filePath(QStringLiteral("%1-%2.mp3").arg(name).arg(i));
-      if (!QFile::copy(u":/audio/strawberry.mp3"_s, filename) || !QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner)) return QStringList();
+      if (!QFile::copy(u":/audio/speakerbox.mp3"_s, filename) || !QFile::setPermissions(filename, QFile::ReadOwner | QFile::WriteOwner)) return QStringList();
       Song song(Song::Source::LocalFile);
       if (!tagger_client_->ReadFileBlocking(filename, &song).success()) return QStringList();
       song.set_title(QStringLiteral("%1 %2").arg(name).arg(i));

@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2019-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -552,18 +552,18 @@ TEST_F(SingleSong, UpdateSongLyrics) {
 
   QSignalSpy spy(&*backend_, &CollectionBackend::SongsLyricsChanged);
 
-  backend_->UpdateSongLyrics(1, false, u"strawberry lyrics"_s, static_cast<int>(Song::StorageType::Database), false, true);
+  backend_->UpdateSongLyrics(1, false, u"speakerbox lyrics"_s, static_cast<int>(Song::StorageType::Database), false, true);
 
   // Only the lyrics are to be saved to the tags, not the synchronized lyrics.
   ASSERT_EQ(1, spy.count());
   const SongList songs = *(reinterpret_cast<SongList*>(spy[0][0].data()));
   ASSERT_EQ(1, songs.count());
-  EXPECT_EQ(u"strawberry lyrics"_s, songs[0].lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, songs[0].lyrics());
   EXPECT_TRUE(spy[0][1].toBool());
   EXPECT_FALSE(spy[0][2].toBool());
 
   const Song song = backend_->GetSongById(1);
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
   EXPECT_EQ(Song::StorageType::Database, song.lyrics_storage_type());
   EXPECT_TRUE(song.synced_lyrics().isEmpty());
   EXPECT_EQ(Song::StorageType::None, song.synced_lyrics_storage_type());
@@ -577,7 +577,7 @@ TEST_F(SingleSong, UpdateSongSyncedLyrics) {
   AddDummySong();
   if (HasFatalFailure()) return;
 
-  backend_->UpdateSongLyrics(1, false, u"strawberry lyrics"_s, static_cast<int>(Song::StorageType::Tag), false, false);
+  backend_->UpdateSongLyrics(1, false, u"speakerbox lyrics"_s, static_cast<int>(Song::StorageType::Tag), false, false);
 
   QSignalSpy spy(&*backend_, &CollectionBackend::SongsLyricsChanged);
 
@@ -592,7 +592,7 @@ TEST_F(SingleSong, UpdateSongSyncedLyrics) {
   const Song song = backend_->GetSongById(1);
   EXPECT_EQ(u"[00:01.00]Line one"_s, song.synced_lyrics());
   EXPECT_EQ(Song::StorageType::Database, song.synced_lyrics_storage_type());
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
   EXPECT_EQ(Song::StorageType::Tag, song.lyrics_storage_type());
 
 }
@@ -604,7 +604,7 @@ TEST_F(SingleSong, UpdateSongLyricsNotSavingTags) {
 
   QSignalSpy spy(&*backend_, &CollectionBackend::SongsLyricsChanged);
 
-  backend_->UpdateSongLyrics(1, false, u"strawberry lyrics"_s, static_cast<int>(Song::StorageType::Database), false, false);
+  backend_->UpdateSongLyrics(1, false, u"speakerbox lyrics"_s, static_cast<int>(Song::StorageType::Database), false, false);
 
   ASSERT_EQ(1, spy.count());
   EXPECT_FALSE(spy[0][1].toBool());
@@ -665,7 +665,7 @@ TEST_F(SingleSong, UpdateSongLyricsClear) {
   AddDummySong();
   if (HasFatalFailure()) return;
 
-  backend_->UpdateSongLyrics(1, false, u"strawberry lyrics"_s, static_cast<int>(Song::StorageType::Database), false, false);
+  backend_->UpdateSongLyrics(1, false, u"speakerbox lyrics"_s, static_cast<int>(Song::StorageType::Database), false, false);
   backend_->UpdateSongLyrics(1, false, QString(), static_cast<int>(Song::StorageType::None), false, false);
 
   const Song song = backend_->GetSongById(1);
@@ -679,11 +679,11 @@ TEST_F(SingleSong, UpdateSongLyricsStorageType) {
   AddDummySong();
   if (HasFatalFailure()) return;
 
-  backend_->UpdateSongLyrics(1, false, u"strawberry lyrics"_s, static_cast<int>(Song::StorageType::Database), false, false);
+  backend_->UpdateSongLyrics(1, false, u"speakerbox lyrics"_s, static_cast<int>(Song::StorageType::Database), false, false);
 
   QSignalSpy spy(&*backend_, &CollectionBackend::SongsLyricsChanged);
 
-  backend_->UpdateSongLyricsStorageType(1, false, u"strawberry lyrics"_s, static_cast<int>(Song::StorageType::Database), static_cast<int>(Song::StorageType::Tag));
+  backend_->UpdateSongLyricsStorageType(1, false, u"speakerbox lyrics"_s, static_cast<int>(Song::StorageType::Database), static_cast<int>(Song::StorageType::Tag));
 
   // Nothing more is saved to the tags after changing the storage type.
   ASSERT_EQ(1, spy.count());
@@ -691,7 +691,7 @@ TEST_F(SingleSong, UpdateSongLyricsStorageType) {
   EXPECT_FALSE(spy[0][2].toBool());
 
   const Song song = backend_->GetSongById(1);
-  EXPECT_EQ(u"strawberry lyrics"_s, song.lyrics());
+  EXPECT_EQ(u"speakerbox lyrics"_s, song.lyrics());
   EXPECT_EQ(Song::StorageType::Tag, song.lyrics_storage_type());
 
 }
@@ -706,7 +706,7 @@ TEST_F(SingleSong, UpdateSongLyricsStorageTypeChangedLyrics) {
 
   QSignalSpy spy(&*backend_, &CollectionBackend::SongsLyricsChanged);
 
-  backend_->UpdateSongLyricsStorageType(1, false, u"strawberry lyrics"_s, static_cast<int>(Song::StorageType::Database), static_cast<int>(Song::StorageType::Tag));
+  backend_->UpdateSongLyricsStorageType(1, false, u"speakerbox lyrics"_s, static_cast<int>(Song::StorageType::Database), static_cast<int>(Song::StorageType::Tag));
   EXPECT_EQ(0, spy.count());
 
   const Song song = backend_->GetSongById(1);
@@ -1675,7 +1675,7 @@ TEST_F(ChangeDirPath, KeepsPathsOutsideDirectory) {
   Song song = MakeDummySong(1);
   song.set_url(QUrl::fromLocalFile(u"/mnt/music/album/album.flac"_s));
   song.set_cue_path(u"/mnt/music2/album/album.cue"_s);
-  song.set_art_manual(QUrl::fromLocalFile(u"/home/user/.cache/strawberry/albumcovers/cover.jpg"_s));
+  song.set_art_manual(QUrl::fromLocalFile(u"/home/user/.cache/speakerbox/albumcovers/cover.jpg"_s));
   song.set_art_automatic(QUrl::fromLocalFile(u"/mnt/music2/album/cover.jpg"_s));
   backend_->AddOrUpdateSongs(SongList() << song);
 
@@ -1685,7 +1685,7 @@ TEST_F(ChangeDirPath, KeepsPathsOutsideDirectory) {
   ASSERT_EQ(1, songs.count());
   EXPECT_EQ(QUrl::fromLocalFile(u"/mnt/newmusic/album/album.flac"_s), songs[0].url());
   EXPECT_EQ(u"/mnt/music2/album/album.cue"_s, songs[0].cue_path());
-  EXPECT_EQ(QUrl::fromLocalFile(u"/home/user/.cache/strawberry/albumcovers/cover.jpg"_s), songs[0].art_manual());
+  EXPECT_EQ(QUrl::fromLocalFile(u"/home/user/.cache/speakerbox/albumcovers/cover.jpg"_s), songs[0].art_manual());
   EXPECT_EQ(QUrl::fromLocalFile(u"/mnt/music2/album/cover.jpg"_s), songs[0].art_automatic());
 
 }

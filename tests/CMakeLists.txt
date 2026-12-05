@@ -1,6 +1,6 @@
-add_custom_target(strawberry_tests echo "Running Strawberry tests" WORKING_DIRECTORY ${CURRENT_BINARY_DIR})
+add_custom_target(speakerbox_tests echo "Running Speakerbox tests" WORKING_DIRECTORY ${CURRENT_BINARY_DIR})
 add_custom_target(build_tests WORKING_DIRECTORY ${CURRENT_BINARY_DIR})
-add_dependencies(strawberry_tests build_tests)
+add_dependencies(speakerbox_tests build_tests)
 
 add_definitions(-DGTEST_USE_OWN_TR1_TUPLE=1)
 
@@ -44,7 +44,7 @@ target_link_libraries(test_main PRIVATE
   PkgConfig::GSTREAMER_BASE
   Qt${QT_VERSION_MAJOR}::Core
   Qt${QT_VERSION_MAJOR}::Widgets
-  strawberry_lib
+  speakerbox_lib
 )
 
 add_library(test_gui_main STATIC EXCLUDE_FROM_ALL ${TEST-RESOURCE-SOURCES} src/main.cpp)
@@ -59,7 +59,7 @@ target_link_libraries(test_gui_main PRIVATE
   PkgConfig::GSTREAMER_BASE
   Qt${QT_VERSION_MAJOR}::Core
   Qt${QT_VERSION_MAJOR}::Widgets
-  strawberry_lib
+  speakerbox_lib
 )
 set_target_properties(test_gui_main PROPERTIES COMPILE_DEFINITIONS GUI)
 
@@ -94,7 +94,7 @@ macro(add_test_file test_source gui_required)
 
     add_test(NAME ${TEST_NAME} COMMAND ${CMAKE_CURRENT_BINARY_DIR}/${TEST_NAME}${CMAKE_EXECUTABLE_SUFFIX})
     set_tests_properties(${TEST_NAME} PROPERTIES TIMEOUT 600)
-    add_custom_command(TARGET strawberry_tests POST_BUILD COMMAND ${CMAKE_CTEST_COMMAND} --test-dir ${CMAKE_CURRENT_BINARY_DIR} --tests-regex "^${TEST_NAME}$" --verbose --no-tests=error VERBATIM)
+    add_custom_command(TARGET speakerbox_tests POST_BUILD COMMAND ${CMAKE_CTEST_COMMAND} --test-dir ${CMAKE_CURRENT_BINARY_DIR} --tests-regex "^${TEST_NAME}$" --verbose --no-tests=error VERBATIM)
     add_dependencies(build_tests ${TEST_NAME})
 endmacro(add_test_file)
 
@@ -280,7 +280,7 @@ if(HAVE_GLOBALSHORTCUTS)
   add_test_file(src/globalshortcutssettingspage_test.cpp true)
 endif()
 
-add_custom_target(run_strawberry_tests COMMAND ${CMAKE_CTEST_COMMAND} -V DEPENDS strawberry_tests)
+add_custom_target(run_speakerbox_tests COMMAND ${CMAKE_CTEST_COMMAND} -V DEPENDS speakerbox_tests)
 
 # Live integration tests against real lyrics provider endpoints.
 # NOT part of the default test run -- they hit the network and may fail when a provider's API changes or has an outage.

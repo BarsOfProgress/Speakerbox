@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Strawberry Music Player contributors
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -64,7 +64,7 @@ using std::make_shared;
 const Song::Source JellyfinService::kSource = Song::Source::Jellyfin;
 
 namespace {
-constexpr char kClientName[] = "Strawberry";
+constexpr char kClientName[] = "Speakerbox";
 // Property of a reply which redirect was refused, the host it redirected to.
 constexpr char kRedirectRefusedProperty[] = "jellyfin_redirect_refused";
 constexpr char kAuthEndpoint[] = "Users/AuthenticateByName";
@@ -674,7 +674,7 @@ QString JellyfinService::CreateAuthorizationHeader(const QString &access_token, 
     s.beginGroup(JellyfinSettings::kSettingsGroup);
     device_id_ = s.value(JellyfinSettings::kDeviceId).toString();
     if (device_id_.isEmpty()) {
-      device_id_ = u"strawberry-"_s + Utilities::CryptographicRandomString(16);
+      device_id_ = u"speakerbox-"_s + Utilities::CryptographicRandomString(16);
       s.setValue(JellyfinSettings::kDeviceId, device_id_);
     }
     s.endGroup();

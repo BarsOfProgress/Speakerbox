@@ -1,19 +1,19 @@
-strawberry ICON "${CMAKE_SOURCE_DIR}/dist/windows/strawberry.ico"
+speakerbox ICON "${CMAKE_SOURCE_DIR}/dist/windows/speakerbox.ico"
 1 VERSIONINFO
-FILEVERSION     ${STRAWBERRY_VERSION_MAJOR},${STRAWBERRY_VERSION_MINOR},${STRAWBERRY_VERSION_PATCH}
-PRODUCTVERSION  ${STRAWBERRY_VERSION_MAJOR},${STRAWBERRY_VERSION_MINOR},${STRAWBERRY_VERSION_PATCH}
+FILEVERSION     ${SPEAKERBOX_VERSION_MAJOR},${SPEAKERBOX_VERSION_MINOR},${SPEAKERBOX_VERSION_PATCH}
+PRODUCTVERSION  ${SPEAKERBOX_VERSION_MAJOR},${SPEAKERBOX_VERSION_MINOR},${SPEAKERBOX_VERSION_PATCH}
 BEGIN
   BLOCK "StringFileInfo"
   BEGIN
     BLOCK "080904E4"
     BEGIN
-      VALUE "CompanyName", "Strawberry"
-      VALUE "FileDescription", "Strawberry Music Player"
-      VALUE "FileVersion", "${STRAWBERRY_VERSION_DISPLAY}"
-      VALUE "InternalName", "strawberry"
-      VALUE "OriginalFilename", "strawberry.exe"
-      VALUE "ProductName", "Strawberry"
-      VALUE "ProductVersion", "${STRAWBERRY_VERSION_DISPLAY}"
+      VALUE "CompanyName", "Speakerbox"
+      VALUE "FileDescription", "Speakerbox Music Player"
+      VALUE "FileVersion", "${SPEAKERBOX_VERSION_DISPLAY}"
+      VALUE "InternalName", "speakerbox"
+      VALUE "OriginalFilename", "speakerbox.exe"
+      VALUE "ProductName", "Speakerbox"
+      VALUE "ProductVersion", "${SPEAKERBOX_VERSION_DISPLAY}"
     END
   END
 

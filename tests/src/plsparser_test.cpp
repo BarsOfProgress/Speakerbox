@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -95,8 +95,8 @@ TEST_F(PLSParserTest, LoadsEntriesWithTitleAndLength) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf1(u":/audio/strawberry.mp3"_s);
-  TemporaryResource leaf2(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf1(u":/audio/speakerbox.mp3"_s);
+  TemporaryResource leaf2(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf1.fileName()));
   ASSERT_TRUE(QFile::exists(leaf2.fileName()));
 
@@ -165,7 +165,7 @@ TEST_F(PLSParserTest, EntriesWithoutFileAreSkipped) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   const QString playlist = tmp.filePath(u"playlist.pls"_s);
@@ -183,7 +183,7 @@ TEST_F(PLSParserTest, Windows1251TitleIsDecoded) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
 
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   // Title1=Гражданская Оборона - Мы идём
@@ -212,7 +212,7 @@ TEST_F(PLSParserTest, LineBreakInTitleIsSavedOnOneLine) {
 
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
-  TemporaryResource leaf(u":/audio/strawberry.mp3"_s);
+  TemporaryResource leaf(u":/audio/speakerbox.mp3"_s);
   ASSERT_TRUE(QFile::exists(leaf.fileName()));
 
   Song song(Song::Source::LocalFile);
@@ -236,7 +236,7 @@ TEST_F(PLSParserTest, FileNameWithLineBreakIsSavedOnOneLine) {
   QTemporaryDir tmp;
   ASSERT_TRUE(tmp.isValid());
   const QString song_path = tmp.filePath(u"First\nSecond.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, song_path));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, song_path));
   ASSERT_TRUE(QFile::setPermissions(song_path, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);
@@ -261,7 +261,7 @@ TEST_F(PLSParserTest, RelativeFileNameWithLineBreakIsKeptRelative) {
   ASSERT_TRUE(tmp.isValid());
   ASSERT_TRUE(QDir(tmp.path()).mkdir(u"before"_s));
   const QString song_path = tmp.filePath(u"before/First\nSecond.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, song_path));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, song_path));
   ASSERT_TRUE(QFile::setPermissions(song_path, QFile::ReadOwner | QFile::WriteOwner | QFile::ReadUser | QFile::WriteUser));
 
   Song song(Song::Source::LocalFile);

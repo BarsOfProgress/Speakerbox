@@ -1,21 +1,21 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * This file was part of Clementine.
  * Copyright 2010, David Sansome <me@davidsansome.com>
  * Copyright 2018-2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -43,8 +43,8 @@ constexpr int kSystemTrayIconSize = 48;
 SystemTrayIcon::SystemTrayIcon(QObject *parent)
     : QSystemTrayIcon(parent),
       menu_(new QMenu),
-      icon_normal_(IconLoader::Load(u"strawberry"_s)),
-      icon_grey_(IconLoader::Load(u"strawberry-grey"_s)),
+      icon_normal_(IconLoader::Load(u"speakerbox"_s)),
+      icon_grey_(IconLoader::Load(u"speakerbox-grey"_s)),
       icon_playing_(QIcon(u":/pictures/tiny-play.png"_s)),
       icon_paused_(QIcon(u":/pictures/tiny-pause.png"_s)),
       action_play_pause_(nullptr),
@@ -114,7 +114,7 @@ void SystemTrayIcon::SetTrayiconProgress(const bool enabled) {
 void SystemTrayIcon::SetupMenu(QAction *previous, QAction *play, QAction *stop, QAction *stop_after, QAction *next, QAction *mute, QAction *love, QAction *quit) {
 
   // Creating new actions and connecting them to old ones.
-  // This allows us to use old actions without displaying shortcuts that can not be used when Strawberry's window is hidden
+  // This allows us to use old actions without displaying shortcuts that can not be used when Speakerbox's window is hidden
   menu_->addAction(previous->icon(), previous->text(), previous, &QAction::trigger);
   action_play_pause_ = menu_->addAction(play->icon(), play->text(), play, &QAction::trigger);
   action_stop_ = menu_->addAction(stop->icon(), stop->text(), stop, &QAction::trigger);

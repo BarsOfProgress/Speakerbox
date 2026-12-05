@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -187,15 +187,15 @@ TEST_F(OAuthenticatorTest, SessionIsNotRefreshedOrClearedAfterStop) {
 TEST_F(OAuthenticatorTest, AuthorizationUrlOfStartedLoginIsRejectedAfterStop) {
 
   TestUrlHandler url_handler;
-  QDesktopServices::setUrlHandler(u"strawberrytest"_s, &url_handler, "OpenUrl");
+  QDesktopServices::setUrlHandler(u"speakerboxtest"_s, &url_handler, "OpenUrl");
 
   oauth_->set_type(OAuthenticator::Type::Authorization_Code);
-  oauth_->set_authorize_url(QUrl(u"strawberrytest://authorize"_s));
-  oauth_->set_redirect_url(QUrl(u"strawberrytest://callback"_s));
+  oauth_->set_authorize_url(QUrl(u"speakerboxtest://authorize"_s));
+  oauth_->set_redirect_url(QUrl(u"speakerboxtest://callback"_s));
   oauth_->set_use_local_redirect_server(false);
   oauth_->Authenticate();
 
-  QDesktopServices::unsetUrlHandler(u"strawberrytest"_s);
+  QDesktopServices::unsetUrlHandler(u"speakerboxtest"_s);
   ASSERT_EQ(url_handler.urls().count(), 1);
   const QString state = QUrlQuery(url_handler.urls().first()).queryItemValue(u"state"_s);
   ASSERT_FALSE(state.isEmpty());
@@ -203,7 +203,7 @@ TEST_F(OAuthenticatorTest, AuthorizationUrlOfStartedLoginIsRejectedAfterStop) {
   oauth_->Stop();
 
   QSignalSpy spy_finished(&*oauth_, &OAuthenticator::AuthenticationFinished);
-  QUrl callback_url(u"strawberrytest://callback"_s);
+  QUrl callback_url(u"speakerboxtest://callback"_s);
   callback_url.setQuery(QUrlQuery({{u"code"_s, u"code"_s}, {u"state"_s, state}}));
   oauth_->ExternalAuthorizationUrlReceived(callback_url);
 
@@ -219,7 +219,7 @@ TEST_F(OAuthenticatorTest, AuthorizationUrlIsRejectedWithoutStartedLogin) {
   oauth_->set_type(OAuthenticator::Type::Authorization_Code);
 
   QSignalSpy spy_finished(&*oauth_, &OAuthenticator::AuthenticationFinished);
-  oauth_->ExternalAuthorizationUrlReceived(QUrl(u"strawberrytest://callback?code=code&state="_s));
+  oauth_->ExternalAuthorizationUrlReceived(QUrl(u"speakerboxtest://callback?code=code&state="_s));
 
   ASSERT_EQ(spy_finished.count(), 1);
   EXPECT_FALSE(spy_finished.first().value(0).toBool());
@@ -231,21 +231,21 @@ TEST_F(OAuthenticatorTest, AuthorizationUrlIsRejectedWithoutStartedLogin) {
 TEST_F(OAuthenticatorTest, AuthorizationUrlIsOnlyUsedOnce) {
 
   TestUrlHandler url_handler;
-  QDesktopServices::setUrlHandler(u"strawberrytest"_s, &url_handler, "OpenUrl");
+  QDesktopServices::setUrlHandler(u"speakerboxtest"_s, &url_handler, "OpenUrl");
 
   oauth_->set_type(OAuthenticator::Type::Authorization_Code);
-  oauth_->set_authorize_url(QUrl(u"strawberrytest://authorize"_s));
-  oauth_->set_redirect_url(QUrl(u"strawberrytest://callback"_s));
+  oauth_->set_authorize_url(QUrl(u"speakerboxtest://authorize"_s));
+  oauth_->set_redirect_url(QUrl(u"speakerboxtest://callback"_s));
   oauth_->set_use_local_redirect_server(false);
   oauth_->Authenticate();
 
-  QDesktopServices::unsetUrlHandler(u"strawberrytest"_s);
+  QDesktopServices::unsetUrlHandler(u"speakerboxtest"_s);
   ASSERT_EQ(url_handler.urls().count(), 1);
   const QString state = QUrlQuery(url_handler.urls().first()).queryItemValue(u"state"_s);
   ASSERT_FALSE(state.isEmpty());
 
   QSignalSpy spy_finished(&*oauth_, &OAuthenticator::AuthenticationFinished);
-  QUrl callback_url(u"strawberrytest://callback"_s);
+  QUrl callback_url(u"speakerboxtest://callback"_s);
   callback_url.setQuery(QUrlQuery({{u"code"_s, u"code"_s}, {u"state"_s, state}}));
   oauth_->ExternalAuthorizationUrlReceived(callback_url);
   ASSERT_TRUE(token_server_.WaitForRequest());

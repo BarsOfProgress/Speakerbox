@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -117,8 +117,8 @@ TEST(SongLoaderTest, PlainM3UWithCueWordsIsLoaded) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   ASSERT_TRUE(QDir(temp_dir.path()).mkpath(u"Tracks"_s));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, temp_dir.filePath(u"Tracks/01.flac"_s)));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, temp_dir.filePath(u"Track 02.flac"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, temp_dir.filePath(u"Tracks/01.flac"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, temp_dir.filePath(u"Track 02.flac"_s)));
   const QString filename = temp_dir.filePath(u"playlist.m3u"_s);
   {
     QFile file(filename);
@@ -204,8 +204,8 @@ TEST(SongLoaderTest, DirectoryWithCueSheetInCollectionLoadsAllTracks) {
   const QString filename = temp_dir.filePath(u"album.flac"_s);
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
   const QString other_filename = temp_dir.filePath(u"other.flac"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, other_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, other_filename));
   {
     QFile file(cue_filename);
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -241,7 +241,7 @@ TEST(SongLoaderTest, FileWithCueSheetInCollectionLoadsAllTracks) {
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"album.flac"_s);
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, filename));
   {
     QFile file(cue_filename);
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -271,7 +271,7 @@ TEST(SongLoaderTest, DirectoryWithCueSheetNotInCollectionLoadsAllTracks) {
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"album.flac"_s);
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, filename));
   {
     QFile file(cue_filename);
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -319,7 +319,7 @@ TEST(SongLoaderTest, DirectoryWithEmptyCueSheetLoadsFile) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"album.flac"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, filename));
   {
     QFile file(temp_dir.filePath(u"album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -340,7 +340,7 @@ TEST(SongLoaderTest, DirectoryWithCueSheetOfMissingFileLoadsFileWithoutError) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"album.flac"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, filename));
   {
     QFile file(temp_dir.filePath(u"album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -364,7 +364,7 @@ TEST(SongLoaderTest, DirectoryWithUnreadableCueSheetLoadsFileWithoutError) {
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
   const QString filename = temp_dir.filePath(u"album.flac"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, filename));
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
   {
     QFile file(cue_filename);
@@ -396,7 +396,7 @@ TEST(SongLoaderTest, DirectoryWithCueSheetKeepsTrackOrder) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, temp_dir.filePath(u"album.flac"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, temp_dir.filePath(u"album.flac"_s)));
   {
     QFile file(temp_dir.filePath(u"album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -422,8 +422,8 @@ TEST(SongLoaderTest, DirectoryWithCueSheetOfFilesWithOtherNamesKeepsTrackOrder) 
   ASSERT_TRUE(temp_dir.isValid());
   const QString flac_filename = temp_dir.filePath(u"album.flac"_s);
   const QString mp3_filename = temp_dir.filePath(u"bonus.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, flac_filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, mp3_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, flac_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, mp3_filename));
   {
     QFile file(temp_dir.filePath(u"album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -452,8 +452,8 @@ TEST(SongLoaderTest, DirectoryWithCueSheetOfFileInCollectionLoadsTracksOfOtherFi
   const QString flac_filename = temp_dir.filePath(u"album.flac"_s);
   const QString mp3_filename = temp_dir.filePath(u"bonus.mp3"_s);
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, flac_filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, mp3_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, flac_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, mp3_filename));
   {
     QFile file(cue_filename);
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -482,8 +482,8 @@ TEST(SongLoaderTest, DirectoryWithCueSheetReturningToFileKeepsTrackOrder) {
 
   QTemporaryDir temp_dir;
   ASSERT_TRUE(temp_dir.isValid());
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, temp_dir.filePath(u"album.flac"_s)));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, temp_dir.filePath(u"bonus.mp3"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, temp_dir.filePath(u"album.flac"_s)));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, temp_dir.filePath(u"bonus.mp3"_s)));
   {
     QFile file(temp_dir.filePath(u"album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -509,8 +509,8 @@ TEST(SongLoaderTest, DirectoryWithCueSheetReturningToFileInCollectionKeepsTrackO
   const QString flac_filename = temp_dir.filePath(u"album.flac"_s);
   const QString mp3_filename = temp_dir.filePath(u"bonus.mp3"_s);
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, flac_filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, mp3_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, flac_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, mp3_filename));
   {
     QFile file(cue_filename);
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -546,7 +546,7 @@ TEST(SongLoaderTest, DirectoryWithEmptyCueSheetOfFileInCollectionKeepsTrackOrder
   ASSERT_TRUE(temp_dir.isValid());
   const QString flac_filename = temp_dir.filePath(u"album.flac"_s);
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, flac_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, flac_filename));
   {
     QFile file(cue_filename);
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -574,7 +574,7 @@ TEST(SongLoaderTest, DirectoryWithCueSheetWithFewerTracksThanCollectionKeepsTrac
   ASSERT_TRUE(temp_dir.isValid());
   const QString flac_filename = temp_dir.filePath(u"album.flac"_s);
   const QString cue_filename = temp_dir.filePath(u"album.cue"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, flac_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, flac_filename));
   {
     QFile file(cue_filename);
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -606,8 +606,8 @@ TEST(SongLoaderTest, DirectoryWithCueSheetAndOtherFilesSortsByFilename) {
   ASSERT_TRUE(QDir().mkpath(temp_dir.filePath(u"CD2"_s)));
   const QString cue_media_filename = temp_dir.filePath(u"CD1/album.flac"_s);
   const QString other_filename = temp_dir.filePath(u"CD2/01.flac"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, cue_media_filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, other_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, cue_media_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, other_filename));
   {
     QFile file(temp_dir.filePath(u"CD1/album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -631,8 +631,8 @@ TEST(SongLoaderTest, DirectoryWithCueSheetOfTwoFilesLoadsEachTrackOnce) {
   ASSERT_TRUE(temp_dir.isValid());
   const QString flac_filename = temp_dir.filePath(u"album.flac"_s);
   const QString mp3_filename = temp_dir.filePath(u"album.mp3"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, flac_filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.mp3"_s, mp3_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, flac_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.mp3"_s, mp3_filename));
   {
     QFile file(temp_dir.filePath(u"album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -659,9 +659,9 @@ TEST(SongLoaderTest, DirectoryWithCueSheetsSharingFileLoadsTracksOfOtherFile) {
   const QString a_filename = temp_dir.filePath(u"a.flac"_s);
   const QString b_filename = temp_dir.filePath(u"b.flac"_s);
   const QString c_filename = temp_dir.filePath(u"c.flac"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, a_filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, b_filename));
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, c_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, a_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, b_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, c_filename));
   {
     QFile file(temp_dir.filePath(u"a.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -702,7 +702,7 @@ TEST(SongLoaderTest, DirectoryWithCueSheetOfFileThroughLinkLoadsTracks) {
   ASSERT_TRUE(QDir().mkpath(temp_dir.filePath(u"album"_s)));
   ASSERT_TRUE(QFile::link(temp_dir.filePath(u"album"_s), temp_dir.filePath(u"link"_s)));
   const QString flac_filename = temp_dir.filePath(u"album/album.flac"_s);
-  ASSERT_TRUE(QFile::copy(u":/audio/strawberry.flac"_s, flac_filename));
+  ASSERT_TRUE(QFile::copy(u":/audio/speakerbox.flac"_s, flac_filename));
   {
     QFile file(temp_dir.filePath(u"album/album.cue"_s));
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
@@ -783,7 +783,7 @@ class FakeHttpServer : public QTcpServer {
       data = "[playlist]\nFile1=http://example.com/stream.mp3\nTitle1=Caf\xe9\nNumberOfEntries=1\n";
     }
     else if (path.startsWith("/audio")) {
-      QFile file(u":/audio/strawberry.flac"_s);
+      QFile file(u":/audio/speakerbox.flac"_s);
       if (file.open(QIODevice::ReadOnly)) data = file.readAll();
     }
 

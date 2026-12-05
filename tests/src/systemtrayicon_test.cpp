@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -34,7 +34,7 @@ using namespace Qt::Literals::StringLiterals;
 namespace {
 
 // Regression test: the icon and tooltip were only set when the system tray was available when the icon was created, so the icon never appeared when the system tray became available later.
-// The offscreen platform used by the tests has no system tray, like a desktop which starts the system tray after Strawberry.
+// The offscreen platform used by the tests has no system tray, like a desktop which starts the system tray after Speakerbox.
 TEST(SystemTrayIconTest, IconIsSetWhenSystemTrayIsNotAvailable) {
 
   if (QSystemTrayIcon::isSystemTrayAvailable()) {

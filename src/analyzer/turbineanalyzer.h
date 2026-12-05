@@ -1,5 +1,5 @@
 /*
-   Strawberry Music Player
+   Speakerbox Music Player
    This file was part of Clementine.
    Copyright 2003, Stanislav Karchebny <berkus@users.sf.net>
    Copyright 2009-2010, David Sansome <davidsansome@gmail.com>

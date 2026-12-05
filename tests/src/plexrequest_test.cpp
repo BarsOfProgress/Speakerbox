@@ -1,19 +1,19 @@
 /*
- * Strawberry Music Player
+ * Speakerbox Music Player
  * Copyright 2026, Jonas Kvinge <jonas@jkvinge.net>
  *
- * Strawberry is free software: you can redistribute it and/or modify
+ * Speakerbox is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Strawberry is distributed in the hope that it will be useful,
+ * Speakerbox is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Strawberry.  If not, see <http://www.gnu.org/licenses/>.
+ * along with Speakerbox.  If not, see <http://www.gnu.org/licenses/>.
  *
  */
 
@@ -139,7 +139,7 @@ TEST(PlexRequestTest, SchemaUpdateRemovesTokenFromCoverUrls) {
   QSqlQuery q(db);
 
   ASSERT_TRUE(q.exec(u"INSERT INTO plex_songs (url, art_automatic) VALUES ('plex:/library/parts/1/file.flac', 'https://plex.example:32400/library/metadata/1/thumb/2?X-Plex-Token=secret')"_s));
-  ASSERT_TRUE(q.exec(u"INSERT INTO plex_songs (url, art_automatic) VALUES ('plex:/library/parts/2/file.flac', 'file:///home/user/.cache/strawberry/plexalbumcovers/metadata-2-thumb-3.jpg')"_s));
+  ASSERT_TRUE(q.exec(u"INSERT INTO plex_songs (url, art_automatic) VALUES ('plex:/library/parts/2/file.flac', 'file:///home/user/.cache/speakerbox/plexalbumcovers/metadata-2-thumb-3.jpg')"_s));
   ASSERT_TRUE(q.exec(u"INSERT INTO playlist_items (playlist, source, art_automatic) VALUES (1, 13, 'https://plex.example:32400/library/metadata/1/thumb/2?X-Plex-Token=secret')"_s));
   // Other sources are not changed.
   ASSERT_TRUE(q.exec(u"INSERT INTO playlist_items (playlist, source, art_automatic) VALUES (1, 5, 'https://images.example/art.jpg?X-Plex-Token=keep')"_s));
@@ -153,7 +153,7 @@ TEST(PlexRequestTest, SchemaUpdateRemovesTokenFromCoverUrls) {
   ASSERT_TRUE(q.next());
   EXPECT_EQ(u"https://plex.example:32400/library/metadata/1/thumb/2"_s, q.value(0).toString());
   ASSERT_TRUE(q.next());
-  EXPECT_EQ(u"file:///home/user/.cache/strawberry/plexalbumcovers/metadata-2-thumb-3.jpg"_s, q.value(0).toString());
+  EXPECT_EQ(u"file:///home/user/.cache/speakerbox/plexalbumcovers/metadata-2-thumb-3.jpg"_s, q.value(0).toString());
 
   ASSERT_TRUE(q.exec(u"SELECT art_automatic FROM playlist_items ORDER BY ROWID"_s));
   ASSERT_TRUE(q.next());

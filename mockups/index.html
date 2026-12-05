@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speakerbox · Desktop UI concept</title>
+<style>
+:root{color-scheme:dark;--base:#10131c;--side:#171b27;--panel:#1d2232;--line:#2b3144;--text:#f2effb;--muted:#a7acc4;--accent:#c8b5ff;--ink:#1e1239;--select:#2d2443}
+:root[data-theme="light"]{color-scheme:light;--base:#f9f7fc;--side:#eeebf5;--panel:#fff;--line:#dfd9eb;--text:#211c30;--muted:#5b546d;--accent:#633dc1;--ink:#fff;--select:#eae0ff}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--base);font:14px/1.45 system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.header{height:68px;display:flex;align-items:center;gap:12px;padding:0 24px;background:var(--side);border-bottom:1px solid var(--line)}
+.header img{width:38px;height:38px}
+.brand{font-size:19px;font-weight:740;letter-spacing:-.5px}
+.theme{margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 12px}
+.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:calc(100vh - 170px)}
+aside{background:var(--side);border-right:1px solid var(--line);padding:24px 14px}
+aside h2{font-size:12px;color:var(--muted);margin:11px 12px 10px;font-weight:650}
+aside a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);padding:9px 12px;border-radius:8px;margin:2px 0}
+aside a.active{background:var(--select);color:var(--accent);font-weight:700}
+aside a:hover{background:var(--panel)}
+aside hr{border:0;border-top:1px solid var(--line);margin:21px 8px}
+main{padding:28px 38px 32px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.search{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:8px 13px;width:min(280px,65%)}
+.search::placeholder{color:var(--muted)}
+.caption{font-size:13px;color:var(--muted)}
+.hero{display:flex;align-items:center;gap:24px;padding:22px;border-radius:15px;background:var(--panel);border:1px solid var(--line)}
+.art{position:relative;overflow:hidden;flex:none;width:146px;aspect-ratio:1;border-radius:10px;background:repeating-radial-gradient(ellipse at 68% 66%,transparent 0 7px,#ecb6ff73 8px 9px,transparent 10px 14px),radial-gradient(ellipse at 17% 16%,#f4a879,transparent 62%),linear-gradient(145deg,#734783 24%,#30275f 65%,#161b35)}
+.art::after{content:"";position:absolute;inset:45% -20% -45%;transform:rotate(-19deg);background:linear-gradient(25deg,#191736 10%,#6e4b99 80%);border-top:1px solid #e8baec}
+.eyebrow{font-size:13px;color:var(--accent);font-weight:700}
+h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.065em;line-height:1.05;margin:5px 0 8px}
+p{margin:0;color:var(--muted)}
+.action{margin-top:14px;border:0;border-radius:8px;background:var(--accent);color:var(--ink);font-weight:750;padding:8px 16px}
+.queue{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 6px}
+.queue h2{font-size:19px;margin:0;letter-spacing:-.02em}
+table{border-collapse:separate;border-spacing:0 3px;width:100%;text-align:left}
+th,td{padding:8px 12px}
+th{color:var(--muted);font-size:12px;font-weight:600;border-bottom:1px solid var(--line)}
+td{color:var(--muted)}
+td:nth-child(2){color:var(--text);font-weight:640}
+td:first-child{width:44px}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+tbody tr.selected{background:var(--select)}
+tbody tr.selected td:first-child,tbody tr.selected td:nth-child(2){color:var(--accent)}
+tr td:first-child{border-radius:8px 0 0 8px}
+tr td:last-child{border-radius:0 8px 8px 0}
+.player{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:20px;align-items:center;min-height:102px;padding:12px 24px;border-top:1px solid var(--line);background:var(--side)}
+.track{display:flex;align-items:center;gap:11px}
+.track .art{width:48px;border-radius:7px}
+.track p{font-size:12px}
+.controls{text-align:center}
+.transport{display:flex;justify-content:center;align-items:center;gap:13px}
+.transport button{border:0;background:transparent;border-radius:50%;height:34px;min-width:34px;font-size:16px}
+.transport .play{background:var(--accent);color:var(--ink);font-size:14px}
+.seek{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin-top:7px}
+input[type=range]{accent-color:var(--accent);width:100%;height:4px}
+.volume{justify-self:end;display:flex;align-items:center;gap:10px;color:var(--muted);width:min(100%,136px)}
+@media(max-width:760px){.shell{grid-template-columns:148px minmax(0,1fr)}main{padding:20px}.hero .art{width:95px}td:nth-child(4),th:nth-child(4){display:none}.player{gap:10px;padding:12px}.volume{width:70px}}
+@media(max-width:525px){.shell{display:block}aside{display:none}.hero{gap:13px;padding:14px}main{padding:14px}.player{grid-template-columns:1fr 1fr}.volume{display:none}td:nth-child(3),th:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header class="header"><img src="speakerbox.png" alt=""><span class="brand">Speakerbox</span><button class="theme" type="button">Light mode</button></header>
+<div class="shell">
+<aside aria-label="Library navigation">
+<h2>Library</h2>
+<a href="#collection">▤ &nbsp; Collection</a>
+<a href="#collection">◉ &nbsp; Albums</a>
+<a href="#collection">▱ &nbsp; Files</a>
+<a href="#collection">◌ &nbsp; Radio</a>
+<hr>
+<h2>Playlists</h2>
+<a class="active" href="#collection" aria-current="page">≡ &nbsp; After Hours</a>
+<a href="#collection">≡ &nbsp; Sunday Rotation</a>
+<a href="#collection">≡ &nbsp; Listening Room</a>
+</aside>
+<main id="collection">
+<div class="tools"><span class="caption">Playlists / After Hours</span><input class="search" type="search" aria-label="Filter tracks" placeholder="Filter tracks"></div>
+<section class="hero" aria-label="Playlist overview">
+<div class="art" aria-hidden="true"></div>
+<div><div class="eyebrow">Playlist</div><h1>After Hours</h1><p>6 tracks · 30 min</p><button class="action" type="button">▶ &nbsp; Play playlist</button></div>
+</section>
+<div class="queue"><h2>Tracks</h2><span class="caption">Local library</span></div>
+<table aria-label="Tracks"><thead><tr><th>#</th><th>Title</th><th>Artist</th><th>Album</th><th>Time</th></tr></thead><tbody></tbody></table>
+</main>
+</div>
+<footer class="player" aria-label="Playback controls">
+<div class="track"><div class="art" aria-hidden="true"></div><div><strong id="playing"></strong><p id="artist"></p></div></div>
+<div class="controls"><div class="transport"><button id="prev" aria-label="Previous track">⏮</button><button id="toggle" class="play" aria-label="Pause">❚❚</button><button id="next" aria-label="Next track">⏭</button></div><div class="seek"><span id="position">1:42</span><input type="range" id="seek" aria-label="Track position" min="0" value="102"><span id="duration"></span></div></div>
+<label class="volume">Volume <input type="range" aria-label="Volume" value="73"></label>
+</footer>
+<script>
+const tracks = [
+  ['Carbon Tape','Static Harbour','Soft Focus','4:48'],
+  ['Night Signal','Glass Atlas','Night Signal','5:26'],
+  ['Slow Array','Mira Vale','Blue Circuit','4:12'],
+  ['Parallel Lines','Static Harbour','Soft Focus','5:50'],
+  ['Second Room','Noa Fields','Late Index','4:36'],
+  ['Last Light','Glass Atlas','Night Signal','5:19'],
+];
+const body = document.querySelector('tbody');
+const seek = document.querySelector('#seek');
+const toggle = document.querySelector('#toggle');
+const theme = document.querySelector('.theme');
+let active = 1;
+let playing = true;
+function select(index, reset = true) {
+  active = (index + tracks.length) % tracks.length;
+  const [title, artist, , time] = tracks[active];
+  document.querySelector('#playing').textContent = title;
+  document.querySelector('#artist').textContent = artist;
+  document.querySelector('#duration').textContent = time;
+  const [minutes, seconds] = time.split(':').map(Number);
+  seek.max = minutes * 60 + seconds;
+  if (reset) { seek.value = 0; showPosition(); }
+  for (const row of body.rows) {
+    const current = Number(row.dataset.index) === active;
+    row.classList.toggle('selected', current);
+    row.cells[0].textContent = current ? '▶' : Number(row.dataset.index) + 1;
+  }
+}
+function showPosition() {
+  const seconds = Number(seek.value);
+  document.querySelector('#position').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+function setPlaying(state) {
+  playing = state;
+  toggle.textContent = playing ? '❚❚' : '▶';
+  toggle.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+}
+function setTheme(name) {
+  document.documentElement.dataset.theme = name;
+  theme.textContent = name === 'light' ? 'Dark mode' : 'Light mode';
+}
+tracks.forEach((track, index) => {
+  const row = body.insertRow();
+  row.dataset.index = index;
+  row.tabIndex = 0;
+  for (const value of [index + 1, ...track]) row.insertCell().textContent = value;
+  function playTrack() { select(index); setPlaying(true); }
+  row.addEventListener('click', playTrack);
+  row.addEventListener('keydown', event => { if (event.key === 'Enter') playTrack(); });
+});
+document.querySelector('.search').addEventListener('input', event => {
+  const query = event.target.value.trim().toLowerCase();
+  for (const row of body.rows) row.hidden = !tracks[row.dataset.index].join(' ').toLowerCase().includes(query);
+});
+theme.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+seek.addEventListener('input', showPosition);
+toggle.addEventListener('click', () => setPlaying(!playing));
+document.querySelector('#prev').addEventListener('click', () => select(active - 1));
+document.querySelector('#next').addEventListener('click', () => select(active + 1));
+document.querySelector('.action').addEventListener('click', () => { select(0); setPlaying(true); });
+setTheme(new URLSearchParams(location.search).get('theme') === 'light' ? 'light' : 'dark');
+select(active, false);
+</script>
+</body>
+</html>
