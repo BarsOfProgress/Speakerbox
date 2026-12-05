@@ -443,14 +443,14 @@ MainWindow::MainWindow(Application *app,
   StyleHelper::setBaseColor(palette().color(QPalette::Highlight).darker());
 
   // Add tabs to the fancy tab widget
-  ui_->tabs->AddTab(context_view_, u"context"_s, IconLoader::Load(u"speakerbox"_s, true, 0, 32), tr("Context"));
-  ui_->tabs->AddTab(collection_view_, u"collection"_s, IconLoader::Load(u"library-music"_s, true, 0, 32), tr("Collection"));
-  ui_->tabs->AddTab(queue_view_, u"queue"_s, IconLoader::Load(u"footsteps"_s, true, 0, 32), tr("Queue"));
-  ui_->tabs->AddTab(playlist_list_, u"playlists"_s, IconLoader::Load(u"view-media-playlist"_s, true, 0, 32), tr("Playlists"));
-  ui_->tabs->AddTab(smartplaylists_view_, u"smartplaylists"_s, IconLoader::Load(u"view-media-playlist"_s, true, 0, 32), tr("Smart playlists"));
-  ui_->tabs->AddTab(file_view_, u"files"_s, IconLoader::Load(u"document-open"_s, true, 0, 32), tr("Files"));
-  ui_->tabs->AddTab(radio_view_, u"radios"_s, IconLoader::Load(u"radio"_s, true, 0, 32), tr("Radios"));
-  ui_->tabs->AddTab(device_view_, u"devices"_s, IconLoader::Load(u"device"_s, true, 0, 32), tr("Devices"));
+  ui_->tabs->AddTab(context_view_, u"context"_s, QIcon(u":/icons/navigation/context.png"_s), tr("Context"));
+  ui_->tabs->AddTab(collection_view_, u"collection"_s, QIcon(u":/icons/navigation/collection.png"_s), tr("Collection"));
+  ui_->tabs->AddTab(queue_view_, u"queue"_s, QIcon(u":/icons/navigation/queue.png"_s), tr("Queue"));
+  ui_->tabs->AddTab(playlist_list_, u"playlists"_s, QIcon(u":/icons/navigation/playlists.png"_s), tr("Playlists"));
+  ui_->tabs->AddTab(smartplaylists_view_, u"smartplaylists"_s, QIcon(u":/icons/navigation/smart-playlists.png"_s), tr("Smart playlists"));
+  ui_->tabs->AddTab(file_view_, u"files"_s, QIcon(u":/icons/navigation/files.png"_s), tr("Files"));
+  ui_->tabs->AddTab(radio_view_, u"radios"_s, QIcon(u":/icons/navigation/radios.png"_s), tr("Radios"));
+  ui_->tabs->AddTab(device_view_, u"devices"_s, QIcon(u":/icons/navigation/devices.png"_s), tr("Devices"));
   // Add the streaming services which are enabled, before the order of the tabs is loaded.
   ReloadStreamingServices(true);
 

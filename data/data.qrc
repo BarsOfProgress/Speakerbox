@@ -1,5 +1,13 @@
 <RCC>
     <qresource prefix="/">
+        <file>icons/navigation/context.png</file>
+        <file>icons/navigation/collection.png</file>
+        <file>icons/navigation/queue.png</file>
+        <file>icons/navigation/playlists.png</file>
+        <file>icons/navigation/smart-playlists.png</file>
+        <file>icons/navigation/files.png</file>
+        <file>icons/navigation/radios.png</file>
+        <file>icons/navigation/devices.png</file>
         <file>schema/schema.sql</file>
         <file>schema/schema-10.sql</file>
         <file>schema/schema-11.sql</file>
