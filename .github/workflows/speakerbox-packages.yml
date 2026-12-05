@@ -1,0 +1,143 @@
+name: Speakerbox packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+            dependencies: strawberry-macos-dependencies
+            version: 0.1.422
+            sha256: 3ec5bc9a2e22e08d9c5af159864742e3573f44927060baf37d4e7b9b69388c51
+          - arch: x86_64
+            runner: macos-15-intel
+            dependencies: strawberry-macos-dependencies-legacy
+            version: 0.1.168
+            sha256: 0d3fb88c5d9f1bee3c64b7c7d459c13e950d5139781e2b9f3e3832085f71e296
+    runs-on: ${{ matrix.runner }}
+    env:
+      DEPENDENCY_PREFIX: /opt/strawberry_macos_${{ matrix.arch }}_release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Install upstream build dependencies
+        shell: bash
+        run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          archive="strawberry-macos-${{ matrix.arch }}-release.tar.xz"
+          curl --fail --retry 3 --location --output "$archive" \
+            "https://github.com/strawberrymusicplayer/${{ matrix.dependencies }}/releases/download/${{ matrix.version }}/$archive"
+          echo "${{ matrix.sha256 }}  $archive" | shasum -a 256 -c
+          sudo tar -C / -xf "$archive"
+          rm "$archive"
+          echo "$DEPENDENCY_PREFIX/bin" >> "$GITHUB_PATH"
+          qtcore="$DEPENDENCY_PREFIX/lib/QtCore.framework/QtCore"
+          if [ ! -f "$qtcore" ]; then qtcore="$DEPENDENCY_PREFIX/lib/libQt6Core.dylib"; fi
+          target=$(otool -l "$qtcore" | awk '/LC_BUILD_VERSION/ { b = 1 } /LC_VERSION_MIN_MACOSX/ { v = 1 } !found && ((b && $1 == "minos") || (v && $1 == "version")) { print $2; found = 1 }')
+          test -n "$target"
+          echo "MACOSX_DEPLOYMENT_TARGET=$target" >> "$GITHUB_ENV"
+
+      - name: Configure and build
+        shell: bash
+        env:
+          PKG_CONFIG_PATH: ${{ env.DEPENDENCY_PREFIX }}/lib/pkgconfig
+          LDFLAGS: -L${{ env.DEPENDENCY_PREFIX }}/lib -Wl,-rpath,${{ env.DEPENDENCY_PREFIX }}/lib
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$DEPENDENCY_PREFIX/lib/cmake" -DICU_ROOT="$DEPENDENCY_PREFIX" \
+            -DUSE_BUNDLE=ON -DENABLE_SPOTIFY=OFF
+          cmake --build build --target deploy --parallel 3
+
+      - name: Verify and package the app
+        shell: bash
+        run: |
+          executable=build/speakerbox.app/Contents/MacOS/speakerbox
+          test "$(lipo -archs "$executable")" = "${{ matrix.arch }}"
+          codesign --force --deep --sign - build/speakerbox.app
+          codesign --verify --deep --strict build/speakerbox.app
+          "$executable" --version
+          mkdir -p disk-image packages
+          ditto build/speakerbox.app disk-image/Speakerbox.app
+          ln -s /Applications disk-image/Applications
+          cp COPYING disk-image/
+          image="packages/Speakerbox-macOS-${{ matrix.arch }}.dmg"
+          hdiutil create -volname Speakerbox -srcfolder disk-image -format UDZO "$image"
+          hdiutil verify "$image"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos-${{ matrix.arch }}
+          path: packages/*.dmg
+          if-no-files-found: error
+
+  windows:
+    name: Windows x86_64
+    runs-on: ubuntu-24.04
+    container:
+      image: jonaski/strawberry-mxe-x86_64-release
+    defaults:
+      run:
+        shell: bash
+    env:
+      MXE_PREFIX: /strawberry-mxe/usr/x86_64-w64-mingw32.shared
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Configure and build
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          export PATH="/strawberry-mxe/usr/bin:$PATH"
+          export PKG_CONFIG_PATH="$MXE_PREFIX/lib/pkgconfig"
+          cmake -S . -B build -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_FIND_ROOT_PATH="$MXE_PREFIX" -DCMAKE_PREFIX_PATH="$MXE_PREFIX/qt6" \
+            -DCMAKE_C_COMPILER=x86_64-w64-mingw32.shared-gcc \
+            -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32.shared-g++ \
+            -DCMAKE_RC_COMPILER=x86_64-w64-mingw32.shared-windres \
+            -DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY -DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
+            -DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER \
+            -DENABLE_GIO=OFF -DENABLE_MTP=OFF -DENABLE_GPOD=OFF -DENABLE_SPOTIFY=OFF
+          cmake --build build --parallel 4
+
+      - name: Bundle dependencies and build installer
+        working-directory: build
+        run: |
+          export PATH="/strawberry-mxe/usr/bin:$PATH"
+          x86_64-w64-mingw32.shared-objdump -f speakerbox.exe | grep -F pei-x86-64
+          mkdir -p gio-modules platforms sqldrivers tls imageformats styles gstreamer-plugins nsisplugins
+          cp "$MXE_PREFIX"/lib/gio/modules/{libgiognutls.dll,libgioopenssl.dll} gio-modules/
+          cp "$MXE_PREFIX"/qt6/plugins/platforms/qwindows.dll platforms/
+          cp "$MXE_PREFIX"/qt6/plugins/styles/qmodernwindowsstyle.dll styles/
+          cp "$MXE_PREFIX"/qt6/plugins/tls/{qschannelbackend.dll,qopensslbackend.dll} tls/
+          cp "$MXE_PREFIX"/qt6/plugins/sqldrivers/qsqlite.dll sqldrivers/
+          cp "$MXE_PREFIX"/qt6/plugins/imageformats/{qgif.dll,qico.dll,qjpeg.dll,qtiff.dll,qjp2.dll,qwebp.dll} imageformats/
+          cp "$MXE_PREFIX"/bin/gstreamer-1.0/*.dll gstreamer-plugins/
+          cp "$MXE_PREFIX"/bin/{sqlite3.exe,gst-launch-1.0.exe,gst-play-1.0.exe,gst-discoverer-1.0.exe,libsoup-3.0-0.dll,libnghttp2.dll} .
+          /strawberry-mxe/tools/copydlldeps.sh -c -d . -F . -F platforms -F styles -F imageformats -F tls -F sqldrivers -F gstreamer-plugins -R "$MXE_PREFIX"
+          find . -type f \( -iname '*.dll' -o -iname '*.exe' \) -exec x86_64-w64-mingw32.shared-strip {} +
+          cp ../dist/windows/*.nsh ../dist/windows/*.ico ../COPYING .
+          makensis speakerbox.nsi
+          mkdir -p ../packages
+          mv SpeakerboxSetup-*.exe ../packages/Speakerbox-Windows-x86_64.exe
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x86_64
+          path: packages/*.exe
+          if-no-files-found: error
