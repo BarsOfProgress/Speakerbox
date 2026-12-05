@@ -2,12 +2,22 @@ name: Speakerbox packages
 
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to package
+        type: choice
+        default: all
+        options:
+          - all
+          - macos
+          - windows
 
 permissions:
   contents: read
 
 jobs:
   macos:
+    if: inputs.platform != 'windows'
     name: macOS ${{ matrix.arch }}
     strategy:
       fail-fast: false
@@ -84,6 +94,7 @@ jobs:
           if-no-files-found: error
 
   windows:
+    if: inputs.platform != 'macos'
     name: Windows x86_64
     runs-on: ubuntu-24.04
     container:
