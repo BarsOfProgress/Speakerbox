@@ -4,11 +4,7 @@ Speakerbox is an independent fork of [Strawberry Music Player](https://github.co
 
 Credit for the original player goes to Jonas Kvinge and the Strawberry contributors. Strawberry itself builds on Clementine. Speakerbox keeps that development history and adds its own branding and interface changes. The source is distributed under the GPL. See [COPYING](COPYING).
 
-## UI mockups
-
-[Interactive preview](mockups/index.html) · [Dark mockup](mockups/dark.png) · [Light mockup](mockups/light.png)
-
-The concepts show a playlist overview and a full-width playback bar. The native app uses a smaller refresh with new artwork, palette-aware surfaces, and updated playback controls.
+![Speakerbox showing the Collection tree and a playlist in its dark theme](docs/speakerbox-screenshot.png)
 
 Speakerbox starts with its own settings and collection. To import an existing music library, add its folders in **Settings → Collection**.
 
