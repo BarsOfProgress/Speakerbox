@@ -176,7 +176,6 @@ void AppearanceSettingsPage::Load() {
 
   // Tabbar background color
   bool tabbar_system_color = s.value(kTabBarSystemColor, kDefaultTabBarSystemColor).toBool();
-  ui_->tabbar_gradient->setChecked(s.value(kTabBarGradient, kDefaultTabBarGradient).toBool());
   ui_->tabbar_system_color->setChecked(tabbar_system_color);
   ui_->tabbar_custom_color->setChecked(!tabbar_system_color);
 
@@ -306,7 +305,6 @@ void AppearanceSettingsPage::Save() {
 
   // Tabbar background color
   s.setValue(kTabBarSystemColor, ui_->tabbar_system_color->isChecked());
-  s.setValue(kTabBarGradient, ui_->tabbar_gradient->isChecked());
   s.setValue(kTabBarColor, current_tabbar_bg_color_);
 
   // Currently playing song color

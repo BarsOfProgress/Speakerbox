@@ -26,7 +26,6 @@
 #include <QHash>
 #include <QString>
 #include <QIcon>
-#include <QPixmap>
 #include <QColor>
 
 class QMenu;
@@ -75,7 +74,6 @@ class FancyTabWidget : public QTabWidget {
 
   void AddSpacer();
   void AddBottomWidget(QWidget *widget_view);
-  void SetBackgroundPixmap(const QPixmap &pixmap);
   int IndexOfTab(QWidget *widget);
 
   static QColor DefaultTabbarBgColor();
@@ -100,7 +98,6 @@ class FancyTabWidget : public QTabWidget {
   void CurrentTabChanged(const int idx);
 
  private:
-  QPixmap background_pixmap_;
   QMenu *menu_;
   Mode mode_;
   QWidget *bottom_widget_;
@@ -108,7 +105,6 @@ class FancyTabWidget : public QTabWidget {
   QHash<QWidget*, FancyTabData*> tabs_;
 
   bool bg_color_system_;
-  bool bg_gradient_;
   QColor bg_color_;
   int iconsize_smallsidebar_;
   int iconsize_largesidebar_;

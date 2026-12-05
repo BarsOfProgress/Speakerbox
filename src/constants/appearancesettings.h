@@ -59,7 +59,6 @@ constexpr char kColorBrightText[] = "color_bright_text";
 constexpr char kColorPlaceholderText[] = "color_placeholder_text";
 
 constexpr char kTabBarSystemColor[] = "tab_system_color";
-constexpr char kTabBarGradient[] = "tab_gradient";
 constexpr char kTabBarColor[] = "tab_color";
 
 constexpr char kPlaylistPlayingSongColor[] = "playlist_playing_song_color";
@@ -86,7 +85,6 @@ constexpr bool kDefaultDarkMode = false;
 constexpr bool kDefaultSystemIcons = false;
 constexpr bool kDefaultUseCustomColorSet = false;
 constexpr bool kDefaultTabBarSystemColor = false;
-constexpr bool kDefaultTabBarGradient = true;
 
 constexpr BackgroundImageType kDefaultBackgroundImageType = BackgroundImageType::Default;
 constexpr BackgroundImagePosition kDefaultBackgroundImagePosition = BackgroundImagePosition::BottomRight;

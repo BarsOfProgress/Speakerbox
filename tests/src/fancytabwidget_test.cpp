@@ -26,35 +26,18 @@
 #include <QString>
 #include <QIcon>
 #include <QImage>
-#include <QPixmap>
-#include <QPixmapCache>
-#include <QSet>
-#include <QRgb>
 #include <QColor>
-#include <QScopeGuard>
+#include <QPalette>
 #include <QMenu>
 #include <QContextMenuEvent>
 #include <QTest>
 
-#include "core/stylehelper.h"
 #include "widgets/fancytabwidget.h"
 #include "widgets/fancytabbar.h"
 
 using namespace Qt::Literals::StringLiterals;
 
 namespace {
-
-// Returns the number of different colors in a column of the image, between the rows.
-qsizetype ColorsInColumn(const QImage &image, const int x, const int top, const int bottom) {
-
-  QSet<QRgb> colors;
-  for (int y = top; y <= bottom; ++y) {
-    colors.insert(image.pixel(x, y));
-  }
-
-  return colors.count();
-
-}
 
 // Returns true when the menu of the tab widget is shown after the context menu event at the position, and closes the menu.
 bool ContextMenuShown(FancyTabWidget *tabs, const QPoint &pos) {
@@ -98,52 +81,7 @@ TEST(FancyTabWidgetTest, ContextMenuShownForTabBar) {
 
 }
 
-// Regression test: the background graphics of the sidebar was only drawn in its own width, so the sidebar with labels, which is wider, had no background graphics on the right side.
-TEST(FancyTabWidgetTest, BackgroundPixmapFillsWideSidebar) {
-
-  QPixmapCache::clear();
-
-  const QPixmap background_pixmap(u":/pictures/sidebar-background.png"_s);
-  ASSERT_FALSE(background_pixmap.isNull());
-
-  FancyTabWidget tabs;
-  tabs.SetBackgroundPixmap(background_pixmap);
-  // A long label makes the sidebar wider than the background graphics.
-  // Add the tab like the main window does, the label is taken from the tab data, which InsertTab() with a label doesn't set.
-  QWidget *view = new QWidget;
-  tabs.AddTab(view, u"smartplaylists"_s, QIcon(), u"Intelligente Wiedergabelisten"_s);
-  ASSERT_TRUE(tabs.EnableTab(view));
-  tabs.SetMode(FancyTabWidget::Mode::LargeSidebar);
-  tabs.resize(600, 600);
-
-  // Show the widget, so the sidebar is laid out with the width of the label, otherwise it has the default width of the tab bar.
-  tabs.show();
-  QCoreApplication::processEvents();
-
-  const QImage image = tabs.grab().toImage();
-  const int sidebar_width = tabs.tabBar()->width();
-  ASSERT_GT(sidebar_width, background_pixmap.width() + 10);
-
-  // The image is in device pixels, the widget coordinates are in logical pixels.
-  const qreal device_pixel_ratio = image.devicePixelRatio();
-  const auto column = [device_pixel_ratio](const int x) { return static_cast<int>(x * device_pixel_ratio); };
-
-  // Below the tab, only the background is drawn, the gradient is horizontal, so a column without the graphics has one color.
-  const int top = image.height() / 2;
-  const int bottom = image.height() - 1;
-  EXPECT_GT(ColorsInColumn(image, column(background_pixmap.width() / 2), top, bottom), 1);
-  EXPECT_GT(ColorsInColumn(image, column(background_pixmap.width() + 5), top, bottom), 1);
-  EXPECT_GT(ColorsInColumn(image, column(sidebar_width - 5), top, bottom), 1);
-
-}
-
-// Regression test: the cached background of the sidebar was kept when the base color of StyleHelper changed with the palette, so with a custom background color, which doesn't change with the palette, the sidebar kept the old border and shadow.
-TEST(FancyTabWidgetTest, BackgroundDrawnAgainWhenBaseColorChanges) {
-
-  QPixmapCache::clear();
-  // The base color is restored also when the test returns early.
-  const QScopeGuard restore_base_color([requested_base_color = StyleHelper::requestedBaseColor()]() { StyleHelper::setBaseColor(requested_base_color); });
-  StyleHelper::setBaseColor(QColor(0x30, 0x60, 0xC0));
+TEST(FancyTabWidgetTest, SidebarMatchesPaneBackgroundAfterPaletteChange) {
 
   FancyTabWidget tabs;
   QWidget *view = new QWidget;
@@ -154,21 +92,21 @@ TEST(FancyTabWidgetTest, BackgroundDrawnAgainWhenBaseColorChanges) {
   tabs.show();
   QCoreApplication::processEvents();
 
-  // The border is drawn in the last column of the sidebar, below the tab only the background is drawn.
-  const auto border_color = [&tabs]() {
+  for (const QColor &color : {QColor(245, 245, 245), QColor(30, 32, 37)}) {
+    QPalette palette = tabs.palette();
+    palette.setColor(QPalette::Base, color);
+    tabs.setPalette(palette);
+
     const QImage image = tabs.grab().toImage();
-    const int x = static_cast<int>((tabs.tabBar()->width() - 1) * image.devicePixelRatio());
-    return QColor(image.pixel(x, image.height() - 2));
-  };
-
-  EXPECT_EQ(StyleHelper::borderColor().rgb(), border_color().rgb());
-
-  // The background color of the sidebar is kept, like a custom background color, only the base color changes.
-  StyleHelper::setBaseColor(QColor(0xC0, 0x40, 0x30));
-  EXPECT_EQ(StyleHelper::borderColor().rgb(), border_color().rgb());
+    const qreal scale = image.devicePixelRatio();
+    const int width = tabs.tabBar()->width();
+    ASSERT_GT(width, 10);
+    const int row = image.height() - 5;
+    EXPECT_EQ(color, image.pixelColor(static_cast<int>(5 * scale), row));
+    EXPECT_EQ(color, image.pixelColor(static_cast<int>((width - 5) * scale), row));
+  }
 
 }
-
 TEST(FancyTabWidgetTest, RemoveTabRemovesShownTab) {
 
   FancyTabWidget tabs;

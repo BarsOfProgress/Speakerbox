@@ -160,13 +160,6 @@
        </widget>
       </item>
       <item>
-       <widget class="QCheckBox" name="tabbar_gradient">
-        <property name="text">
-         <string>Use gradient background</string>
-        </property>
-       </widget>
-      </item>
-      <item>
        <layout class="QHBoxLayout" name="layout_tabbar_color">
         <item>
          <widget class="QLabel" name="label_tabbar_color">
@@ -688,7 +681,6 @@
   <tabstop>button_reset_colors</tabstop>
   <tabstop>tabbar_system_color</tabstop>
   <tabstop>tabbar_custom_color</tabstop>
-  <tabstop>tabbar_gradient</tabstop>
   <tabstop>select_tabbar_color</tabstop>
   <tabstop>playlist_playing_song_color_system</tabstop>
   <tabstop>playlist_playing_song_color_custom</tabstop>

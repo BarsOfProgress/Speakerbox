@@ -65,7 +65,10 @@ QToolButton::menu-button[accessibleName="MenuPopupToolButton"] {
   border: none;
 }
 
-QWidget#centralWidget QWidget#sidebar_layout,
+QWidget#centralWidget QWidget#sidebar_layout {
+  background-color: %palette-base;
+}
+
 QWidget#centralWidget QWidget#player_controls_container {
   background-color: %palette-window;
 }

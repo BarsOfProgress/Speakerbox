@@ -30,13 +30,12 @@
 #include <QString>
 #include <QIcon>
 #include <QPainter>
-#include <QStylePainter>
+#include <QApplication>
+#include <QPalette>
 #include <QColor>
 #include <QMenu>
 #include <QAction>
 #include <QActionGroup>
-#include <QPixmap>
-#include <QPixmapCache>
 #include <QLayout>
 #include <QContextMenuEvent>
 #include <QPaintEvent>
@@ -44,8 +43,6 @@
 #include "fancytabwidget.h"
 #include "fancytabbar.h"
 #include "fancytabdata.h"
-#include "utilities/colorutils.h"
-#include "core/stylehelper.h"
 #include "core/settings.h"
 #include "constants/appearancesettings.h"
 
@@ -66,7 +63,6 @@ FancyTabWidget::FancyTabWidget(QWidget *parent)
       mode_(Mode::None),
       bottom_widget_(nullptr),
       bg_color_system_(true),
-      bg_gradient_(true),
       iconsize_smallsidebar_(IconSize_SmallSidebar),
       iconsize_largesidebar_(IconSize_LargeSidebar) {
 
@@ -138,7 +134,6 @@ void FancyTabWidget::ReloadSettings() {
   Settings s;
   s.beginGroup(AppearanceSettings::kSettingsGroup);
   bg_color_system_ = s.value(AppearanceSettings::kTabBarSystemColor, AppearanceSettings::kDefaultTabBarSystemColor).toBool();
-  bg_gradient_ = s.value(AppearanceSettings::kTabBarGradient, AppearanceSettings::kDefaultTabBarGradient).toBool();
   bg_color_ = DefaultTabbarBgColor();
   if (!bg_color_system_) {
     bg_color_ = s.value(AppearanceSettings::kTabBarColor, bg_color_).value<QColor>();
@@ -284,13 +279,6 @@ void FancyTabWidget::AddBottomWidget(QWidget *widget_view) {
   bottom_widget_ = widget_view;
 }
 
-void FancyTabWidget::SetBackgroundPixmap(const QPixmap &pixmap) {
-
-  background_pixmap_ = pixmap;
-  update();
-
-}
-
 void FancyTabWidget::SetCurrentIndex(int idx) {
 
   Q_ASSERT(count() > 0);
@@ -329,76 +317,10 @@ void FancyTabWidget::paintEvent(QPaintEvent *pe) {
     return;
   }
 
-  QStylePainter painter(this);
-  QRect backgroundRect = rect();
-  backgroundRect.setWidth(tabBar()->width());
-
-  // The shadow and the border are derived from the base color of StyleHelper, which changes with the palette, also with a custom background color.
-  QString key = QString::asprintf("mh_vertical %d %d %d %d %d %d", backgroundRect.width(), backgroundRect.height(), bg_color_.rgb(), StyleHelper::baseColor().rgb(), (bg_gradient_ ? 1 : 0), (background_pixmap_.isNull() ? 0 : 1));
-
-  QPixmap pixmap;
-  if (!QPixmapCache::find(key, &pixmap)) {
-
-    pixmap = QPixmap(backgroundRect.size());
-    QPainter p(&pixmap);
-    p.fillRect(backgroundRect, bg_color_);
-
-    // Draw the gradient fill.
-    if (bg_gradient_) {
-
-      QRect rect(0, 0, backgroundRect.width(), backgroundRect.height());
-
-      QColor shadow = StyleHelper::shadowColor(false);
-      QLinearGradient grad(backgroundRect.topRight(), backgroundRect.topLeft());
-      grad.setColorAt(0, bg_color_.lighter(117));
-      grad.setColorAt(1, shadow.darker(109));
-      p.fillRect(rect, grad);
-
-      QColor light(255, 255, 255, 80);
-      p.setPen(light);
-      p.drawLine(rect.topRight() - QPoint(1, 0), rect.bottomRight() - QPoint(1, 0));
-      QColor dark(0, 0, 0, 90);
-      p.setPen(dark);
-      p.drawLine(rect.topLeft(), rect.bottomLeft());
-
-    }
-
-    // Draw the translucent png graphics over the gradient fill
-    // Repeat it horizontally too, the sidebar with labels is wider than the graphics.
-    if (!background_pixmap_.isNull()) {
-      QRect pixmap_rect(background_pixmap_.rect());
-      pixmap_rect.moveTo(backgroundRect.topLeft());
-
-      while (pixmap_rect.top() < backgroundRect.bottom()) {
-        pixmap_rect.moveLeft(backgroundRect.left());
-        while (pixmap_rect.left() < backgroundRect.right()) {
-          QRect source_rect(pixmap_rect.intersected(backgroundRect));
-          source_rect.moveTo(0, 0);
-          p.drawPixmap(pixmap_rect.topLeft(), background_pixmap_, source_rect);
-          pixmap_rect.moveLeft(pixmap_rect.right() + 1);
-        }
-        pixmap_rect.moveTop(pixmap_rect.bottom() - 10);
-      }
-    }
-
-    // Shadow effect of the background
-    QColor light(255, 255, 255, 80);
-    p.setPen(light);
-    p.drawLine(backgroundRect.topRight() - QPoint(1, 0), backgroundRect.bottomRight() - QPoint(1, 0));
-    QColor dark(0, 0, 0, 90);
-    p.setPen(dark);
-    p.drawLine(backgroundRect.topLeft(), backgroundRect.bottomLeft());
-
-    p.setPen(StyleHelper::borderColor());
-    p.drawLine(backgroundRect.topRight(), backgroundRect.bottomRight());
-
-    p.end();
-
-    QPixmapCache::insert(key, pixmap);
-
-  }
-
-  painter.drawPixmap(backgroundRect.topLeft(), pixmap);
+  QPainter painter(this);
+  QRect sidebar = rect();
+  sidebar.setWidth(tabBar()->width());
+  painter.fillRect(sidebar, bg_color_system_ ? palette().color(QPalette::Base) : bg_color_);
 
 }
 
@@ -441,11 +363,5 @@ void FancyTabWidget::contextMenuEvent(QContextMenuEvent *e) {
 }
 
 QColor FancyTabWidget::DefaultTabbarBgColor() {
-
-  QColor color = StyleHelper::highlightColor();
-  if (Utilities::IsColorDark(color)) {
-    color = color.lighter(130);
-  }
-  return color;
-
+  return QApplication::palette().color(QPalette::Base);
 }
