@@ -1,5 +1,8 @@
 <RCC>
     <qresource prefix="/">
+        <file>icons/collection/folder.png</file>
+        <file>icons/collection/folder@2x.png</file>
+        <file>icons/collection/folder@3x.png</file>
         <file>icons/source/collection.png</file>
         <file>icons/source/device.png</file>
         <file>icons/source/disc.png</file>

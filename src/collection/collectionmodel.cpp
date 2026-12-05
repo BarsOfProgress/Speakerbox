@@ -94,7 +94,7 @@ CollectionModel::CollectionModel(const SharedPtr<CollectionBackend> backend, con
       filter_(new CollectionFilter(this)),
       timer_update_(new QTimer(this)),
       pixmap_no_cover_device_pixel_ratio_(0),
-      icon_artist_(IconLoader::Load(u"folder-sound"_s)),
+      icon_artist_(u":/icons/collection/folder.png"_s),
       use_disk_cache_(false),
       total_song_count_(0),
       total_artist_count_(0),
