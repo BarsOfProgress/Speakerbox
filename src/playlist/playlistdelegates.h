@@ -188,11 +188,12 @@ class SongSourceDelegate : public PlaylistDelegateBase {
 
  public:
   explicit SongSourceDelegate(QObject *parent);
+  bool helpEvent(QHelpEvent *event, QAbstractItemView *view, const QStyleOptionViewItem &option, const QModelIndex &idx) override;
   QString displayText(const QVariant &value, const QLocale &locale) const override;
   void paint(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &idx) const override;
 
  private:
-  QPixmap LookupPixmap(const Song::Source source, const QSize size, const qreal device_pixel_ratio) const;
+  QPixmap LookupPixmap(const Song::Source source, const QSize size, const qreal device_pixel_ratio, const QColor &color) const;
 };
 
 class RatingItemDelegate : public PlaylistDelegateBase {

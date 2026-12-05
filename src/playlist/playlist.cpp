@@ -441,7 +441,7 @@ QVariant Playlist::data(const QModelIndex &idx, const int role) const {
 
         case Column::EBUR128LoudnessRange:      return song.ebur128_loudness_range_lu().has_value() ? song.ebur128_loudness_range_lu().value() : QVariant();
 
-        case Column::Source:             return QVariant::fromValue(song.source());
+        case Column::Source:             return role == Qt::ToolTipRole ? QVariant(song.DescriptionForSource()) : QVariant::fromValue(song.source());
 
         case Column::Rating:             return song.rating();
 

@@ -88,13 +88,9 @@ class SystemTrayIcon : public QSystemTrayIcon {
 
   QIcon icon_normal_;
   QIcon icon_grey_;
-  QIcon icon_playing_;
-  QIcon icon_paused_;
 
   QPixmap pixmap_normal_;
   QPixmap pixmap_grey_;
-  QPixmap pixmap_playing_;
-  QPixmap pixmap_paused_;
 
   QAction *action_play_pause_;
   QAction *action_stop_;
@@ -105,8 +101,6 @@ class SystemTrayIcon : public QSystemTrayIcon {
   qreal device_pixel_ratio_;
   bool trayicon_progress_;
   int song_progress_;
-
-  QPixmap current_state_icon_;
 };
 
 #endif  // QTSYSTEMTRAYICON_H

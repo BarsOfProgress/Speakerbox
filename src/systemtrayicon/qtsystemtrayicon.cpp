@@ -31,7 +31,6 @@
 #include <QUrl>
 
 #include "core/song.h"
-#include "core/iconloader.h"
 #include "qtsystemtrayicon.h"
 
 using namespace Qt::Literals::StringLiterals;
@@ -43,10 +42,8 @@ constexpr int kSystemTrayIconSize = 48;
 SystemTrayIcon::SystemTrayIcon(QObject *parent)
     : QSystemTrayIcon(parent),
       menu_(new QMenu),
-      icon_normal_(IconLoader::Load(u"speakerbox"_s)),
-      icon_grey_(IconLoader::Load(u"speakerbox-grey"_s)),
-      icon_playing_(QIcon(u":/pictures/tiny-play.png"_s)),
-      icon_paused_(QIcon(u":/pictures/tiny-pause.png"_s)),
+      icon_normal_(QIcon(u":/pictures/tray-record.png"_s)),
+      icon_grey_(QIcon(u":/pictures/tray-record-dimmed.png"_s)),
       action_play_pause_(nullptr),
       action_stop_(nullptr),
       action_stop_after_this_track_(nullptr),
@@ -80,18 +77,6 @@ void SystemTrayIcon::InitPixmaps() {
     else {
       pixmap_grey_ = icon_grey_.pixmap(QSize(kSystemTrayIconSize, kSystemTrayIconSize), device_pixel_ratio_, QIcon::Disabled);
     }
-  }
-
-  if (pixmap_playing_.isNull() || pixmap_playing_.devicePixelRatioF() != device_pixel_ratio_) {
-    const QList<QSize> sizes = icon_playing_.availableSizes();
-    pixmap_playing_ = icon_playing_.pixmap(sizes.isEmpty() ? QSize(16, 16) : sizes.at(0));
-    pixmap_playing_.setDevicePixelRatio(device_pixel_ratio_);
-  }
-
-  if (pixmap_paused_.isNull() || pixmap_paused_.devicePixelRatioF() != device_pixel_ratio_) {
-    const QList<QSize> sizes = icon_paused_.availableSizes();
-    pixmap_paused_ = icon_paused_.pixmap(sizes.isEmpty() ? QSize(16, 16) : sizes.at(0));
-    pixmap_paused_.setDevicePixelRatio(device_pixel_ratio_);
   }
 
 }
@@ -168,10 +153,6 @@ void SystemTrayIcon::UpdateIcon() {
 
 void SystemTrayIcon::SetPlaying(const bool enable_play_pause) {
 
-  current_state_icon_ = pixmap_playing_;
-
-  UpdateIcon();
-
   action_stop_->setEnabled(true);
   action_stop_after_this_track_->setEnabled(true);
   action_play_pause_->setIcon(QIcon(u":/icons/menu/pause.png"_s));
@@ -181,9 +162,6 @@ void SystemTrayIcon::SetPlaying(const bool enable_play_pause) {
 }
 
 void SystemTrayIcon::SetPaused() {
-
-  current_state_icon_ = pixmap_paused_;
-  UpdateIcon();
 
   action_stop_->setEnabled(true);
   action_stop_after_this_track_->setEnabled(true);
@@ -195,9 +173,6 @@ void SystemTrayIcon::SetPaused() {
 }
 
 void SystemTrayIcon::SetStopped() {
-
-  current_state_icon_ = QPixmap();
-  UpdateIcon();
 
   action_stop_->setEnabled(false);
   action_stop_after_this_track_->setEnabled(false);

@@ -1,5 +1,15 @@
 <RCC>
     <qresource prefix="/">
+        <file>icons/source/collection.png</file>
+        <file>icons/source/device.png</file>
+        <file>icons/source/disc.png</file>
+        <file>icons/source/file.png</file>
+        <file>icons/source/radio.png</file>
+        <file>icons/source/service.png</file>
+        <file>icons/source/stream.png</file>
+        <file>icons/source/unknown.png</file>
+        <file>pictures/tray-record.png</file>
+        <file>pictures/tray-record-dimmed.png</file>
         <file>icons/menu/clear.png</file>
         <file>icons/menu/console.png</file>
         <file>icons/menu/convert.png</file>

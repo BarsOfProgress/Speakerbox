@@ -480,24 +480,51 @@ QString NativeSeparatorsDelegate::displayText(const QVariant &value, const QLoca
 
 SongSourceDelegate::SongSourceDelegate(QObject *parent) : PlaylistDelegateBase(parent) {}
 
+bool SongSourceDelegate::helpEvent(QHelpEvent *event, QAbstractItemView *view, const QStyleOptionViewItem &option, const QModelIndex &idx) {
+  return QStyledItemDelegate::helpEvent(event, view, option, idx);
+}
+
 QString SongSourceDelegate::displayText(const QVariant &value, const QLocale &locale) const {
   Q_UNUSED(value);
   Q_UNUSED(locale)
   return QString();
 }
 
-QPixmap SongSourceDelegate::LookupPixmap(const Song::Source source, const QSize size, const qreal device_pixel_ratio) const {
+QPixmap SongSourceDelegate::LookupPixmap(const Song::Source source, const QSize size, const qreal device_pixel_ratio, const QColor &color) const {
 
-  QPixmap pixmap;
-  const QString pixmap_cache_key = QStringLiteral("%1-%2x%3-%4").arg(Song::TextForSource(source)).arg(size.width()).arg(size.height()).arg(device_pixel_ratio);
-  if (QPixmapCache::find(pixmap_cache_key, &pixmap)) {
-    return pixmap;
+  QString icon_name;
+  switch (source) {
+    case Song::Source::LocalFile: icon_name = u"file"_s; break;
+    case Song::Source::Collection: icon_name = u"collection"_s; break;
+    case Song::Source::CDDA: icon_name = u"disc"_s; break;
+    case Song::Source::Device: icon_name = u"device"_s; break;
+    case Song::Source::Stream: icon_name = u"stream"_s; break;
+    case Song::Source::Subsonic:
+    case Song::Source::Plex:
+    case Song::Source::Tidal:
+    case Song::Source::Spotify:
+    case Song::Source::Qobuz:
+    case Song::Source::Jellyfin: icon_name = u"service"_s; break;
+    case Song::Source::SomaFM:
+    case Song::Source::RadioParadise:
+    case Song::Source::RadioBrowser: icon_name = u"radio"_s; break;
+    default: icon_name = u"unknown"_s; break;
   }
 
-  QIcon icon(Song::IconForSource(source));
-  pixmap = icon.pixmap(size, device_pixel_ratio);
-  QPixmapCache::insert(pixmap_cache_key, pixmap);
+  const QString cache_key = QStringLiteral("source-icon-%1-%2x%3-%4-%5")
+      .arg(icon_name).arg(size.width()).arg(size.height()).arg(device_pixel_ratio).arg(color.name(QColor::HexArgb));
+  QPixmap pixmap;
+  if (QPixmapCache::find(cache_key, &pixmap)) return pixmap;
 
+  const QIcon icon(QStringLiteral(":/icons/source/%1.png").arg(icon_name));
+  pixmap = icon.pixmap(size, device_pixel_ratio);
+  if (pixmap.isNull()) return pixmap;
+
+  QPainter tint(&pixmap);
+  tint.setCompositionMode(QPainter::CompositionMode_SourceIn);
+  tint.fillRect(QRectF(QPointF(0, 0), pixmap.deviceIndependentSize()), color);
+  tint.end();
+  QPixmapCache::insert(cache_key, pixmap);
   return pixmap;
 
 }
@@ -510,7 +537,8 @@ void SongSourceDelegate::paint(QPainter *painter, const QStyleOptionViewItem &op
   QStyleOptionViewItem option_copy(option);
   initStyleOption(&option_copy, idx);
 
-  const QPixmap pixmap = LookupPixmap(idx.data().value<Song::Source>(), option_copy.decorationSize, qobject_cast<QWidget*>(parent())->devicePixelRatioF());
+  const QColor color = option_copy.palette.color(option_copy.state.testFlag(QStyle::State_Selected) ? QPalette::HighlightedText : QPalette::Text);
+  const QPixmap pixmap = LookupPixmap(idx.data().value<Song::Source>(), option_copy.decorationSize, painter->device()->devicePixelRatioF(), color);
 
   // Draw the pixmap in the middle of the rectangle
   QRect draw_rect(QPoint(0, 0), option_copy.decorationSize);

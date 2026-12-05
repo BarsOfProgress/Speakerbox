@@ -71,6 +71,7 @@ QPixmap SystemTrayIcon::CreateIcon(const QPixmap &pixmap_icon_normal, const QPix
     p.setClipping(false);
   }
 
+#ifdef Q_OS_MACOS
   // Draw the playing or paused icon in the top-right
   if (!current_state_icon_.isNull()) {
     const int height = pixmap_rect.height() / 2;
@@ -80,6 +81,7 @@ QPixmap SystemTrayIcon::CreateIcon(const QPixmap &pixmap_icon_normal, const QPix
     const QRect state_rect(static_cast<int>((pixmap_rect.width() - current_state_scaled.width()) / dpr), 0, static_cast<int>(current_state_scaled.width() / dpr), static_cast<int>(current_state_scaled.height() / dpr));
     p.drawPixmap(state_rect, current_state_scaled);
   }
+#endif
 
   p.end();
 
