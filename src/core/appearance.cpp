@@ -30,6 +30,7 @@
 #include "settings.h"
 #include "appearance.h"
 #include "constants/appearancesettings.h"
+#include "utilities/colorutils.h"
 
 Appearance::Appearance(QObject *parent) : QObject(parent), system_palette_(QApplication::palette()) {}
 
@@ -103,7 +104,30 @@ const QMap<QPalette::ColorRole, QColor> &Appearance::DarkColors() {
 
 }
 
+QPalette Appearance::WithSpeakerboxAccent(QPalette palette) {
+
+  const QColor accent(118, 84, 180);
+  const QColor selection_text(255, 255, 255);
+
+  for (const QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive}) {
+    const bool dark = Utilities::IsColorDark(palette.color(group, QPalette::Base));
+    palette.setColor(group, QPalette::Highlight, accent);
+    palette.setColor(group, QPalette::HighlightedText, selection_text);
+    palette.setColor(group, QPalette::Link, dark ? QColor(211, 191, 255) : QColor(91, 58, 149));
+    palette.setColor(group, QPalette::LinkVisited, dark ? QColor(186, 161, 230) : QColor(105, 67, 127));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    palette.setColor(group, QPalette::Accent, accent);
+#endif
+  }
+
+  return palette;
+
+}
+
 void Appearance::LoadCustomPaletteColors() {
+
+  system_palette_ = WithSpeakerboxAccent(system_palette_);
+  QApplication::setPalette(system_palette_);
 
   Settings s;
   s.beginGroup(AppearanceSettings::kSettingsGroup);
@@ -151,6 +175,6 @@ void Appearance::SetCustomPaletteColors(const QMap<QPalette::ColorRole, QColor> 
     }
   }
 
-  QApplication::setPalette(palette);
+  QApplication::setPalette(WithSpeakerboxAccent(palette));
 
 }

@@ -90,7 +90,7 @@ SpotifySettingsPage::SpotifySettingsPage(SettingsDialog *dialog, const SharedPtr
       const QVersionNumber version = QVersionNumber::fromString(plugin_version);
       const QVersionNumber minimum_version(kMinimumGstPluginVersionMajor, kMinimumGstPluginVersionMinor, kMinimumGstPluginVersionMicro);
       if (!version.isNull() && version < minimum_version) {
-        const QString wiki_link = QStringLiteral("<a href=\"%1\"><span style=\" text-decoration: underline; color:#2980b9;\">%2</span></a>").arg(QLatin1String(kGstPluginWikiUrl), tr("Wiki").toHtmlEscaped());
+        const QString wiki_link = QStringLiteral("<a href=\"%1\">%2</a>").arg(QLatin1String(kGstPluginWikiUrl), tr("Wiki").toHtmlEscaped());
         const QString warning_text = tr("The installed GStreamer Spotify plugin version %1 is too old, playing songs from Spotify fails with \"track is not available\". Version %2 or newer is required.").arg(plugin_version, minimum_version.toString()).toHtmlEscaped() + u' ' + tr("See %1 for instructions on how to install the plugin.").toHtmlEscaped().arg(wiki_link);
         ui_->label_warning_text->setText(QStringLiteral("<html><head/><body><p>%1</p></body></html>").arg(warning_text));
         ui_->widget_warning->show();

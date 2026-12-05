@@ -443,7 +443,8 @@ void AppearanceSettingsPage::SetStyle(const QString &new_style, const bool apply
 
   if (style_changed) {
     QApplication::setPalette(QPalette());
-    system_palette_ = QApplication::palette();
+    system_palette_ = Appearance::WithSpeakerboxAccent(QApplication::palette());
+    QApplication::setPalette(system_palette_);
     if (ui_->use_custom_color_set->isChecked()) {
       ApplyCustomColors();
     }

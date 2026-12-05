@@ -56,6 +56,8 @@ class Appearance : public QObject {
   const QPalette &system_palette() const { return system_palette_; }
   void set_system_palette(const QPalette &palette) { system_palette_ = palette; }
 
+  static QPalette WithSpeakerboxAccent(QPalette palette);
+
   void LoadCustomPaletteColors();
 
   // Applies the given per-role colors on top of the current application palette.
