@@ -1,6 +1,8 @@
 # Speakerbox
 
-Speakerbox is a desktop music player and library organizer built with Qt and GStreamer. It is based on [Strawberry Music Player](https://github.com/strawberrymusicplayer/strawberry) and is distributed under the GPL. See [COPYING](COPYING).
+Speakerbox is an independent fork of [Strawberry Music Player](https://github.com/strawberrymusicplayer/strawberry), a desktop music player and library organizer built with Qt and GStreamer.
+
+Credit for the original player goes to Jonas Kvinge and the Strawberry contributors. Strawberry itself builds on Clementine. Speakerbox keeps that development history and adds its own branding and interface changes. The source is distributed under the GPL. See [COPYING](COPYING).
 
 ## UI mockups
 

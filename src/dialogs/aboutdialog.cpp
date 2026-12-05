@@ -164,11 +164,13 @@ QString AboutDialog::MainHtml() const {
   ret += "<p>"_L1;
   ret += tr("Speakerbox is a music player and music collection organizer.");
   ret += "<br />"_L1;
-  ret += tr("Designed for music collectors and audiophiles.");
+  ret += tr("Speakerbox is an independent fork of %1. The upstream player was developed by Jonas Kvinge and the Strawberry contributors.")
+      .arg(QStringLiteral("<a style=\"color:%1;\" href=\"https://github.com/strawberrymusicplayer/strawberry\">Strawberry Music Player</a>").arg(palette().text().color().name()));
   ret += "</p>"_L1;
 
   ret += "<p>"_L1;
-  ret += tr("Speakerbox is free software released under the GPL.");
+  ret += tr("Speakerbox is free software released under the GPL. The source code is available on %1.")
+      .arg(QStringLiteral("<a style=\"color:%1;\" href=\"https://github.com/BarsOfProgress/Speakerbox\">GitHub</a>").arg(palette().text().color().name()));
   ret += "<br />"_L1;
   ret += tr("You should have received a copy of the GNU General Public License along with this program.  If not, see %1").arg(QStringLiteral("<a style=\"color:%1;\" href=\"http://www.gnu.org/licenses/\">http://www.gnu.org/licenses/</a>").arg(palette().text().color().name()));
   ret += "</p>"_L1;
@@ -184,7 +186,7 @@ QString AboutDialog::ContributorsHtml() const {
 
   ret += "<p>"_L1;
   ret += "<b>"_L1;
-  ret += tr("Author and maintainer");
+  ret += tr("Strawberry author and maintainer");
   ret += "</b>"_L1;
   for (const Person &person : speakerbox_authors_) {
     ret += "<br />"_L1 + PersonToHtml(person);
@@ -193,7 +195,7 @@ QString AboutDialog::ContributorsHtml() const {
 
   ret += "<p>"_L1;
   ret += "<b>"_L1;
-  ret += tr("Contributors");
+  ret += tr("Strawberry contributors");
   ret += "</b>"_L1;
   for (const Person &person : speakerbox_contributors_) {
     ret += "<br />"_L1 + PersonToHtml(person);

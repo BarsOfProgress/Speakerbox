@@ -9,15 +9,16 @@
   </provides>
   <name>Speakerbox Music Player</name>
   <summary>A music player and collection organizer</summary>
-  <url type="vcs-browser">https://github.com/strawberrymusicplayer/strawberry</url>
-  <developer id="net.jkvinge.jonas">
-    <name>Jonas Kvinge</name>
+  <url type="homepage">https://github.com/BarsOfProgress/Speakerbox</url>
+  <url type="vcs-browser">https://github.com/BarsOfProgress/Speakerbox</url>
+  <developer id="io.github.speakerboxplayer">
+    <name>Speakerbox contributors</name>
   </developer>
   ​<translation type="qt">speakerbox</translation>
   <content_rating type="oars-1.1" />
   <description>
     <p>
-      Speakerbox is a music player and music collection organizer. It is aimed at music collectors and audiophiles. Speakerbox is free software released under GPL. It's written in C++ using the Qt framework and GStreamer.
+      Speakerbox is a music player and music collection organizer. It is an independent fork of Strawberry Music Player by Jonas Kvinge and the Strawberry contributors. Speakerbox is free software released under GPL. It's written in C++ using the Qt framework and GStreamer.
     </p>
     <p>Features:</p>
     <ul>
