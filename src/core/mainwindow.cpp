@@ -513,53 +513,54 @@ MainWindow::MainWindow(Application *app,
 
   // Music menu
 
-  ui_->action_open_file->setIcon(IconLoader::Load(u"document-open"_s));
-  ui_->action_open_cd->setIcon(IconLoader::Load(u"media-optical"_s));
-  ui_->action_previous_track->setIcon(IconLoader::Load(u"media-skip-backward"_s));
-  ui_->action_play_pause->setIcon(IconLoader::Load(u"media-playback-start"_s));
-  ui_->action_stop->setIcon(IconLoader::Load(u"media-playback-stop"_s));
-  ui_->action_stop_after_this_track->setIcon(IconLoader::Load(u"media-playback-stop"_s));
-  ui_->action_next_track->setIcon(IconLoader::Load(u"media-skip-forward"_s));
-  ui_->action_quit->setIcon(IconLoader::Load(u"application-exit"_s));
+  ui_->action_open_file->setIcon(QIcon(u":/icons/menu/open.png"_s));
+  ui_->action_open_cd->setIcon(QIcon(u":/icons/navigation/context.png"_s));
+  ui_->action_previous_track->setIcon(QIcon(u":/icons/menu/previous.png"_s));
+  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/play.png"_s));
+  ui_->action_stop->setIcon(QIcon(u":/icons/menu/stop.png"_s));
+  ui_->action_stop_after_this_track->setIcon(QIcon(u":/icons/menu/stop.png"_s));
+  ui_->action_next_track->setIcon(QIcon(u":/icons/menu/next.png"_s));
+  ui_->action_mute->setIcon(QIcon(u":/icons/menu/mute.png"_s));
+  ui_->action_quit->setIcon(QIcon(u":/icons/menu/quit.png"_s));
 
   // Playlist
 
-  ui_->action_add_file->setIcon(IconLoader::Load(u"document-open"_s));
-  ui_->action_add_folder->setIcon(IconLoader::Load(u"document-open-folder"_s));
-  ui_->action_add_stream->setIcon(IconLoader::Load(u"document-open-remote"_s));
-  ui_->action_shuffle_mode->setIcon(IconLoader::Load(u"media-playlist-shuffle"_s));
-  ui_->action_repeat_mode->setIcon(IconLoader::Load(u"media-playlist-repeat"_s));
-  ui_->action_new_playlist->setIcon(IconLoader::Load(u"document-new"_s));
-  ui_->action_save_playlist->setIcon(IconLoader::Load(u"document-save"_s));
-  ui_->action_load_playlist->setIcon(IconLoader::Load(u"document-open"_s));
-  ui_->action_jump->setIcon(IconLoader::Load(u"go-jump"_s));
-  ui_->action_clear_playlist->setIcon(IconLoader::Load(u"edit-clear-list"_s));
-  ui_->action_shuffle->setIcon(IconLoader::Load(u"media-playlist-shuffle"_s));
-  ui_->action_remove_duplicates->setIcon(IconLoader::Load(u"list-remove"_s));
-  ui_->action_remove_unavailable->setIcon(IconLoader::Load(u"list-remove"_s));
+  ui_->action_add_file->setIcon(QIcon(u":/icons/menu/open.png"_s));
+  ui_->action_add_folder->setIcon(QIcon(u":/icons/navigation/files.png"_s));
+  ui_->action_add_stream->setIcon(QIcon(u":/icons/menu/stream.png"_s));
+  ui_->action_shuffle_mode->setIcon(QIcon(u":/icons/menu/shuffle.png"_s));
+  ui_->action_repeat_mode->setIcon(QIcon(u":/icons/menu/repeat.png"_s));
+  ui_->action_new_playlist->setIcon(QIcon(u":/icons/menu/new.png"_s));
+  ui_->action_save_playlist->setIcon(QIcon(u":/icons/menu/save.png"_s));
+  ui_->action_load_playlist->setIcon(QIcon(u":/icons/menu/open.png"_s));
+  ui_->action_jump->setIcon(QIcon(u":/icons/menu/jump.png"_s));
+  ui_->action_clear_playlist->setIcon(QIcon(u":/icons/menu/clear.png"_s));
+  ui_->action_shuffle->setIcon(QIcon(u":/icons/menu/shuffle.png"_s));
+  ui_->action_remove_duplicates->setIcon(QIcon(u":/icons/menu/remove.png"_s));
+  ui_->action_remove_unavailable->setIcon(QIcon(u":/icons/menu/remove.png"_s));
   ui_->action_remove_from_playlist->setIcon(IconLoader::Load(u"list-remove"_s));
-  ui_->action_save_all_playlists->setIcon(IconLoader::Load(u"document-save-all"_s));
+  ui_->action_save_all_playlists->setIcon(QIcon(u":/icons/menu/save-all.png"_s));
 
   // Configure
 
-  ui_->action_cover_manager->setIcon(IconLoader::Load(u"document-download"_s));
+  ui_->action_cover_manager->setIcon(QIcon(u":/icons/menu/covers.png"_s));
   ui_->action_edit_track->setIcon(IconLoader::Load(u"edit-rename"_s));
   ui_->action_edit_value->setIcon(IconLoader::Load(u"edit-rename"_s));
   ui_->action_selection_set_value->setIcon(IconLoader::Load(u"edit-rename"_s));
-  ui_->action_equalizer->setIcon(IconLoader::Load(u"equalizer"_s));
-  ui_->action_transcoder->setIcon(IconLoader::Load(u"tools-wizard"_s));
-  ui_->action_update_collection->setIcon(IconLoader::Load(u"view-refresh"_s));
-  ui_->action_full_collection_scan->setIcon(IconLoader::Load(u"view-refresh"_s));
-  ui_->action_stop_collection_scan->setIcon(IconLoader::Load(u"dialog-error"_s));
-  ui_->action_settings->setIcon(IconLoader::Load(u"configure"_s));
-  ui_->action_console->setIcon(IconLoader::Load(u"keyboard"_s));
-  ui_->action_toggle_show_sidebar->setIcon(IconLoader::Load(u"view-choose"_s));
+  ui_->action_equalizer->setIcon(QIcon(u":/icons/menu/equalizer.png"_s));
+  ui_->action_transcoder->setIcon(QIcon(u":/icons/menu/convert.png"_s));
+  ui_->action_update_collection->setIcon(QIcon(u":/icons/menu/scan.png"_s));
+  ui_->action_full_collection_scan->setIcon(QIcon(u":/icons/menu/scan.png"_s));
+  ui_->action_stop_collection_scan->setIcon(QIcon(u":/icons/menu/stop-scan.png"_s));
+  ui_->action_settings->setIcon(QIcon(u":/icons/menu/settings.png"_s));
+  ui_->action_console->setIcon(QIcon(u":/icons/menu/console.png"_s));
+  ui_->action_toggle_show_sidebar->setIcon(QIcon(u":/icons/menu/sidebar.png"_s));
   ui_->action_auto_complete_tags->setIcon(IconLoader::Load(u"musicbrainz"_s));
 
   // Scrobble
 
   ui_->action_toggle_scrobbling->setIcon(IconLoader::Load(u"scrobble-disabled"_s));
-  ui_->action_love->setIcon(IconLoader::Load(u"love"_s));
+  ui_->action_love->setIcon(QIcon(u":/icons/menu/love.png"_s));
 
   // File view connections
   QObject::connect(file_view_, &FileView::AddToPlaylist, this, &MainWindow::AddToPlaylist);
@@ -1525,7 +1526,7 @@ void MainWindow::MediaStopped() {
 
   ui_->action_stop->setEnabled(false);
   ui_->action_stop_after_this_track->setEnabled(false);
-  ui_->action_play_pause->setIcon(IconLoader::Load(u"media-playback-start"_s));
+  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/play.png"_s));
   ui_->action_play_pause->setText(tr("Play"));
 
   ui_->action_play_pause->setEnabled(true);
@@ -1562,7 +1563,7 @@ void MainWindow::MediaPaused() {
 
   ui_->action_stop->setEnabled(true);
   ui_->action_stop_after_this_track->setEnabled(true);
-  ui_->action_play_pause->setIcon(IconLoader::Load(u"media-playback-start"_s));
+  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/play.png"_s));
   ui_->action_play_pause->setText(tr("Play"));
 
   ui_->action_play_pause->setEnabled(true);
@@ -1582,7 +1583,7 @@ void MainWindow::MediaPlaying() {
 
   ui_->action_stop->setEnabled(true);
   ui_->action_stop_after_this_track->setEnabled(true);
-  ui_->action_play_pause->setIcon(IconLoader::Load(u"media-playback-pause"_s));
+  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/pause.png"_s));
   ui_->action_play_pause->setText(tr("Pause"));
 
   bool enable_play_pause(false);

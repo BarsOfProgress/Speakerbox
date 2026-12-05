@@ -1,5 +1,31 @@
 <RCC>
     <qresource prefix="/">
+        <file>icons/menu/clear.png</file>
+        <file>icons/menu/console.png</file>
+        <file>icons/menu/convert.png</file>
+        <file>icons/menu/covers.png</file>
+        <file>icons/menu/equalizer.png</file>
+        <file>icons/menu/jump.png</file>
+        <file>icons/menu/love.png</file>
+        <file>icons/menu/mute.png</file>
+        <file>icons/menu/new.png</file>
+        <file>icons/menu/next.png</file>
+        <file>icons/menu/open.png</file>
+        <file>icons/menu/pause.png</file>
+        <file>icons/menu/play.png</file>
+        <file>icons/menu/previous.png</file>
+        <file>icons/menu/quit.png</file>
+        <file>icons/menu/remove.png</file>
+        <file>icons/menu/repeat.png</file>
+        <file>icons/menu/save.png</file>
+        <file>icons/menu/save-all.png</file>
+        <file>icons/menu/scan.png</file>
+        <file>icons/menu/settings.png</file>
+        <file>icons/menu/shuffle.png</file>
+        <file>icons/menu/sidebar.png</file>
+        <file>icons/menu/stop.png</file>
+        <file>icons/menu/stop-scan.png</file>
+        <file>icons/menu/stream.png</file>
         <file>icons/navigation/context.png</file>
         <file>icons/navigation/collection.png</file>
         <file>icons/navigation/queue.png</file>
