@@ -10,6 +10,7 @@ on:
         options:
           - all
           - macos
+          - macos-arm64
           - windows
           - linux
           - bsd
@@ -23,23 +24,13 @@ permissions:
 
 jobs:
   macos:
-    if: inputs.platform == 'all' || inputs.platform == 'macos'
+    if: inputs.platform == 'all' || inputs.platform == 'macos' || inputs.platform == 'macos-arm64'
     name: macOS ${{ matrix.arch }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - arch: arm64
-            runner: macos-15
-            dependencies: strawberry-macos-dependencies
-            version: 0.1.422
-            sha256: 3ec5bc9a2e22e08d9c5af159864742e3573f44927060baf37d4e7b9b69388c51
-          - arch: x86_64
-            runner: macos-15-intel
-            dependencies: strawberry-macos-dependencies-legacy
-            version: 0.1.168
-            sha256: 0d3fb88c5d9f1bee3c64b7c7d459c13e950d5139781e2b9f3e3832085f71e296
-    runs-on: ${{ matrix.runner }}
+        arch: ${{ fromJSON(inputs.platform == 'macos-arm64' && '["arm64"]' || '["arm64", "x86_64"]') }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-26' || 'macos-15-intel' }}
     env:
       DEPENDENCY_PREFIX: /opt/strawberry_macos_${{ matrix.arch }}_release
     steps:
@@ -54,9 +45,18 @@ jobs:
         run: |
           test "$(uname -m)" = "${{ matrix.arch }}"
           archive="strawberry-macos-${{ matrix.arch }}-release.tar.xz"
+          if [ "${{ matrix.arch }}" = arm64 ]; then
+            repository=strawberry-macos-dependencies
+            version=0.1.422
+            sha256=3ec5bc9a2e22e08d9c5af159864742e3573f44927060baf37d4e7b9b69388c51
+          else
+            repository=strawberry-macos-dependencies-legacy
+            version=0.1.168
+            sha256=0d3fb88c5d9f1bee3c64b7c7d459c13e950d5139781e2b9f3e3832085f71e296
+          fi
           curl --fail --retry 3 --location --output "$archive" \
-            "https://github.com/strawberrymusicplayer/${{ matrix.dependencies }}/releases/download/${{ matrix.version }}/$archive"
-          echo "${{ matrix.sha256 }}  $archive" | shasum -a 256 -c
+            "https://github.com/strawberrymusicplayer/$repository/releases/download/$version/$archive"
+          echo "$sha256  $archive" | shasum -a 256 -c
           sudo tar -C / -xf "$archive"
           rm "$archive"
           echo "$DEPENDENCY_PREFIX/bin" >> "$GITHUB_PATH"
