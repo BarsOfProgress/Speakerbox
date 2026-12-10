@@ -389,7 +389,9 @@ jobs:
           test "${#packages[@]}" -eq 6
           for asset in "${packages[@]}"; do test -s "$asset"; done
           sha256sum "${packages[@]}" > SHA256SUMS.txt
-          gh release create "$RELEASE_TAG" "${packages[@]}" SHA256SUMS.txt             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft             --title "Speakerbox $RELEASE_TAG" --notes-file - <<'NOTES'
+          gh release create "$RELEASE_TAG" "${packages[@]}" SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
+            --title "Speakerbox $RELEASE_TAG" --notes-file - <<'NOTES'
           Speakerbox now offers 30 accents in Light, Dark, and OLED Black. Buttons, navigation, playback controls, and menu icons follow the selected accent.
 
           - **Windows x86-64** — unsigned installer
@@ -397,10 +399,11 @@ jobs:
           - **Linux x86-64** — AppImage
           - **FreeBSD and OpenBSD amd64** — archives laid out for integration under /usr/local. Run on the OS version in the filename with Qt 6, GStreamer and the other runtime libraries installed.
           NOTES
-          release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name == "$RELEASE_TAG") | .id")
+          release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases" | jq -er --arg tag "$RELEASE_TAG" '.[] | select(.tag_name == $tag) | .id')
+          uploaded_assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets")
           for asset in "${packages[@]}" SHA256SUMS.txt; do
             expected="sha256:$(sha256sum "$asset" | cut -d ' ' -f1)"
-            actual=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name == "$asset") | .digest")
+            actual=$(jq -er --arg name "$asset" '.[] | select(.name == $name) | .digest' <<< "$uploaded_assets")
             test "$actual" = "$expected"
           done
           gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
