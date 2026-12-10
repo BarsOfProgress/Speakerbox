@@ -39,7 +39,7 @@
         <item>
          <widget class="QCheckBox" name="checkbox_dark_mode">
           <property name="text">
-           <string>Dark mode</string>
+           <string>Native dark mode</string>
           </property>
          </widget>
         </item>
@@ -67,6 +67,33 @@
          </spacer>
         </item>
        </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupbox_theme">
+     <property name="title">
+      <string>Theme</string>
+     </property>
+     <layout class="QFormLayout" name="layout_theme">
+      <item row="0" column="0">
+       <widget class="QLabel" name="label_theme_mode">
+        <property name="text"><string>&amp;Mode</string></property>
+        <property name="buddy"><cstring>combobox_theme_mode</cstring></property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="combobox_theme_mode"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="label_theme_accent">
+        <property name="text"><string>&amp;Accent color</string></property>
+        <property name="buddy"><cstring>combobox_theme_accent</cstring></property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="combobox_theme_accent"/>
       </item>
      </layout>
     </widget>
@@ -675,6 +702,8 @@
   <tabstop>combobox_style</tabstop>
   <tabstop>checkbox_dark_mode</tabstop>
   <tabstop>checkbox_system_icons</tabstop>
+  <tabstop>combobox_theme_mode</tabstop>
+  <tabstop>combobox_theme_accent</tabstop>
   <tabstop>use_system_color_set</tabstop>
   <tabstop>use_custom_color_set</tabstop>
   <tabstop>button_dark_colors</tabstop>

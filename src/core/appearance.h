@@ -29,6 +29,8 @@
 #include <QColor>
 #include <QPalette>
 
+#include "constants/appearancesettings.h"
+
 class Appearance : public QObject {
   Q_OBJECT
   Q_DISABLE_COPY_MOVE(Appearance)
@@ -56,12 +58,18 @@ class Appearance : public QObject {
   const QPalette &system_palette() const { return system_palette_; }
   void set_system_palette(const QPalette &palette) { system_palette_ = palette; }
 
-  static QPalette WithSpeakerboxAccent(QPalette palette);
+  struct Accent {
+    const char *name;
+    QColor color;
+  };
+
+  static const QList<Accent> &Accents();
+  static QString StyleForTheme(const QString &style, AppearanceSettings::ThemeMode mode);
+
+  static QPalette ThemePalette(QPalette palette, AppearanceSettings::ThemeMode mode, int accent_index,
+                               const QMap<QPalette::ColorRole, QColor> &custom_colors = {});
 
   void LoadCustomPaletteColors();
-
-  // Applies the given per-role colors on top of the current application palette.
-  static void SetCustomPaletteColors(const QMap<QPalette::ColorRole, QColor> &colors);
 
  private:
   QString default_style_;

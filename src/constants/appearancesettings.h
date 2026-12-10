@@ -42,6 +42,10 @@ enum class BackgroundImagePosition {
 
 constexpr char kStyle[] = "style";
 constexpr char kSystemThemeIcons[] = "system_icons";
+enum class ThemeMode { System, Light, Dark, Oled };
+
+constexpr char kThemeMode[] = "theme_mode";
+constexpr char kThemeAccent[] = "theme_accent";
 constexpr char kDarkMode[] = "dark_mode";
 constexpr char kUseCustomColorSet[] = "use_custom_color_set";
 

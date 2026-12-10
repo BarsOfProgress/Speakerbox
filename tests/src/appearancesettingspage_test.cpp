@@ -24,6 +24,8 @@
 #include "gtest_include.h"
 
 #include <QApplication>
+#include <QComboBox>
+#include <QSet>
 #include <QString>
 #include <QColor>
 #include <QPalette>
@@ -123,6 +125,79 @@ TEST_F(AppearanceSettingsPageTest, CancelAfterApplyKeepsAppliedColors) {
   s.endGroup();
 
   page.Reject();
+  EXPECT_EQ(dark_window_color_, QApplication::palette().color(QPalette::Window));
+
+}
+
+TEST_F(AppearanceSettingsPageTest, AllAccentsWorkWithEveryTheme) {
+
+  using AppearanceSettings::ThemeMode;
+  AppearanceSettingsPage page(nullptr, appearance_);
+  auto *mode = page.findChild<QComboBox*>(u"combobox_theme_mode"_s);
+  auto *accent = page.findChild<QComboBox*>(u"combobox_theme_accent"_s);
+  ASSERT_NE(nullptr, mode);
+  ASSERT_NE(nullptr, accent);
+  ASSERT_EQ(15, accent->count());
+
+  for (const auto preset : {ThemeMode::Light, ThemeMode::Dark, ThemeMode::Oled}) {
+    const int index = mode->findData(static_cast<int>(preset));
+    ASSERT_GE(index, 0);
+    mode->setCurrentIndex(index);
+    const QColor base = QApplication::palette().color(QPalette::Base);
+    if (preset == ThemeMode::Light) EXPECT_EQ(QColor(Qt::white), base);
+    else if (preset == ThemeMode::Oled) EXPECT_EQ(QColor(Qt::black), base);
+    else EXPECT_EQ(Appearance::DarkColors().value(QPalette::Base), base);
+
+    QSet<QRgb> highlights;
+    for (int i = 0; i < accent->count(); ++i) {
+      accent->setCurrentIndex(i);
+      const QPalette palette = QApplication::palette();
+      EXPECT_EQ(base, palette.color(QPalette::Base));
+      highlights.insert(palette.color(QPalette::Highlight).rgb());
+    }
+    EXPECT_EQ(15, highlights.size());
+  }
+
+  page.Reject();
+  EXPECT_EQ(system_window_color_, QApplication::palette().color(QPalette::Window));
+
+}
+
+TEST_F(AppearanceSettingsPageTest, AppliedThemeSurvivesCancelAndReload) {
+
+  using AppearanceSettings::ThemeMode;
+  AppearanceSettingsPage page(nullptr, appearance_);
+  auto *mode = page.findChild<QComboBox*>(u"combobox_theme_mode"_s);
+  auto *accent = page.findChild<QComboBox*>(u"combobox_theme_accent"_s);
+  ASSERT_NE(nullptr, mode);
+  ASSERT_NE(nullptr, accent);
+
+  // A preset supersedes existing custom colors until System is selected again.
+  SelectDarkColors(&page);
+  mode->setCurrentIndex(mode->findData(static_cast<int>(ThemeMode::Light)));
+  accent->setCurrentIndex(5);
+  page.Apply();
+  const QPalette saved = QApplication::palette();
+  EXPECT_EQ(QColor(Qt::white), saved.color(QPalette::Base));
+
+  mode->setCurrentIndex(mode->findData(static_cast<int>(ThemeMode::Oled)));
+  accent->setCurrentIndex(8);
+  page.Reject();
+  EXPECT_EQ(saved.color(QPalette::Base), QApplication::palette().color(QPalette::Base));
+  EXPECT_EQ(saved.color(QPalette::Highlight), QApplication::palette().color(QPalette::Highlight));
+
+  QApplication::setPalette(QPalette());
+  appearance_->LoadCustomPaletteColors();
+  EXPECT_EQ(saved.color(QPalette::Base), QApplication::palette().color(QPalette::Base));
+  EXPECT_EQ(saved.color(QPalette::Highlight), QApplication::palette().color(QPalette::Highlight));
+
+  AppearanceSettingsPage reopened(nullptr, appearance_);
+  mode = reopened.findChild<QComboBox*>(u"combobox_theme_mode"_s);
+  accent = reopened.findChild<QComboBox*>(u"combobox_theme_accent"_s);
+  ASSERT_NE(nullptr, mode);
+  ASSERT_NE(nullptr, accent);
+  EXPECT_EQ(5, accent->currentIndex());
+  mode->setCurrentIndex(mode->findData(static_cast<int>(ThemeMode::System)));
   EXPECT_EQ(dark_window_color_, QApplication::palette().color(QPalette::Window));
 
 }

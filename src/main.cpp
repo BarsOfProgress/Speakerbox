@@ -75,6 +75,7 @@
 #include "core/logging.h"
 #include "core/standardpaths.h"
 #include "core/settings.h"
+#include "core/appearance.h"
 #include "core/settingsmigration.h"
 
 #include "utilities/envutils.h"
@@ -248,10 +249,13 @@ int main(int argc, char *argv[]) {
   {
     Settings s;
     s.beginGroup(AppearanceSettings::kSettingsGroup);
-    const QString style_name = s.value(AppearanceSettings::kStyle).toString();
+    QString style_name = s.value(AppearanceSettings::kStyle, default_style).toString();
+    if (style_name.isEmpty() || style_name.compare("default"_L1, Qt::CaseInsensitive) == 0) style_name = default_style;
+    const auto theme_mode = static_cast<AppearanceSettings::ThemeMode>(s.value(AppearanceSettings::kThemeMode).toInt());
+    style_name = Appearance::StyleForTheme(style_name, theme_mode);
     const bool dark_mode = s.value(AppearanceSettings::kDarkMode, false).toBool();
     s.endGroup();
-    if (!style_name.isEmpty() && style_name.compare("default"_L1, Qt::CaseInsensitive) != 0) {
+    if (style_name.compare(default_style, Qt::CaseInsensitive) != 0) {
       if (!QApplication::setStyle(style_name)) {
         qLog(Error) << "Could not set style" << style_name << "- falling back to default style" << default_style;
         if (!QApplication::setStyle(default_style)) {
@@ -259,7 +263,7 @@ int main(int argc, char *argv[]) {
         }
       }
     }
-    if (dark_mode && QApplication::style()) {
+    if (theme_mode == AppearanceSettings::ThemeMode::System && dark_mode && QApplication::style()) {
       const QString current_style = QApplication::style() ? QApplication::style()->objectName() : QString();
       const bool dark_mode_supported = Utilities::StyleHasDarkModeSupport(current_style);
       if (dark_mode_supported) {

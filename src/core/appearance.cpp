@@ -21,7 +21,7 @@
 
 #include <QApplication>
 #include <QObject>
-#include <QThread>
+#include <QString>
 #include <QList>
 #include <QMap>
 #include <QPalette>
@@ -31,6 +31,7 @@
 #include "appearance.h"
 #include "constants/appearancesettings.h"
 #include "utilities/colorutils.h"
+#include "utilities/styleutils.h"
 
 Appearance::Appearance(QObject *parent) : QObject(parent), system_palette_(QApplication::palette()) {}
 
@@ -104,59 +105,70 @@ const QMap<QPalette::ColorRole, QColor> &Appearance::DarkColors() {
 
 }
 
-QPalette Appearance::WithSpeakerboxAccent(QPalette palette) {
+const QList<Appearance::Accent> &Appearance::Accents() {
 
-  const QColor accent(118, 84, 180);
-  const QColor selection_text(255, 255, 255);
+  // Append new colors at the end to keep saved accent indices stable.
+  static const QList<Accent> accents = {
+    { QT_TR_NOOP("Purple"), QColor(118, 84, 180) },
+    { QT_TR_NOOP("Indigo"), QColor(77, 75, 171) },
+    { QT_TR_NOOP("Blue"), QColor(42, 97, 178) },
+    { QT_TR_NOOP("Sky"), QColor(0, 110, 150) },
+    { QT_TR_NOOP("Cyan"), QColor(0, 113, 127) },
+    { QT_TR_NOOP("Teal"), QColor(0, 115, 103) },
+    { QT_TR_NOOP("Emerald"), QColor(22, 115, 74) },
+    { QT_TR_NOOP("Green"), QColor(63, 115, 41) },
+    { QT_TR_NOOP("Olive"), QColor(104, 105, 36) },
+    { QT_TR_NOOP("Gold"), QColor(135, 95, 13) },
+    { QT_TR_NOOP("Orange"), QColor(165, 77, 26) },
+    { QT_TR_NOOP("Coral"), QColor(174, 66, 65) },
+    { QT_TR_NOOP("Red"), QColor(175, 52, 69) },
+    { QT_TR_NOOP("Pink"), QColor(162, 58, 110) },
+    { QT_TR_NOOP("Plum"), QColor(131, 70, 133) },
+  };
 
-  for (const QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive}) {
-    const bool dark = Utilities::IsColorDark(palette.color(group, QPalette::Base));
-    palette.setColor(group, QPalette::Highlight, accent);
-    palette.setColor(group, QPalette::HighlightedText, selection_text);
-    palette.setColor(group, QPalette::Link, dark ? QColor(211, 191, 255) : QColor(91, 58, 149));
-    palette.setColor(group, QPalette::LinkVisited, dark ? QColor(186, 161, 230) : QColor(105, 67, 127));
-#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
-    palette.setColor(group, QPalette::Accent, accent);
-#endif
-  }
-
-  return palette;
+  return accents;
 
 }
 
-void Appearance::LoadCustomPaletteColors() {
+QString Appearance::StyleForTheme(const QString &style, const AppearanceSettings::ThemeMode mode) {
+  return mode != AppearanceSettings::ThemeMode::System && !Utilities::StyleHasCustomPaletteColorsSupport(style)
+      ? QStringLiteral("Fusion") : style;
+}
 
-  system_palette_ = WithSpeakerboxAccent(system_palette_);
-  QApplication::setPalette(system_palette_);
+QPalette Appearance::ThemePalette(QPalette palette, const AppearanceSettings::ThemeMode mode, const int accent_index,
+                                 const QMap<QPalette::ColorRole, QColor> &custom_colors) {
 
-  Settings s;
-  s.beginGroup(AppearanceSettings::kSettingsGroup);
-  const bool use_custom_color_set = s.value(AppearanceSettings::kUseCustomColorSet).toBool();
-
-  if (use_custom_color_set) {
-    QMap<QPalette::ColorRole, QColor> colors;
-    for (const ColorRole &color_role : ColorRoles()) {
-      const QVariant value = s.value(color_role.settings_key);
-      if (value.isValid()) {
-        const QColor color = value.value<QColor>();
-        if (color.isValid()) {
-          colors.insert(color_role.role, color);
-        }
-      }
+  using AppearanceSettings::ThemeMode;
+  QMap<QPalette::ColorRole, QColor> colors = custom_colors;
+  if (mode == ThemeMode::Light) {
+    colors = {
+      { QPalette::Window, QColor(242, 242, 244) },
+      { QPalette::WindowText, QColor(32, 32, 36) },
+      { QPalette::Base, Qt::white },
+      { QPalette::AlternateBase, QColor(245, 245, 247) },
+      { QPalette::Text, QColor(32, 32, 36) },
+      { QPalette::Button, QColor(234, 234, 237) },
+      { QPalette::ButtonText, QColor(32, 32, 36) },
+      { QPalette::BrightText, QColor(175, 52, 69) },
+      { QPalette::PlaceholderText, QColor(100, 100, 108) },
+      { QPalette::ToolTipBase, QColor(248, 248, 250) },
+      { QPalette::ToolTipText, QColor(32, 32, 36) },
+      { QPalette::Mid, QColor(170, 170, 177) },
+    };
+  }
+  else if (mode == ThemeMode::Dark || mode == ThemeMode::Oled) {
+    colors = DarkColors();
+    colors[QPalette::Mid] = QColor(82, 82, 82);
+    if (mode == ThemeMode::Oled) {
+      colors[QPalette::Base] = Qt::black;
+      colors[QPalette::Window] = QColor(13, 13, 13);
+      colors[QPalette::AlternateBase] = QColor(17, 17, 17);
+      colors[QPalette::Button] = QColor(25, 25, 25);
+      colors[QPalette::ToolTipBase] = QColor(25, 25, 25);
     }
-    SetCustomPaletteColors(colors);
   }
-
-  s.endGroup();
-
-}
-
-void Appearance::SetCustomPaletteColors(const QMap<QPalette::ColorRole, QColor> &colors) {
-
-  Q_ASSERT(QThread::currentThread() == qApp->thread());
 
   // Only set the active and inactive color groups here, the disabled color group is handled below so that disabled widgets still look greyed out with a custom color set.
-  QPalette palette = QApplication::palette();
   for (QMap<QPalette::ColorRole, QColor>::const_iterator it = colors.constBegin(); it != colors.constEnd(); ++it) {
     if (it.value().isValid()) {
       palette.setColor(QPalette::Active, it.key(), it.value());
@@ -175,6 +187,40 @@ void Appearance::SetCustomPaletteColors(const QMap<QPalette::ColorRole, QColor> 
     }
   }
 
-  QApplication::setPalette(WithSpeakerboxAccent(palette));
+  const QColor accent = Accents().value(accent_index, Accents().first()).color;
+  for (const QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive}) {
+    const bool dark = Utilities::IsColorDark(palette.color(group, QPalette::Base));
+    const QColor link = dark ? accent.lighter(180) : accent.darker(120);
+    palette.setColor(group, QPalette::Highlight, accent);
+    palette.setColor(group, QPalette::HighlightedText, Qt::white);
+    palette.setColor(group, QPalette::Link, link);
+    palette.setColor(group, QPalette::LinkVisited, dark ? accent.lighter(155) : accent.darker(145));
+#if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
+    palette.setColor(group, QPalette::Accent, accent);
+#endif
+  }
+
+  return palette;
+
+}
+
+
+void Appearance::LoadCustomPaletteColors() {
+
+  using namespace AppearanceSettings;
+  Settings s;
+  s.beginGroup(kSettingsGroup);
+  const auto mode = static_cast<ThemeMode>(s.value(kThemeMode).toInt());
+  const int accent = s.value(kThemeAccent).toInt();
+
+  QMap<QPalette::ColorRole, QColor> colors;
+  if (s.value(kUseCustomColorSet, kDefaultUseCustomColorSet).toBool()) {
+    for (const ColorRole &color_role : ColorRoles()) {
+      const QColor color = s.value(color_role.settings_key).value<QColor>();
+      if (color.isValid()) colors.insert(color_role.role, color);
+    }
+  }
+
+  QApplication::setPalette(ThemePalette(system_palette_, mode, accent, colors));
 
 }

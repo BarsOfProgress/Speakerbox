@@ -57,7 +57,6 @@ class AppearanceSettingsPage : public SettingsPage {
  private Q_SLOTS:
   void StyleChanged(const int index);
   void DarkModeToggled(const bool checked);
-  void UseCustomColorSetOptionChanged(const bool checked);
   void SetDarkColors();
   void ResetToDefaultColors();
   void SelectBackgroundImage();
@@ -83,8 +82,8 @@ class AppearanceSettingsPage : public SettingsPage {
   void UpdateColorSelectorsColors() const;
   // Open a color dialog for the given palette role and apply the result.
   void SelectColor(const QPalette::ColorRole role);
-  // Apply current_colors_ to the application palette (live preview).
-  void ApplyCustomColors();
+  AppearanceSettings::ThemeMode SelectedThemeMode() const;
+  void ApplyCurrentPalette();
   // Human-readable label for a palette color role.
   static QString ColorRoleLabel(const QPalette::ColorRole role);
 
@@ -93,6 +92,8 @@ class AppearanceSettingsPage : public SettingsPage {
 
   QString original_style_;
   QPalette system_palette_;
+  AppearanceSettings::ThemeMode original_theme_mode_ = AppearanceSettings::ThemeMode::System;
+  int original_theme_accent_ = 0;
   bool original_dark_mode_;
   bool original_use_custom_color_set_;
   QMap<QPalette::ColorRole, QColor> original_colors_;

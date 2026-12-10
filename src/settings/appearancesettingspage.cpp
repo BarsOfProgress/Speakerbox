@@ -33,6 +33,8 @@
 #include <QString>
 #include <QColor>
 #include <QPalette>
+#include <QPixmap>
+#include <QSignalBlocker>
 #include <QColorDialog>
 #include <QFileDialog>
 #include <QLabel>
@@ -69,7 +71,7 @@ AppearanceSettingsPage::AppearanceSettingsPage(SettingsDialog *dialog, SharedPtr
       ui_(new Ui_AppearanceSettingsPage),
       appearance_(appearance),
       original_style_(QApplication::style() ? QApplication::style()->objectName() : QString()),
-      system_palette_(QApplication::palette()),
+      system_palette_(appearance->system_palette()),
       original_dark_mode_(false),
       original_use_custom_color_set_(false),
       background_image_type_(BackgroundImageType::Default) {
@@ -83,6 +85,20 @@ AppearanceSettingsPage::AppearanceSettingsPage(SettingsDialog *dialog, SharedPtr
     ui_->combobox_style->addItem(style, style);
   }
 
+  ui_->combobox_theme_mode->addItem(tr("System"), static_cast<int>(ThemeMode::System));
+  ui_->combobox_theme_mode->addItem(tr("Light"), static_cast<int>(ThemeMode::Light));
+  ui_->combobox_theme_mode->addItem(tr("Dark"), static_cast<int>(ThemeMode::Dark));
+  ui_->combobox_theme_mode->addItem(tr("OLED black"), static_cast<int>(ThemeMode::Oled));
+  for (const Appearance::Accent &accent : Appearance::Accents()) {
+    QPixmap swatch(16, 16);
+    swatch.fill(accent.color);
+    ui_->combobox_theme_accent->addItem(QIcon(swatch), Appearance::tr(accent.name));
+  }
+  QObject::connect(ui_->combobox_theme_mode, &QComboBox::currentIndexChanged, this, [this]() {
+    StyleChanged(ui_->combobox_style->currentIndex());
+  });
+  QObject::connect(ui_->combobox_theme_accent, &QComboBox::currentIndexChanged, this, &AppearanceSettingsPage::ApplyCurrentPalette);
+
   CreateColorSelectors();
 
   ui_->combobox_background_image_position->setItemData(0, static_cast<int>(BackgroundImagePosition::UpperLeft));
@@ -93,7 +109,7 @@ AppearanceSettingsPage::AppearanceSettingsPage(SettingsDialog *dialog, SharedPtr
 
   QObject::connect(ui_->checkbox_dark_mode, &QCheckBox::toggled, this, &AppearanceSettingsPage::DarkModeToggled);
 
-  QObject::connect(ui_->use_custom_color_set, &QRadioButton::toggled, this, &AppearanceSettingsPage::UseCustomColorSetOptionChanged);
+  QObject::connect(ui_->use_custom_color_set, &QRadioButton::toggled, this, &AppearanceSettingsPage::ApplyCurrentPalette);
   QObject::connect(ui_->use_custom_color_set, &QRadioButton::toggled, ui_->widget_custom_colors, &QWidget::setEnabled);
   QObject::connect(ui_->button_dark_colors, &QPushButton::pressed, this, &AppearanceSettingsPage::SetDarkColors);
   QObject::connect(ui_->button_reset_colors, &QPushButton::pressed, this, &AppearanceSettingsPage::ResetToDefaultColors);
@@ -142,6 +158,17 @@ void AppearanceSettingsPage::Load() {
 
   Settings s;
   s.beginGroup(kSettingsGroup);
+
+  {
+    const QSignalBlocker mode_signals(ui_->combobox_theme_mode);
+    const QSignalBlocker accent_signals(ui_->combobox_theme_accent);
+    const int mode = ui_->combobox_theme_mode->findData(s.value(kThemeMode, 0).toInt());
+    ui_->combobox_theme_mode->setCurrentIndex(mode < 0 ? 0 : mode);
+    const int accent = s.value(kThemeAccent, 0).toInt();
+    ui_->combobox_theme_accent->setCurrentIndex(accent >= 0 && accent < ui_->combobox_theme_accent->count() ? accent : 0);
+  }
+  original_theme_mode_ = SelectedThemeMode();
+  original_theme_accent_ = ui_->combobox_theme_accent->currentIndex();
 
   // Style
   original_style_ = QApplication::style() ? QApplication::style()->objectName() : QString();
@@ -287,6 +314,8 @@ void AppearanceSettingsPage::Save() {
 
   const bool dark_mode = Utilities::StyleHasDarkModeSupport(selected_style) && ui_->checkbox_dark_mode->isChecked();
   s.setValue(kDarkMode, dark_mode);
+  s.setValue(kThemeMode, static_cast<int>(SelectedThemeMode()));
+  s.setValue(kThemeAccent, ui_->combobox_theme_accent->currentIndex());
 
   // Colors
   const bool use_custom_color_set = Utilities::StyleHasCustomPaletteColorsSupport(selected_style) && ui_->use_custom_color_set->isChecked();
@@ -297,7 +326,6 @@ void AppearanceSettingsPage::Save() {
     }
   }
   else {
-    QApplication::setPalette(system_palette_);
     for (const Appearance::ColorRole &color_role : Appearance::ColorRoles()) {
       s.remove(color_role.settings_key);
     }
@@ -364,6 +392,8 @@ void AppearanceSettingsPage::Save() {
 
   // Cancel restores the look of the saved settings, these are the saved settings now, so clicking Cancel after Apply doesn't change the look back to how it was when the dialog was opened while keeping the settings.
   original_style_ = QApplication::style() ? QApplication::style()->objectName() : QString();
+  original_theme_mode_ = SelectedThemeMode();
+  original_theme_accent_ = ui_->combobox_theme_accent->currentIndex();
   original_dark_mode_ = dark_mode;
   original_use_custom_color_set_ = use_custom_color_set;
   original_colors_ = current_colors_;
@@ -381,15 +411,11 @@ void AppearanceSettingsPage::Cancel() {
   }
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
-  QGuiApplication::styleHints()->setColorScheme(original_dark_mode_ ? Qt::ColorScheme::Dark : Qt::ColorScheme::Unknown);
+  QGuiApplication::styleHints()->setColorScheme(original_theme_mode_ == ThemeMode::System && original_dark_mode_ ? Qt::ColorScheme::Dark : Qt::ColorScheme::Unknown);
 #endif
 
-  if (original_use_custom_color_set_) {
-    Appearance::SetCustomPaletteColors(original_colors_);
-  }
-  else {
-    QApplication::setPalette(system_palette_);
-  }
+  const QMap<QPalette::ColorRole, QColor> colors = original_use_custom_color_set_ ? original_colors_ : QMap<QPalette::ColorRole, QColor>();
+  QApplication::setPalette(Appearance::ThemePalette(appearance_->system_palette(), original_theme_mode_, original_theme_accent_, colors));
 
   background_image_filename_ = original_background_image_filename_;
   current_tabbar_bg_color_ = original_tabbar_bg_color_;
@@ -418,39 +444,26 @@ void AppearanceSettingsPage::SetStyle(const int index, const bool apply) {
 
 void AppearanceSettingsPage::SetStyle(const QString &new_style, const bool apply) {
 
-  QString current_style = QApplication::style() ? QApplication::style()->objectName() : QString();
+  const QString current_style = QApplication::style() ? QApplication::style()->objectName() : QString();
+  const QString requested_style = new_style.compare("default"_L1, Qt::CaseInsensitive) == 0 ? appearance_->default_style() : new_style;
+  const auto mode = SelectedThemeMode();
+  const bool use_system_theme = mode == ThemeMode::System;
+  const bool custom_palette_colors_support = Utilities::StyleHasCustomPaletteColorsSupport(requested_style);
+  const bool dark_mode_support = Utilities::StyleHasDarkModeSupport(requested_style);
 
-  bool style_changed = false;
+  ui_->checkbox_dark_mode->setEnabled(use_system_theme && dark_mode_support);
+  ui_->groupbox_colors->setEnabled(use_system_theme && custom_palette_colors_support);
+
   if (apply) {
-    style_changed = ApplyStyle(current_style, new_style);
-    current_style = QApplication::style() ? QApplication::style()->objectName() : QString();
-  }
-
-  const QString style_for_caps = apply ? current_style : (new_style.compare("default"_L1, Qt::CaseInsensitive) == 0 ? appearance_->default_style() : new_style);
-  const bool custom_palette_colors_support = Utilities::StyleHasCustomPaletteColorsSupport(style_for_caps);
-  const bool dark_mode_support = Utilities::StyleHasDarkModeSupport(style_for_caps);
-
-  if (!dark_mode_support && ui_->checkbox_dark_mode->isChecked()) {
-    ui_->checkbox_dark_mode->setChecked(false);
-  }
-
-  if (!custom_palette_colors_support && !ui_->use_system_color_set->isChecked()) {
-    ui_->use_system_color_set->setChecked(true);
-  }
-
-  ui_->checkbox_dark_mode->setEnabled(dark_mode_support);
-  ui_->groupbox_colors->setEnabled(custom_palette_colors_support);
-
-  if (style_changed) {
-    QApplication::setPalette(QPalette());
-    system_palette_ = Appearance::WithSpeakerboxAccent(QApplication::palette());
-    QApplication::setPalette(system_palette_);
-    if (ui_->use_custom_color_set->isChecked()) {
-      ApplyCustomColors();
-    }
+    const bool style_changed = ApplyStyle(current_style, Appearance::StyleForTheme(requested_style, mode));
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
-    QGuiApplication::styleHints()->setColorScheme(dark_mode_support && ui_->checkbox_dark_mode->isChecked() ? Qt::ColorScheme::Dark : Qt::ColorScheme::Unknown);
+    QGuiApplication::styleHints()->setColorScheme(use_system_theme && dark_mode_support && ui_->checkbox_dark_mode->isChecked() ? Qt::ColorScheme::Dark : Qt::ColorScheme::Unknown);
 #endif
+    if (style_changed) {
+      QApplication::setPalette(QPalette());
+      system_palette_ = QApplication::palette();
+    }
+    ApplyCurrentPalette();
   }
 
 }
@@ -479,7 +492,11 @@ bool AppearanceSettingsPage::ApplyStyle(const QString &current_style, const QStr
 void AppearanceSettingsPage::DarkModeToggled(const bool checked) {
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+  if (SelectedThemeMode() != ThemeMode::System) return;
   QGuiApplication::styleHints()->setColorScheme(checked ? Qt::ColorScheme::Dark : Qt::ColorScheme::Unknown);
+  QApplication::setPalette(QPalette());
+  system_palette_ = QApplication::palette();
+  ApplyCurrentPalette();
 #else
   Q_UNUSED(checked)
 #endif
@@ -531,14 +548,20 @@ void AppearanceSettingsPage::SelectColor(const QPalette::ColorRole role) {
     UpdateColorSelectorColor(it.value(), color_selected);
   }
 
-  ApplyCustomColors();
+  ApplyCurrentPalette();
 
   set_changed();
 
 }
 
-void AppearanceSettingsPage::ApplyCustomColors() {
-  Appearance::SetCustomPaletteColors(current_colors_);
+ThemeMode AppearanceSettingsPage::SelectedThemeMode() const {
+  return static_cast<ThemeMode>(ui_->combobox_theme_mode->currentData().toInt());
+}
+
+void AppearanceSettingsPage::ApplyCurrentPalette() {
+  const QMap<QPalette::ColorRole, QColor> colors = ui_->groupbox_colors->isEnabled() && ui_->use_custom_color_set->isChecked()
+      ? current_colors_ : QMap<QPalette::ColorRole, QColor>();
+  QApplication::setPalette(Appearance::ThemePalette(system_palette_, SelectedThemeMode(), ui_->combobox_theme_accent->currentIndex(), colors));
 }
 
 void AppearanceSettingsPage::SetDarkColors() {
@@ -552,20 +575,9 @@ void AppearanceSettingsPage::SetDarkColors() {
   }
 
   UpdateColorSelectorsColors();
-  ApplyCustomColors();
+  ApplyCurrentPalette();
 
   set_changed();
-
-}
-
-void AppearanceSettingsPage::UseCustomColorSetOptionChanged(const bool checked) {
-
-  if (checked) {
-    ApplyCustomColors();
-  }
-  else {
-    QApplication::setPalette(system_palette_);
-  }
 
 }
 
@@ -580,7 +592,7 @@ void AppearanceSettingsPage::ResetToDefaultColors() {
   UpdateColorSelectorsColors();
 
   if (ui_->use_custom_color_set->isChecked()) {
-    ApplyCustomColors();
+    ApplyCurrentPalette();
   }
 
   set_changed();
