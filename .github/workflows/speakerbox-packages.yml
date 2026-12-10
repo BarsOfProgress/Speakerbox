@@ -11,13 +11,19 @@ on:
           - all
           - macos
           - windows
+          - linux
+          - bsd
+      release_tag:
+        description: Publish all successful packages as a new release (optional tag)
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
   macos:
-    if: inputs.platform != 'windows'
+    if: inputs.platform == 'all' || inputs.platform == 'macos'
     name: macOS ${{ matrix.arch }}
     strategy:
       fail-fast: false
@@ -94,7 +100,7 @@ jobs:
           if-no-files-found: error
 
   windows:
-    if: inputs.platform != 'macos'
+    if: inputs.platform == 'all' || inputs.platform == 'windows'
     name: Windows x86_64
     runs-on: ubuntu-24.04
     container:
@@ -152,3 +158,249 @@ jobs:
           name: windows-x86_64
           path: packages/*.exe
           if-no-files-found: error
+
+  linux:
+    name: Linux x86_64 AppImage
+    if: inputs.platform == 'all' || inputs.platform == 'linux'
+    runs-on: ubuntu-latest
+    container:
+      image: opensuse/tumbleweed
+    steps:
+      - name: Add Packman repository
+        run: zypper -n addrepo -f https://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed/ packman
+      - name: Add AppImage gnutls/glib-networking repository
+        run: zypper -n addrepo -f -p 90 https://download.opensuse.org/repositories/home:/jonaski:/appimage/openSUSE_Tumbleweed/ home-jonaski-appimage
+      - name: Refresh repositories
+        run: zypper -n --gpg-auto-import-keys ref
+      - name: Upgrade packages
+        run: zypper -n --gpg-auto-import-keys dup
+      - name: Install packages
+        run: >
+            zypper -n --gpg-auto-import-keys in --allow-downgrade --allow-vendor-change --force-resolution
+            lsb-release
+            rpm-build
+            git
+            tar
+            patchelf
+            squashfs
+            curl
+            rsync
+            make
+            cmake
+            gcc
+            gcc-c++
+            openssl
+            glibc-devel
+            libopenssl-devel
+            glib2-devel
+            glib2-tools
+            alsa-devel
+            libnotify-devel
+            sqlite3-devel
+            libpulse-devel
+            libsecret-devel
+            gstreamer-devel
+            gstreamer-plugins-base-devel
+            gstreamer-plugins-base
+            gstreamer-plugins-good
+            gstreamer-plugins-bad
+            gstreamer-plugins-bad-codecs
+            gstreamer-plugins-ugly
+            gstreamer-plugins-libav
+            gstreamer-plugins-rs
+            taglib-devel
+            libicu-devel
+            libuchardet-devel
+            libcdio-devel
+            libgpod-devel
+            libmtp-devel
+            libchromaprint-devel
+            fftw3-devel
+            libebur128-devel
+            desktop-file-utils
+            update-desktop-files
+            appstream-glib
+            hicolor-icon-theme
+            glib-networking
+            qt6-core-devel
+            qt6-gui-devel
+            qt6-gui-private-devel
+            qt6-widgets-devel
+            qt6-concurrent-devel
+            qt6-network-devel
+            qt6-sql-devel
+            qt6-dbus-devel
+            qt6-test-devel
+            qt6-base-common-devel
+            qt6-sql-sqlite
+            qt6-imageformats
+            qt6-linguist-devel
+            gtest
+            gmock
+            sparsehash-devel
+            kdsingleapplication-qt6-devel
+            AppStream
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - name: Add safe git directory
+        run: git config --global --add safe.directory ${GITHUB_WORKSPACE}
+      - name: Configure, build, and test
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DENABLE_LAYERSHELLQT=OFF -DENABLE_SPOTIFY=OFF
+          cmake --build build --target speakerbox appearancesettingspage_test --parallel 4
+          QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -R '^appearancesettingspage_test$'
+      - name: Install
+        working-directory: build
+        run: make install DESTDIR="${GITHUB_WORKSPACE}/AppDir"
+      - name: Download appimagetools
+        run: |
+          base=https://github.com/jonaski/appimagetools/releases/download/0.1.7
+          curl -fL --retry 3 -o appimagedeploy.AppImage "$base/appimagedeploy-0.1.7-Linux-x86_64.AppImage"
+          curl -fL --retry 3 -o appimagebuilder.AppImage "$base/appimagebuilder-0.1.7-Linux-x86_64.AppImage"
+          echo '83d873f7bffe3c6cc76078bad586172107945da5837a2e5cfef6e24e6e580614  appimagedeploy.AppImage' | sha256sum -c
+          echo '298e59b821324ce6f122eb5cbf16b50285117db4f1a562237a458a9dd26d06ee  appimagebuilder.AppImage' | sha256sum -c
+          chmod +x appimagedeploy.AppImage appimagebuilder.AppImage
+      - name: Deploy
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: >
+            ./appimagedeploy.AppImage
+            AppDir/usr/share/applications/io.github.speakerboxplayer.speakerbox.desktop
+            --qt-sql-plugins=sqlite
+            --gstreamer-plugins=list
+            --gstreamer-plugin-list=adaptivedemux2,aiff,alsa,apetag,app,asf,asfmux,audioconvert,audiofx,audioparsers,audioresample,autodetect,bs2b,cdio,coreelements,dash,dsd,equalizer,faac,faad,fdkaac,flac,gme,hls,icydemux,id3demux,isomp4,lame,libav,matroska,mpegtsdemux,mpg123,musepack,ogg,openmpt,opus,pbtypes,playback,pulseaudio,replaygain,rtp,rtpmanager,rtsp,soup,spectrum,speex,spotify,taglib,typefindfunctions,udp,volume,vorbis,wavenc,wavpack,wavparse,xingmux
+      - name: Package AppImage
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: '1'
+        run: ./appimagebuilder.AppImage AppDir
+
+      - name: Verify and collect AppImage
+        run: |
+          mkdir -p packages
+          mv Speakerbox-*.AppImage packages/Speakerbox-Linux-x86_64.AppImage
+          QT_QPA_PLATFORM=offscreen packages/Speakerbox-Linux-x86_64.AppImage --appimage-extract-and-run --version
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-x86_64
+          path: packages/*.AppImage
+          if-no-files-found: error
+
+  freebsd:
+    name: FreeBSD amd64
+    if: inputs.platform == 'all' || inputs.platform == 'bsd'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: vmactions/freebsd-vm@v1.6.0
+        with:
+          usesh: true
+          mem: 4096
+          prepare: pkg install -y git cmake pkgconf openssl alsa-lib glib qt6-base qt6-tools sqlite gstreamer1 gstreamer1-plugins gstreamer1-plugins-good chromaprint libebur128 taglib libcdio libmtp gdk-pixbuf2 fftw3 icu uchardet kdsingleapplication googletest pulseaudio sparsehash libsecret
+          run: |
+            set -e
+            export LDFLAGS="-L/usr/local/lib"
+            git config --global --add safe.directory "$PWD"
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DENABLE_LAYERSHELLQT=OFF -DENABLE_GPOD=OFF
+            cmake --build build --target speakerbox appearancesettingspage_test --parallel 2
+            QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -R '^appearancesettingspage_test$'
+            DESTDIR="$PWD/staged" cmake --install build
+            QT_QPA_PLATFORM=offscreen staged/usr/local/bin/speakerbox --version
+            mkdir -p staged/usr/local/share/doc/speakerbox packages
+            cp COPYING staged/usr/local/share/doc/speakerbox/
+            version=$(uname -r)
+            archive="packages/Speakerbox-FreeBSD-$version-amd64.tar.gz"
+            tar -czf "$archive" -C staged/usr/local .
+            tar -tzf "$archive" | grep -Fx './bin/speakerbox'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: freebsd-amd64
+          path: packages/*.tar.gz
+          if-no-files-found: error
+
+  openbsd:
+    name: OpenBSD amd64
+    if: inputs.platform == 'all' || inputs.platform == 'bsd'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: vmactions/openbsd-vm@v1.4.9
+        with:
+          usesh: true
+          mem: 4096
+          prepare: pkg_add git cmake glib2 qt6-qtbase qt6-qttools sqlite3 gstreamer1 gst-plugins-base gst-plugins-good chromaprint libebur128 taglib libcdio libmtp gdk-pixbuf libgpod fftw3 icu4c uchardet kdsingleapplication pulseaudio sparsehash libsecret gtest
+          run: |
+            set -e
+            export LDFLAGS="-L/usr/local/lib"
+            git config --global --add safe.directory "$PWD"
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DENABLE_LAYERSHELLQT=OFF -DENABLE_ALSA=OFF -DENABLE_DISCORD_RPC=OFF
+            cmake --build build --target speakerbox appearancesettingspage_test --parallel 2
+            QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -R '^appearancesettingspage_test$'
+            DESTDIR="$PWD/staged" cmake --install build
+            QT_QPA_PLATFORM=offscreen staged/usr/local/bin/speakerbox --version
+            mkdir -p staged/usr/local/share/doc/speakerbox packages
+            cp COPYING staged/usr/local/share/doc/speakerbox/
+            version=$(uname -r)
+            archive="packages/Speakerbox-OpenBSD-$version-amd64.tar.gz"
+            tar -czf "$archive" -C staged/usr/local .
+            tar -tzf "$archive" | grep -Fx './bin/speakerbox'
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openbsd-amd64
+          path: packages/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    if: inputs.platform == 'all' && inputs.release_tag != ''
+    needs: [windows, macos, linux, freebsd, openbsd]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: packages
+          merge-multiple: true
+
+      - name: Verify packages and publish release
+        working-directory: packages
+        run: |
+          [[ "$RELEASE_TAG" =~ ^[0-9]+[.][0-9]+[.][0-9]+-speakerbox[.][0-9]+$ ]]
+          shopt -s nullglob
+          packages=(Speakerbox-Windows-x86_64.exe Speakerbox-macOS-arm64.dmg Speakerbox-macOS-x86_64.dmg
+                    Speakerbox-Linux-x86_64.AppImage Speakerbox-FreeBSD-*-amd64.tar.gz Speakerbox-OpenBSD-*-amd64.tar.gz)
+          test "${#packages[@]}" -eq 6
+          for asset in "${packages[@]}"; do test -s "$asset"; done
+          sha256sum "${packages[@]}" > SHA256SUMS.txt
+          gh release create "$RELEASE_TAG" "${packages[@]}" SHA256SUMS.txt             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft             --title "Speakerbox $RELEASE_TAG" --notes-file - <<'NOTES'
+          Speakerbox now offers 30 accents in Light, Dark, and OLED Black. Buttons, navigation, playback controls, and menu icons follow the selected accent.
+
+          - **Windows x86-64** — unsigned installer
+          - **macOS Intel and Apple silicon** — macOS 14.4 or later, ad-hoc signed without Apple notarization
+          - **Linux x86-64** — AppImage
+          - **FreeBSD and OpenBSD amd64** — archives laid out for integration under /usr/local. Run on the OS version in the filename with Qt 6, GStreamer and the other runtime libraries installed.
+          NOTES
+          release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name == "$RELEASE_TAG") | .id")
+          for asset in "${packages[@]}" SHA256SUMS.txt; do
+            expected="sha256:$(sha256sum "$asset" | cut -d ' ' -f1)"
+            actual=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id/assets" --jq ".[] | select(.name == "$asset") | .digest")
+            test "$actual" = "$expected"
+          done
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
