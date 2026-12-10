@@ -92,7 +92,7 @@ CollectionFilterWidget::CollectionFilterWidget(QWidget *parent)
   timer_filter_delay_->setSingleShot(true);
 
   // Icons
-  ui_->options->setIcon(IconLoader::Load(u"configure"_s));
+  ui_->options->setIcon(IconLoader::AccentIcon(u":/icons/menu/settings.png"_s));
 
   group_by_menu_ = new QMenu(tr("Group by"), this);
 

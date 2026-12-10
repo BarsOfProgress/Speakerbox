@@ -443,14 +443,14 @@ MainWindow::MainWindow(Application *app,
   StyleHelper::setBaseColor(palette().color(QPalette::Highlight).darker());
 
   // Add tabs to the fancy tab widget
-  ui_->tabs->AddTab(context_view_, u"context"_s, QIcon(u":/icons/navigation/context.png"_s), tr("Context"));
-  ui_->tabs->AddTab(collection_view_, u"collection"_s, QIcon(u":/icons/navigation/collection.png"_s), tr("Collection"));
-  ui_->tabs->AddTab(queue_view_, u"queue"_s, QIcon(u":/icons/navigation/queue.png"_s), tr("Queue"));
-  ui_->tabs->AddTab(playlist_list_, u"playlists"_s, QIcon(u":/icons/navigation/playlists.png"_s), tr("Playlists"));
-  ui_->tabs->AddTab(smartplaylists_view_, u"smartplaylists"_s, QIcon(u":/icons/navigation/smart-playlists.png"_s), tr("Smart playlists"));
-  ui_->tabs->AddTab(file_view_, u"files"_s, QIcon(u":/icons/navigation/files.png"_s), tr("Files"));
-  ui_->tabs->AddTab(radio_view_, u"radios"_s, QIcon(u":/icons/navigation/radios.png"_s), tr("Radios"));
-  ui_->tabs->AddTab(device_view_, u"devices"_s, QIcon(u":/icons/navigation/devices.png"_s), tr("Devices"));
+  ui_->tabs->AddTab(context_view_, u"context"_s, IconLoader::AccentIcon(u":/icons/navigation/context.png"_s), tr("Context"));
+  ui_->tabs->AddTab(collection_view_, u"collection"_s, IconLoader::AccentIcon(u":/icons/navigation/collection.png"_s), tr("Collection"));
+  ui_->tabs->AddTab(queue_view_, u"queue"_s, IconLoader::AccentIcon(u":/icons/navigation/queue.png"_s), tr("Queue"));
+  ui_->tabs->AddTab(playlist_list_, u"playlists"_s, IconLoader::AccentIcon(u":/icons/navigation/playlists.png"_s), tr("Playlists"));
+  ui_->tabs->AddTab(smartplaylists_view_, u"smartplaylists"_s, IconLoader::AccentIcon(u":/icons/navigation/smart-playlists.png"_s), tr("Smart playlists"));
+  ui_->tabs->AddTab(file_view_, u"files"_s, IconLoader::AccentIcon(u":/icons/navigation/files.png"_s), tr("Files"));
+  ui_->tabs->AddTab(radio_view_, u"radios"_s, IconLoader::AccentIcon(u":/icons/navigation/radios.png"_s), tr("Radios"));
+  ui_->tabs->AddTab(device_view_, u"devices"_s, IconLoader::AccentIcon(u":/icons/navigation/devices.png"_s), tr("Devices"));
   // Add the streaming services which are enabled, before the order of the tabs is loaded.
   ReloadStreamingServices(true);
 
@@ -513,54 +513,54 @@ MainWindow::MainWindow(Application *app,
 
   // Music menu
 
-  ui_->action_open_file->setIcon(QIcon(u":/icons/menu/open.png"_s));
-  ui_->action_open_cd->setIcon(QIcon(u":/icons/navigation/context.png"_s));
-  ui_->action_previous_track->setIcon(QIcon(u":/icons/menu/previous.png"_s));
-  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/play.png"_s));
-  ui_->action_stop->setIcon(QIcon(u":/icons/menu/stop.png"_s));
-  ui_->action_stop_after_this_track->setIcon(QIcon(u":/icons/menu/stop.png"_s));
-  ui_->action_next_track->setIcon(QIcon(u":/icons/menu/next.png"_s));
-  ui_->action_mute->setIcon(QIcon(u":/icons/menu/mute.png"_s));
-  ui_->action_quit->setIcon(QIcon(u":/icons/menu/quit.png"_s));
+  ui_->action_open_file->setIcon(IconLoader::AccentIcon(u":/icons/menu/open.png"_s));
+  ui_->action_open_cd->setIcon(IconLoader::AccentIcon(u":/icons/navigation/context.png"_s));
+  ui_->action_previous_track->setIcon(IconLoader::AccentIcon(u":/icons/menu/previous.png"_s));
+  ui_->action_play_pause->setIcon(IconLoader::AccentIcon(u":/icons/menu/play.png"_s));
+  ui_->action_stop->setIcon(IconLoader::AccentIcon(u":/icons/menu/stop.png"_s));
+  ui_->action_stop_after_this_track->setIcon(IconLoader::AccentIcon(u":/icons/menu/stop.png"_s));
+  ui_->action_next_track->setIcon(IconLoader::AccentIcon(u":/icons/menu/next.png"_s));
+  ui_->action_mute->setIcon(IconLoader::AccentIcon(u":/icons/menu/mute.png"_s));
+  ui_->action_quit->setIcon(IconLoader::AccentIcon(u":/icons/menu/quit.png"_s));
 
   // Playlist
 
-  ui_->action_add_file->setIcon(QIcon(u":/icons/menu/open.png"_s));
-  ui_->action_add_folder->setIcon(QIcon(u":/icons/navigation/files.png"_s));
-  ui_->action_add_stream->setIcon(QIcon(u":/icons/menu/stream.png"_s));
-  ui_->action_shuffle_mode->setIcon(QIcon(u":/icons/menu/shuffle.png"_s));
-  ui_->action_repeat_mode->setIcon(QIcon(u":/icons/menu/repeat.png"_s));
-  ui_->action_new_playlist->setIcon(QIcon(u":/icons/menu/new.png"_s));
-  ui_->action_save_playlist->setIcon(QIcon(u":/icons/menu/save.png"_s));
-  ui_->action_load_playlist->setIcon(QIcon(u":/icons/menu/open.png"_s));
-  ui_->action_jump->setIcon(QIcon(u":/icons/menu/jump.png"_s));
-  ui_->action_clear_playlist->setIcon(QIcon(u":/icons/menu/clear.png"_s));
-  ui_->action_shuffle->setIcon(QIcon(u":/icons/menu/shuffle.png"_s));
-  ui_->action_remove_duplicates->setIcon(QIcon(u":/icons/menu/remove.png"_s));
-  ui_->action_remove_unavailable->setIcon(QIcon(u":/icons/menu/remove.png"_s));
+  ui_->action_add_file->setIcon(IconLoader::AccentIcon(u":/icons/menu/open.png"_s));
+  ui_->action_add_folder->setIcon(IconLoader::AccentIcon(u":/icons/navigation/files.png"_s));
+  ui_->action_add_stream->setIcon(IconLoader::AccentIcon(u":/icons/menu/stream.png"_s));
+  ui_->action_shuffle_mode->setIcon(IconLoader::AccentIcon(u":/icons/menu/shuffle.png"_s));
+  ui_->action_repeat_mode->setIcon(IconLoader::AccentIcon(u":/icons/menu/repeat.png"_s));
+  ui_->action_new_playlist->setIcon(IconLoader::AccentIcon(u":/icons/menu/new.png"_s));
+  ui_->action_save_playlist->setIcon(IconLoader::AccentIcon(u":/icons/menu/save.png"_s));
+  ui_->action_load_playlist->setIcon(IconLoader::AccentIcon(u":/icons/menu/open.png"_s));
+  ui_->action_jump->setIcon(IconLoader::AccentIcon(u":/icons/menu/jump.png"_s));
+  ui_->action_clear_playlist->setIcon(IconLoader::AccentIcon(u":/icons/menu/clear.png"_s));
+  ui_->action_shuffle->setIcon(IconLoader::AccentIcon(u":/icons/menu/shuffle.png"_s));
+  ui_->action_remove_duplicates->setIcon(IconLoader::AccentIcon(u":/icons/menu/remove.png"_s));
+  ui_->action_remove_unavailable->setIcon(IconLoader::AccentIcon(u":/icons/menu/remove.png"_s));
   ui_->action_remove_from_playlist->setIcon(IconLoader::Load(u"list-remove"_s));
-  ui_->action_save_all_playlists->setIcon(QIcon(u":/icons/menu/save-all.png"_s));
+  ui_->action_save_all_playlists->setIcon(IconLoader::AccentIcon(u":/icons/menu/save-all.png"_s));
 
   // Configure
 
-  ui_->action_cover_manager->setIcon(QIcon(u":/icons/menu/covers.png"_s));
+  ui_->action_cover_manager->setIcon(IconLoader::AccentIcon(u":/icons/menu/covers.png"_s));
   ui_->action_edit_track->setIcon(IconLoader::Load(u"edit-rename"_s));
   ui_->action_edit_value->setIcon(IconLoader::Load(u"edit-rename"_s));
   ui_->action_selection_set_value->setIcon(IconLoader::Load(u"edit-rename"_s));
-  ui_->action_equalizer->setIcon(QIcon(u":/icons/menu/equalizer.png"_s));
-  ui_->action_transcoder->setIcon(QIcon(u":/icons/menu/convert.png"_s));
-  ui_->action_update_collection->setIcon(QIcon(u":/icons/menu/scan.png"_s));
-  ui_->action_full_collection_scan->setIcon(QIcon(u":/icons/menu/scan.png"_s));
-  ui_->action_stop_collection_scan->setIcon(QIcon(u":/icons/menu/stop-scan.png"_s));
-  ui_->action_settings->setIcon(QIcon(u":/icons/menu/settings.png"_s));
-  ui_->action_console->setIcon(QIcon(u":/icons/menu/console.png"_s));
-  ui_->action_toggle_show_sidebar->setIcon(QIcon(u":/icons/menu/sidebar.png"_s));
+  ui_->action_equalizer->setIcon(IconLoader::AccentIcon(u":/icons/menu/equalizer.png"_s));
+  ui_->action_transcoder->setIcon(IconLoader::AccentIcon(u":/icons/menu/convert.png"_s));
+  ui_->action_update_collection->setIcon(IconLoader::AccentIcon(u":/icons/menu/scan.png"_s));
+  ui_->action_full_collection_scan->setIcon(IconLoader::AccentIcon(u":/icons/menu/scan.png"_s));
+  ui_->action_stop_collection_scan->setIcon(IconLoader::AccentIcon(u":/icons/menu/stop-scan.png"_s));
+  ui_->action_settings->setIcon(IconLoader::AccentIcon(u":/icons/menu/settings.png"_s));
+  ui_->action_console->setIcon(IconLoader::AccentIcon(u":/icons/menu/console.png"_s));
+  ui_->action_toggle_show_sidebar->setIcon(IconLoader::AccentIcon(u":/icons/menu/sidebar.png"_s));
   ui_->action_auto_complete_tags->setIcon(IconLoader::Load(u"musicbrainz"_s));
 
   // Scrobble
 
   ui_->action_toggle_scrobbling->setIcon(IconLoader::Load(u"scrobble-disabled"_s));
-  ui_->action_love->setIcon(QIcon(u":/icons/menu/love.png"_s));
+  ui_->action_love->setIcon(IconLoader::AccentIcon(u":/icons/menu/love.png"_s));
 
   // File view connections
   QObject::connect(file_view_, &FileView::AddToPlaylist, this, &MainWindow::AddToPlaylist);
@@ -1526,7 +1526,7 @@ void MainWindow::MediaStopped() {
 
   ui_->action_stop->setEnabled(false);
   ui_->action_stop_after_this_track->setEnabled(false);
-  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/play.png"_s));
+  ui_->action_play_pause->setIcon(IconLoader::AccentIcon(u":/icons/menu/play.png"_s));
   ui_->action_play_pause->setText(tr("Play"));
 
   ui_->action_play_pause->setEnabled(true);
@@ -1563,7 +1563,7 @@ void MainWindow::MediaPaused() {
 
   ui_->action_stop->setEnabled(true);
   ui_->action_stop_after_this_track->setEnabled(true);
-  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/play.png"_s));
+  ui_->action_play_pause->setIcon(IconLoader::AccentIcon(u":/icons/menu/play.png"_s));
   ui_->action_play_pause->setText(tr("Play"));
 
   ui_->action_play_pause->setEnabled(true);
@@ -1583,7 +1583,7 @@ void MainWindow::MediaPlaying() {
 
   ui_->action_stop->setEnabled(true);
   ui_->action_stop_after_this_track->setEnabled(true);
-  ui_->action_play_pause->setIcon(QIcon(u":/icons/menu/pause.png"_s));
+  ui_->action_play_pause->setIcon(IconLoader::AccentIcon(u":/icons/menu/pause.png"_s));
   ui_->action_play_pause->setText(tr("Pause"));
 
   bool enable_play_pause(false);
@@ -2098,11 +2098,11 @@ void MainWindow::ShowPlaylistContextMenu(const QPoint global_pos, const QModelIn
   // Is this song currently playing?
   if (is_current_row && app_->player()->GetState() == EngineBase::State::Playing) {
     playlist_play_pause_->setText(tr("Pause"));
-    playlist_play_pause_->setIcon(IconLoader::Load(u"media-playback-pause"_s));
+    playlist_play_pause_->setIcon(IconLoader::AccentIcon(u":/icons/menu/pause.png"_s));
   }
   else {
     playlist_play_pause_->setText(tr("Play"));
-    playlist_play_pause_->setIcon(IconLoader::Load(u"media-playback-start"_s));
+    playlist_play_pause_->setIcon(IconLoader::AccentIcon(u":/icons/menu/play.png"_s));
   }
 
   // Are we allowed to pause?

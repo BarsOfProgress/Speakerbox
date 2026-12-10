@@ -63,6 +63,14 @@ QColor DimmedTextColor(const QColor &text_color, const QColor &background_color)
 
 }
 
+QColor MixColors(const QColor &base, const QColor &color, const float amount) {
+
+  return QColor::fromRgbF(base.redF() + (color.redF() - base.redF()) * amount,
+                          base.greenF() + (color.greenF() - base.greenF()) * amount,
+                          base.blueF() + (color.blueF() - base.blueF()) * amount);
+
+}
+
 }  // namespace
 
 const QList<Appearance::ColorRole> &Appearance::ColorRoles() {
@@ -124,6 +132,21 @@ const QList<Appearance::Accent> &Appearance::Accents() {
     { QT_TR_NOOP("Red"), QColor(175, 52, 69) },
     { QT_TR_NOOP("Pink"), QColor(162, 58, 110) },
     { QT_TR_NOOP("Plum"), QColor(131, 70, 133) },
+    { QT_TR_NOOP("Lavender"), QColor(180, 154, 239) },
+    { QT_TR_NOOP("Periwinkle"), QColor(151, 161, 249) },
+    { QT_TR_NOOP("Denim"), QColor(89, 119, 159) },
+    { QT_TR_NOOP("Ice blue"), QColor(136, 202, 239) },
+    { QT_TR_NOOP("Mint"), QColor(122, 220, 185) },
+    { QT_TR_NOOP("Sage"), QColor(152, 179, 137) },
+    { QT_TR_NOOP("Lime"), QColor(159, 209, 94) },
+    { QT_TR_NOOP("Chartreuse"), QColor(210, 221, 101) },
+    { QT_TR_NOOP("Amber"), QColor(237, 174, 52) },
+    { QT_TR_NOOP("Peach"), QColor(247, 168, 130) },
+    { QT_TR_NOOP("Rose"), QColor(232, 143, 162) },
+    { QT_TR_NOOP("Magenta"), QColor(196, 78, 182) },
+    { QT_TR_NOOP("Mauve"), QColor(183, 143, 186) },
+    { QT_TR_NOOP("Cocoa"), QColor(140, 92, 73) },
+    { QT_TR_NOOP("Slate"), QColor(113, 122, 139) },
   };
 
   return accents;
@@ -190,11 +213,12 @@ QPalette Appearance::ThemePalette(QPalette palette, const AppearanceSettings::Th
   const QColor accent = Accents().value(accent_index, Accents().first()).color;
   for (const QPalette::ColorGroup group : {QPalette::Active, QPalette::Inactive}) {
     const bool dark = Utilities::IsColorDark(palette.color(group, QPalette::Base));
-    const QColor link = dark ? accent.lighter(180) : accent.darker(120);
+    const QColor ink = dark ? Qt::white : Qt::black;
     palette.setColor(group, QPalette::Highlight, accent);
-    palette.setColor(group, QPalette::HighlightedText, Qt::white);
-    palette.setColor(group, QPalette::Link, link);
-    palette.setColor(group, QPalette::LinkVisited, dark ? accent.lighter(155) : accent.darker(145));
+    palette.setColor(group, QPalette::HighlightedText, Utilities::ContrastingTextColor(accent));
+    palette.setColor(group, QPalette::Link, MixColors(accent, ink, dark ? 0.55F : 0.48F));
+    palette.setColor(group, QPalette::LinkVisited, MixColors(accent, ink, dark ? 0.45F : 0.58F));
+    palette.setColor(group, QPalette::Button, MixColors(palette.color(group, QPalette::Button), accent, dark ? 0.18F : 0.13F));
 #if QT_VERSION >= QT_VERSION_CHECK(6, 6, 0)
     palette.setColor(group, QPalette::Accent, accent);
 #endif

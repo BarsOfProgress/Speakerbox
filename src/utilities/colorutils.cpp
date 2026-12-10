@@ -61,6 +61,12 @@ bool IsColorDark(const QColor &color) {
 
 }
 
+QColor ContrastingTextColor(const QColor &background) {
+
+  return RelativeLuminance(background) < 0.179F ? Qt::white : Qt::black;
+
+}
+
 bool IsPaletteDark(const QPalette &palette, const QPalette::ColorRole background_role, const QPalette::ColorRole text_role) {
 
   return RelativeLuminance(palette.color(text_role)) > RelativeLuminance(palette.color(background_role));

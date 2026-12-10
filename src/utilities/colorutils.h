@@ -31,6 +31,9 @@ QString ColorToRgba(const QColor &color);
 // Returns true if the color is dark, based on its relative luminance.
 bool IsColorDark(const QColor &color);
 
+// Returns whichever of black and white gives the highest contrast against the background.
+QColor ContrastingTextColor(const QColor &background);
+
 // Returns true if the palette is dark, meaning the text has a higher relative luminance than the background.
 bool IsPaletteDark(const QPalette &palette, const QPalette::ColorRole background_role = QPalette::Window, const QPalette::ColorRole text_role = QPalette::WindowText);
 

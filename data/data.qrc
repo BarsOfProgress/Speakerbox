@@ -28,6 +28,7 @@
         <file>icons/menu/play.png</file>
         <file>icons/menu/previous.png</file>
         <file>icons/menu/quit.png</file>
+        <file>icons/menu/redo.png</file>
         <file>icons/menu/remove.png</file>
         <file>icons/menu/repeat.png</file>
         <file>icons/menu/save.png</file>
@@ -39,6 +40,7 @@
         <file>icons/menu/stop.png</file>
         <file>icons/menu/stop-scan.png</file>
         <file>icons/menu/stream.png</file>
+        <file>icons/menu/undo.png</file>
         <file>icons/navigation/context.png</file>
         <file>icons/navigation/collection.png</file>
         <file>icons/navigation/queue.png</file>

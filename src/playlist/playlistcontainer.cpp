@@ -234,9 +234,9 @@ void PlaylistContainer::SetViewModel(Playlist *playlist, const int scroll_positi
   delete redo_;
   undo_ = playlist->undo_stack()->createUndoAction(this, tr("Undo"));
   redo_ = playlist->undo_stack()->createRedoAction(this, tr("Redo"));
-  undo_->setIcon(IconLoader::Load(u"edit-undo"_s));
+  undo_->setIcon(IconLoader::AccentIcon(u":/icons/menu/undo.png"_s));
   undo_->setShortcut(QKeySequence::Undo);
-  redo_->setIcon(IconLoader::Load(u"edit-redo"_s));
+  redo_->setIcon(IconLoader::AccentIcon(u":/icons/menu/redo.png"_s));
   redo_->setShortcut(QKeySequence::Redo);
 
   ui_->undo->setDefaultAction(undo_);

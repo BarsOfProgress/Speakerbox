@@ -25,6 +25,8 @@
 
 #include <QApplication>
 #include <QComboBox>
+#include <QImage>
+#include <QPixmap>
 #include <QSet>
 #include <QString>
 #include <QColor>
@@ -36,6 +38,7 @@
 #include "includes/shared_ptr.h"
 #include "core/settings.h"
 #include "core/appearance.h"
+#include "core/iconloader.h"
 #include "settings/appearancesettingspage.h"
 #include "constants/appearancesettings.h"
 
@@ -137,7 +140,7 @@ TEST_F(AppearanceSettingsPageTest, AllAccentsWorkWithEveryTheme) {
   auto *accent = page.findChild<QComboBox*>(u"combobox_theme_accent"_s);
   ASSERT_NE(nullptr, mode);
   ASSERT_NE(nullptr, accent);
-  ASSERT_EQ(15, accent->count());
+  ASSERT_EQ(30, accent->count());
 
   for (const auto preset : {ThemeMode::Light, ThemeMode::Dark, ThemeMode::Oled}) {
     const int index = mode->findData(static_cast<int>(preset));
@@ -155,7 +158,7 @@ TEST_F(AppearanceSettingsPageTest, AllAccentsWorkWithEveryTheme) {
       EXPECT_EQ(base, palette.color(QPalette::Base));
       highlights.insert(palette.color(QPalette::Highlight).rgb());
     }
-    EXPECT_EQ(15, highlights.size());
+    EXPECT_EQ(30, highlights.size());
   }
 
   page.Reject();
@@ -202,4 +205,43 @@ TEST_F(AppearanceSettingsPageTest, AppliedThemeSurvivesCancelAndReload) {
 
 }
 
+TEST_F(AppearanceSettingsPageTest, AccentChangesExistingIconsAndButtons) {
+
+  using AppearanceSettings::ThemeMode;
+  AppearanceSettingsPage page(nullptr, appearance_);
+  auto *mode = page.findChild<QComboBox*>(u"combobox_theme_mode"_s);
+  auto *accent = page.findChild<QComboBox*>(u"combobox_theme_accent"_s);
+  ASSERT_NE(nullptr, mode);
+  ASSERT_NE(nullptr, accent);
+  mode->setCurrentIndex(mode->findData(static_cast<int>(ThemeMode::Dark)));
+
+  const QIcon sidebar_icon = IconLoader::AccentIcon(u":/icons/navigation/files.png"_s);
+  const QIcon button_icon = IconLoader::AccentIcon(u":/icons/menu/play.png"_s);
+  const QIcon toggle_icon = IconLoader::AccentIcon(u":/icons/menu/shuffle.png"_s, true);
+  ASSERT_FALSE(sidebar_icon.isNull());
+  ASSERT_FALSE(button_icon.isNull());
+  ASSERT_FALSE(toggle_icon.isNull());
+
+  const QSize size(24, 24);
+  const QImage initial_sidebar = sidebar_icon.pixmap(size).toImage();
+  const QImage initial_button = button_icon.pixmap(size).toImage();
+  const QColor initial_button_color = QApplication::palette().color(QPalette::Button);
+
+  accent->setCurrentIndex(19);  // Mint
+  EXPECT_NE(initial_sidebar, sidebar_icon.pixmap(size).toImage());
+  EXPECT_NE(initial_button, button_icon.pixmap(size).toImage());
+  EXPECT_NE(initial_button_color, QApplication::palette().color(QPalette::Button));
+  EXPECT_EQ(QColor(Qt::black), QApplication::palette().color(QPalette::HighlightedText));
+  EXPECT_EQ(QSize(48, 48), button_icon.pixmap(size, 2).size());
+  EXPECT_EQ(2, button_icon.pixmap(size, 2).devicePixelRatio());
+  EXPECT_NE(toggle_icon.pixmap(size, QIcon::Normal, QIcon::On).toImage(),
+            toggle_icon.pixmap(size, QIcon::Normal, QIcon::Off).toImage());
+
+  accent->setCurrentIndex(0);
+  EXPECT_EQ(initial_sidebar, sidebar_icon.pixmap(size).toImage());
+  EXPECT_EQ(initial_button, button_icon.pixmap(size).toImage());
+  EXPECT_EQ(initial_button_color, QApplication::palette().color(QPalette::Button));
+  EXPECT_EQ(QColor(Qt::white), QApplication::palette().color(QPalette::HighlightedText));
+
+}
 }  // namespace

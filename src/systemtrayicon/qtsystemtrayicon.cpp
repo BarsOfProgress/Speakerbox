@@ -30,6 +30,7 @@
 #include <QString>
 #include <QUrl>
 
+#include "core/iconloader.h"
 #include "core/song.h"
 #include "qtsystemtrayicon.h"
 
@@ -155,7 +156,7 @@ void SystemTrayIcon::SetPlaying(const bool enable_play_pause) {
 
   action_stop_->setEnabled(true);
   action_stop_after_this_track_->setEnabled(true);
-  action_play_pause_->setIcon(QIcon(u":/icons/menu/pause.png"_s));
+  action_play_pause_->setIcon(IconLoader::AccentIcon(u":/icons/menu/pause.png"_s));
   action_play_pause_->setText(tr("Pause"));
   action_play_pause_->setEnabled(enable_play_pause);
 
@@ -165,7 +166,7 @@ void SystemTrayIcon::SetPaused() {
 
   action_stop_->setEnabled(true);
   action_stop_after_this_track_->setEnabled(true);
-  action_play_pause_->setIcon(QIcon(u":/icons/menu/play.png"_s));
+  action_play_pause_->setIcon(IconLoader::AccentIcon(u":/icons/menu/play.png"_s));
   action_play_pause_->setText(tr("Play"));
 
   action_play_pause_->setEnabled(true);
@@ -176,7 +177,7 @@ void SystemTrayIcon::SetStopped() {
 
   action_stop_->setEnabled(false);
   action_stop_after_this_track_->setEnabled(false);
-  action_play_pause_->setIcon(QIcon(u":/icons/menu/play.png"_s));
+  action_play_pause_->setIcon(IconLoader::AccentIcon(u":/icons/menu/play.png"_s));
   action_play_pause_->setText(tr("Play"));
 
   action_play_pause_->setEnabled(true);

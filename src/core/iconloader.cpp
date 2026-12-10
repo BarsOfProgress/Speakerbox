@@ -19,6 +19,8 @@
 
 #include "config.h"
 
+#include <algorithm>
+#include <cmath>
 #include <utility>
 
 #include <QDir>
@@ -27,10 +29,18 @@
 #include <QByteArray>
 #include <QString>
 #include <QIcon>
+#include <QIconEngine>
+#include <QApplication>
+#include <QColor>
+#include <QImage>
+#include <QPainter>
+#include <QPalette>
+#include <QPixmapCache>
 #include <QImageReader>
 #include <QSize>
 #include <QSettings>
 
+#include "appearance.h"
 #include "logging.h"
 #include "standardpaths.h"
 #include "settings.h"
@@ -39,6 +49,88 @@
 #include "constants/appearancesettings.h"
 
 using namespace Qt::Literals::StringLiterals;
+
+namespace {
+
+// The same icon instance can be shared by a menu action and a button. Resolve
+// its color at paint time so both update when the Appearance preview changes.
+class AccentIconEngine : public QIconEngine {
+ public:
+  AccentIconEngine(const QString &resource, QImage image, const bool dim_when_off)
+      : resource_(resource), image_(std::move(image)), dim_when_off_(dim_when_off) {}
+
+  QIconEngine *clone() const override {
+    return new AccentIconEngine(resource_, image_, dim_when_off_);
+  }
+
+  void paint(QPainter *painter, const QRect &rect, const QIcon::Mode mode, const QIcon::State state) override {
+    const qreal scale = painter->device()->devicePixelRatioF();
+    const QPixmap pixmap = Render(rect.size() * scale, scale, mode, state);
+    const QPointF offset((rect.width() - pixmap.deviceIndependentSize().width()) / 2,
+                         (rect.height() - pixmap.deviceIndependentSize().height()) / 2);
+    painter->drawPixmap(QPointF(rect.topLeft()) + offset, pixmap);
+  }
+
+  QPixmap pixmap(const QSize &size, const QIcon::Mode mode, const QIcon::State state) override {
+    return Render(size, 1, mode, state);
+  }
+
+  QPixmap scaledPixmap(const QSize &size, const QIcon::Mode mode, const QIcon::State state, const qreal scale) override {
+#if QT_VERSION >= QT_VERSION_CHECK(6, 8, 0)
+    return Render(size * scale, scale, mode, state);
+#else
+    return Render(size, scale, mode, state);
+#endif
+  }
+
+ private:
+  QPixmap Render(const QSize &pixel_size, const qreal scale, const QIcon::Mode mode, const QIcon::State state) const {
+
+    if (pixel_size.isEmpty()) return {};
+
+    const QColor accent = QApplication::palette().color(QPalette::Active, QPalette::Highlight);
+    const bool dimmed = mode == QIcon::Disabled || (dim_when_off_ && state == QIcon::Off);
+    const QString cache_key = QStringLiteral("accent-icon:%1:%2:%3x%4:%5:%6")
+        .arg(resource_, accent.name()).arg(pixel_size.width()).arg(pixel_size.height()).arg(scale).arg(dimmed);
+    QPixmap pixmap;
+    if (QPixmapCache::find(cache_key, &pixmap)) return pixmap;
+
+    const QColor original = Appearance::Accents().first().color;
+    const float hue_shift = accent.hsvHueF() - original.hsvHueF();
+    const float saturation_scale = accent.hsvSaturationF() / original.hsvSaturationF();
+    QImage image = image_.scaled(pixel_size, Qt::KeepAspectRatio, Qt::SmoothTransformation).convertToFormat(QImage::Format_ARGB32);
+    for (int y = 0; y < image.height(); ++y) {
+      auto *pixels = reinterpret_cast<QRgb*>(image.scanLine(y));
+      for (int x = 0; x < image.width(); ++x) {
+        const QColor color = QColor::fromRgba(pixels[x]);
+        if (color.alpha() == 0) continue;
+        const float hue = std::fmod(color.hsvHueF() + hue_shift + 2.0F, 1.0F);
+        const float saturation = std::min(1.0F, color.hsvSaturationF() * saturation_scale);
+        pixels[x] = QColor::fromHsvF(hue, saturation, color.valueF(), color.alphaF() * (dimmed ? 0.5F : 1.0F)).rgba();
+      }
+    }
+
+    pixmap = QPixmap::fromImage(std::move(image));
+    pixmap.setDevicePixelRatio(scale);
+    QPixmapCache::insert(cache_key, pixmap);
+    return pixmap;
+
+  }
+
+  const QString resource_;
+  const QImage image_;
+  const bool dim_when_off_;
+};
+
+}  // namespace
+
+QIcon IconLoader::AccentIcon(const QString &resource, const bool dim_when_off) {
+
+  QImage image(resource);
+  if (image.isNull()) return {};
+  return QIcon(new AccentIconEngine(resource, std::move(image), dim_when_off));
+
+}
 
 bool IconLoader::system_icons_ = false;
 bool IconLoader::custom_icons_ = false;

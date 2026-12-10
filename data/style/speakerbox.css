@@ -43,7 +43,7 @@ QToolButton[accessibleName="MenuPopupToolButton"] {
 
 QToolButton:hover[accessibleName="MenuPopupToolButton"] {
   border: 2px solid %palette-highlight;
-  background-color: %palette-highlight-lighter;
+  background-color: %palette-button;
 }
 
 QToolButton:pressed[accessibleName="MenuPopupToolButton"] {
@@ -82,8 +82,16 @@ QWidget#player_controls QToolButton {
   padding: 4px;
 }
 
+QWidget#player_controls QToolButton:enabled {
+  background-color: %palette-button;
+}
+
 QWidget#player_controls QToolButton:hover {
-  background-color: %palette-alternatebase;
+  background-color: %palette-button-lighter;
+}
+
+QWidget#player_controls QToolButton:pressed {
+  background-color: %palette-button-darker;
 }
 
 QWidget#player_controls QToolButton:focus {
