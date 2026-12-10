@@ -11,7 +11,6 @@ on:
           - all
           - macos
           - macos-arm64
-          - macos-arm64-cross
           - windows
           - linux
           - bsd
@@ -25,15 +24,14 @@ permissions:
 
 jobs:
   macos:
-    if: inputs.platform == 'all' || inputs.platform == 'macos' || inputs.platform == 'macos-arm64' || inputs.platform == 'macos-arm64-cross'
+    if: inputs.platform == 'all' || inputs.platform == 'macos' || inputs.platform == 'macos-arm64'
     name: macOS ${{ matrix.arch }}
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON((inputs.platform == 'macos-arm64' || inputs.platform == 'macos-arm64-cross') && '["arm64"]' || '["arm64", "x86_64"]') }}
-    runs-on: ${{ matrix.arch == 'arm64' && inputs.platform != 'macos-arm64-cross' && 'macos-26' || 'macos-15-intel' }}
+        arch: ${{ fromJSON(inputs.platform == 'macos-arm64' && '["arm64"]' || '["arm64", "x86_64"]') }}
+    runs-on: ${{ matrix.arch == 'arm64' && 'macos-26' || 'macos-15-intel' }}
     env:
-      CROSS_COMPILE: ${{ inputs.platform == 'macos-arm64-cross' }}
       DEPENDENCY_PREFIX: /opt/strawberry_macos_${{ matrix.arch }}_release
     steps:
       - uses: actions/checkout@v7
@@ -45,6 +43,7 @@ jobs:
       - name: Install upstream build dependencies
         shell: bash
         run: |
+          test "$(uname -m)" = "${{ matrix.arch }}"
           archive="strawberry-macos-${{ matrix.arch }}-release.tar.xz"
           if [ "${{ matrix.arch }}" = arm64 ]; then
             repository=strawberry-macos-dependencies
@@ -60,21 +59,7 @@ jobs:
           echo "$sha256  $archive" | shasum -a 256 -c
           sudo tar -C / -xf "$archive"
           rm "$archive"
-          if [ "$CROSS_COMPILE" = true ]; then
-            test "$(uname -m)" = x86_64
-            host_archive=strawberry-macos-x86_64-release.tar.xz
-            curl --fail --retry 3 --location --output "$host_archive" \
-              "https://github.com/strawberrymusicplayer/strawberry-macos-dependencies-legacy/releases/download/0.1.168/$host_archive"
-            echo "0d3fb88c5d9f1bee3c64b7c7d459c13e950d5139781e2b9f3e3832085f71e296  $host_archive" | shasum -a 256 -c
-            sudo tar -C / -xf "$host_archive"
-            rm "$host_archive"
-            host_prefix=/opt/strawberry_macos_x86_64_release
-            echo "HOST_PREFIX=$host_prefix" >> "$GITHUB_ENV"
-            echo "$host_prefix/bin" >> "$GITHUB_PATH"
-          else
-            test "$(uname -m)" = "${{ matrix.arch }}"
-            echo "$DEPENDENCY_PREFIX/bin" >> "$GITHUB_PATH"
-          fi
+          echo "$DEPENDENCY_PREFIX/bin" >> "$GITHUB_PATH"
           qtcore="$DEPENDENCY_PREFIX/lib/QtCore.framework/QtCore"
           if [ ! -f "$qtcore" ]; then qtcore="$DEPENDENCY_PREFIX/lib/libQt6Core.dylib"; fi
           target=$(otool -l "$qtcore" | awk '/LC_BUILD_VERSION/ { b = 1 } /LC_VERSION_MIN_MACOSX/ { v = 1 } !found && ((b && $1 == "minos") || (v && $1 == "version")) { print $2; found = 1 }')
@@ -87,15 +72,9 @@ jobs:
           PKG_CONFIG_PATH: ${{ env.DEPENDENCY_PREFIX }}/lib/pkgconfig
           LDFLAGS: -L${{ env.DEPENDENCY_PREFIX }}/lib -Wl,-rpath,${{ env.DEPENDENCY_PREFIX }}/lib
         run: |
-          cross_args=()
-          if [ "$CROSS_COMPILE" = true ]; then
-            cross_args=(-DCMAKE_SYSTEM_NAME=Darwin -DCMAKE_OSX_ARCHITECTURES=arm64
-                        -DQT_HOST_PATH="$HOST_PREFIX" -DQT_HOST_PATH_CMAKE_DIR="$HOST_PREFIX/lib/cmake"
-                        -DQT_FORCE_FIND_TOOLS=ON -DMACDEPLOYTOOL_EXECUTABLE="$HOST_PREFIX/bin/macdeploytool")
-          fi
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="$DEPENDENCY_PREFIX/lib/cmake" -DICU_ROOT="$DEPENDENCY_PREFIX" \
-            -DUSE_BUNDLE=ON -DENABLE_SPOTIFY=OFF "${cross_args[@]}"
+            -DUSE_BUNDLE=ON -DENABLE_SPOTIFY=OFF
           cmake --build build --target deploy --parallel 3
 
       - name: Verify and package the app
@@ -105,7 +84,7 @@ jobs:
           test "$(lipo -archs "$executable")" = "${{ matrix.arch }}"
           codesign --force --deep --sign - build/speakerbox.app
           codesign --verify --deep --strict build/speakerbox.app
-          if [ "$CROSS_COMPILE" != true ]; then "$executable" --version; fi
+          "$executable" --version
           mkdir -p disk-image packages
           ditto build/speakerbox.app disk-image/Speakerbox.app
           ln -s /Applications disk-image/Applications
